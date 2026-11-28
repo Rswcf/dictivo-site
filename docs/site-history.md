@@ -5,6 +5,16 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## Real macOS Dictation and Dictivo Hotkeys screenshots on Mac guides — 2026-11-28
+
+Added two real, PII-free WebP screenshots to `/guides/mac-dictation-not-working/` and
+`/guides/mac-dictation-shortcut/` (staged for post-2026-12-09 merge):
+`assets/screenshots-2026-11/macos-keyboard-dictation.webp` (System Settings > Keyboard > Dictation
+on macOS 27.0.1, cropped to the right pane) and `assets/screenshots-2026-11/dictivo-hotkeys.webp`
+(Dictivo Direct v0.3.60 Settings > Hotkeys). Bumped `MAC_DICTATION_NOT_WORKING_LASTMOD` and
+`MAC_DICTATION_SHORTCUT_LASTMOD` to `2026-11-28`.
+
+
 ## Film re-render for the 7-day trial — 2026-11-24
 
 The founder shortened the trial from 14 to 7 days on 2026-11-22. The 68-second film is re-rendered

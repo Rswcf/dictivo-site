@@ -6,8 +6,8 @@ import { APPLE_DICTATION_HELP, MAC_DICTATION_GUIDES_CHECKED, dictivoShortcutDefa
 // Customize; an actual Mac's menu may be added only with a screenshot. Dictivo's shortcuts are
 // its v0.3.52 defaults (DEFAULT_HOTKEYS in the desktop app) and appear only where labelled as
 // this site's product.
-// 2026-11-24: the Local trial is 7 days instead of 14.
-export const MAC_DICTATION_SHORTCUT_LASTMOD = "2026-11-24";
+// 2026-11-28: added macOS 27.0.1 System Settings > Keyboard > Dictation and Dictivo 0.3.60 Settings > Hotkeys screenshots.
+export const MAC_DICTATION_SHORTCUT_LASTMOD = "2026-11-28";
 
 const checked = `(checked ${MAC_DICTATION_GUIDES_CHECKED})`;
 const checkedOn = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${MAC_DICTATION_GUIDES_CHECKED}T00:00:00Z`));
@@ -59,6 +59,13 @@ export function macDictationShortcutCopy({ windows, troubleshootingPath }) {
           "Apple's help names two of the menu's choices: Press Fn (Function) Key Twice, and Customize, for a combination that is not in the list. On keyboards with a Microphone key in the row of function keys, that key starts Dictation as well.",
           "The pop-up also lists double-press options for modifier keys; which ones appear depends on your Mac and macOS version, so open the menu to see yours.",
         ],
+        figure: {
+          src: "/assets/screenshots-2026-11/macos-keyboard-dictation.webp",
+          width: 1015,
+          height: 810,
+          alt: "macOS System Settings Keyboard pane scrolled to Dictation, showing the Shortcut pop-up menu below Microphone source and Languages.",
+          caption: "System Settings > Keyboard > Dictation on macOS 27.0.1 (Apple Silicon, captured 2026-11-28), showing where the Shortcut pop-up menu sits under Dictation.",
+        },
       },
       {
         title: "How to change it, including a custom combination",
@@ -114,6 +121,13 @@ export function macDictationShortcutCopy({ windows, troubleshootingPath }) {
         `Paste Last, ${dictivoPasteLastDefault(windows)} by default, pastes the last transcript again. Both shortcuts can be changed in Settings > Hotkeys.`,
         "Dictivo's shortcut and the macOS Dictation shortcut are separate settings and do not change each other; if you use both, give them different keys. When a transcription finishes, Dictivo pastes the text into the app you are using. If you copy something else while it is still transcribing, it leaves your clipboard alone and keeps the transcript for Paste Last.",
       ],
+      figure: {
+        src: "/assets/screenshots-2026-11/dictivo-hotkeys.webp",
+        width: 1440,
+        height: 952,
+        alt: "Dictivo Direct v0.3.60 Settings > Hotkeys on macOS showing the Dictation shortcut field, Paste Last shortcut field set to CommandOrControl+Shift+V, and Dictation activation mode set to Toggle.",
+        caption: "Dictivo Direct v0.3.60 Settings > Hotkeys on macOS (captured 2026-11-28). The default Dictation shortcut is Cmd+Shift+Space; this Mac has it customized to CommandOrControl+P alongside Paste Last (CommandOrControl+Shift+V) and Toggle activation.",
+      },
       links: [
         ["Try your first sentence with Dictivo", "/guides/first-local-dictation/"],
         ["Dictivo pricing", "/pricing/"],

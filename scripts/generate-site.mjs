@@ -4292,6 +4292,11 @@ function renderDictationGuideLinks(links) {
 }
 
 // An optional table inside a section, after its steps (a vendor's plan list, for example).
+function renderDocFigure(figure) {
+  if (!figure) return "";
+  return `\n        <figure class="doc-figure"><a href="${attr(figure.src)}"><img src="${attr(figure.src)}" width="${attr(figure.width)}" height="${attr(figure.height)}" alt="${attr(figure.alt)}" decoding="async" /></a><figcaption>${html(figure.caption)}</figcaption></figure>`;
+}
+
 function renderDictationGuideSectionTable(table) {
   if (!table) return "";
   return `\n        ${renderBenchmarkMethodTable(table.caption, table.headers, table.rows)}`;
@@ -4317,7 +4322,7 @@ function renderDictationGuideSection(idPrefix) {
     return `<section class="doc-section" id="${attr(id)}" aria-labelledby="${attr(`${id}-title`)}">
         <h2 id="${attr(`${id}-title`)}">${html(section.title)}</h2>
         ${(section.paragraphs || []).map((paragraph) => `<p>${html(paragraph)}</p>`).join("\n        ")}
-        ${renderDocBullets(section.bullets)}${renderDocSteps(section.steps)}${renderDictationGuideSectionTable(section.table)}
+        ${renderDocBullets(section.bullets)}${renderDocSteps(section.steps)}${renderDictationGuideSectionTable(section.table)}${renderDocFigure(section.figure)}
         ${(section.notes || []).map((paragraph) => `<p>${html(paragraph)}</p>`).join("\n        ")}${renderDictationGuideLinks(section.links)}${renderDictationGuideEntries(section.entries, id)}
       </section>`;
   };
@@ -4371,7 +4376,7 @@ function renderDictationGuideDictivo(copy, idPrefix) {
   if (!copy.dictivo) return "";
   return `<section class="doc-section" aria-labelledby="${attr(`${idPrefix}-dictivo`)}">
         <h2 id="${attr(`${idPrefix}-dictivo`)}">${html(copy.dictivo.title)}</h2>
-        ${copy.dictivo.paragraphs.map((paragraph) => `<p>${html(paragraph)}</p>`).join("\n        ")}${renderDocSteps(copy.dictivo.steps)}${renderDictationGuideLinks(copy.dictivo.links)}
+        ${copy.dictivo.paragraphs.map((paragraph) => `<p>${html(paragraph)}</p>`).join("\n        ")}${renderDocSteps(copy.dictivo.steps)}${renderDocFigure(copy.dictivo.figure)}${renderDictationGuideLinks(copy.dictivo.links)}
       </section>`;
 }
 
