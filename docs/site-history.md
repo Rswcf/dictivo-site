@@ -5,6 +5,31 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## Visual de-templating and compare price-span fix — 2026-11-28
+
+Refined `assets/site.css` to strip generic SaaS-template styling across marketing, docs, guide and
+comparison pages without changing page copy, routes or SEO structure:
+
+- Fixed a live CSS selector bug on `/compare/*` pages where `.compare-quick-take span` matched
+  inline dynamic price spans (`<span data-price="...">`) inside `<strong>` and forced mid-sentence
+  block-level uppercase line breaks; scoped the selector to `.compare-quick-take article > span`
+  and `.compare-hub-card > span`, and widened `.compare-hero` to align the 3-card summary grid with
+  the full `1120px` comparison column.
+- Removed the `28px` radial dot-grid wallpaper (`body`, `.trust-section`, `.pricing-section`,
+  `.download-band`, `.compare-page`) and translucent glass gradients in favor of the solid dark
+  canvas (`--canvas`) and flat `--surface` panels with hairline borders.
+- Replaced glowing neon status dots (`.trust-dot--local`, `.compare-bullets li::before`) and
+  wide-tracked all-caps mono eyebrow labels (`.trust-tag`, `.doc-eyebrow`, `.doc-meta`,
+  `.compare-updated`, `.compare-table thead th`, `.card-topline`, `.recommendation`,
+  `.mac-advisor-kicker`) with restrained sentence-case sans labels, reserving `JetBrains Mono` for
+  technical tokens (code, paths, hostnames, release versions).
+- Calmed `.doc-page h1` from billboard scale (`84px`, `-0.06em`) to technical-editorial scale
+  (`52px`, `-0.03em`), raised body reading contrast on `.doc-section` and `.compare-section` from
+  `--muted` to `--ink-soft` with a `68ch` paragraph measure, and changed `.compare-source-list`
+  from pill-shaped mono chips to plain editorial reference links.
+
+No `*_LASTMOD` constants changed because page text and facts are unchanged.
+
 ## Film re-render for the 7-day trial — 2026-11-24
 
 The founder shortened the trial from 14 to 7 days on 2026-11-22. The 68-second film is re-rendered
