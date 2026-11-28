@@ -5,6 +5,16 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## Dated vendor price-check log on five pricing and buying guides — 2026-11-28
+
+Added `data/vendor-price-log.mjs` and `renderPriceCheckLog()` in `scripts/generate-site.mjs` so
+five English pricing and buying guides (`/guides/dragon-pricing/`, `/guides/wispr-flow-pricing/`,
+`/guides/mac-dictation-app-no-subscription/`, `/guides/dictation-app-mac-windows-one-time-license/`,
+`/guides/best-dictation-software/`) publish a verifiable "Vendor price-check log" table right before
+References. Each row states the vendor & plan, ISO check date, exact quoted figure/status from the
+verified check logs, and a direct link to the vendor page read. Covered by
+`tests/structure/vendor-price-log.test.mjs`. Hold merge until after the 2026-12-09 SEO check.
+
 ## Film re-render for the 7-day trial — 2026-11-24
 
 The founder shortened the trial from 14 to 7 days on 2026-11-22. The 68-second film is re-rendered
