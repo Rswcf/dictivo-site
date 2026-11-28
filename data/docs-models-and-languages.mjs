@@ -30,7 +30,7 @@ import { LOCAL_OFFER } from "./local-offer.mjs";
 //   data/release-notes.mjs (0.3.52);
 // - no recorded files, no mobile app: the sentences pinned in tests/wording/best-dictation-software.test.mjs.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const DOCS_MODELS_LASTMOD = "2026-11-24";
+export const DOCS_MODELS_LASTMOD = "2026-11-28";
 
 const trialDays = LOCAL_OFFER.trialDays;
 const licensed = `${trialDays}-day trial or Local license`;
@@ -95,6 +95,13 @@ export function docsModelsCopy({ windows }) {
           "During setup, Dictivo downloads the model you pick, by default the recommended one, and times a short sample with it. It tries the CPU and, where it can use one, the GPU, and keeps the faster. From that time it estimates the other tiers, and marks a tier that would run slowly as \"may be slow\".",
           "To measure again, for example after a hardware change, click Re-run setup in Settings › Engine.",
         ],
+        figure: {
+          src: "/assets/screenshots-2026-11/dictivo-engine-local.webp",
+          width: 1440,
+          height: 952,
+          alt: "Dictivo 0.3.60 Settings > Engine on macOS showing Local mode, Metal GPU active, hardware recommendation (Large v3 Turbo Q5 on 14 cores / 48 GB RAM), and Fast, Medium and Quality tiers",
+          caption: "Dictivo 0.3.60 Settings › Engine on macOS (Apple Silicon, 14 cores, 48 GB RAM): Metal GPU active, hardware recommendation, and the Fast, Medium and Quality model tiers.",
+        },
         links: [["Memory, processor and GPU in detail", "/docs/system-requirements/"]],
       },
       {

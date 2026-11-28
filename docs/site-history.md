@@ -5,6 +5,23 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## Real Dictivo 0.3.60 settings screenshots on three docs pages — 2026-11-28
+
+Added three real window captures from Dictivo Direct 0.3.60 on macOS (`assets/screenshots-2026-11/`,
+WebP) and a `renderDocFigure()` helper in `scripts/generate-site.mjs` (`.doc-figure` in
+`assets/site.css`):
+
+- `/docs/models-and-languages/` (`dictivo-engine-local.webp`, 61 KB): `Settings › Engine` showing
+  Local mode, Metal GPU active, hardware recommendation and Fast / Medium / Quality tiers.
+- `/docs/macos-permissions/` (`dictivo-privacy-permissions.webp`, 76 KB): `Settings › Privacy`
+  showing Microphone Ready, Accessibility Ready and Auto paste Not verified.
+- `/docs/connections/` (`dictivo-privacy-connections.webp`, 123 KB): `Settings › Privacy ›
+  Connections` expanded to show the in-app server-by-server list.
+
+Covered by `tests/structure/doc-screenshots.test.mjs`. Re-dated `DOCS_MODELS_LASTMOD`,
+`DOCS_PERMISSIONS_LASTMOD` and `DOCS_CONNECTIONS_LASTMOD` to 2026-11-28.
+
+
 ## Privacy trial-length alignment and concrete /about/ + /contact/ facts — 2026-11-28
 
 Aligned `security.html` (`#network-traffic`, Last reviewed 2026-11-28) and

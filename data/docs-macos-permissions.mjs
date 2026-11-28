@@ -21,7 +21,7 @@ import { DOCS_CHECKED_VERSION, docsCheckedLabel } from "./docs-shared.mjs";
 //   windows_paste.rs (native key input);
 // - the install report: installCensus.ts, displayLanguage.ts Connections row 2;
 // - the recording indicator and the System Settings steps: Apple's help pages in references.
-export const DOCS_PERMISSIONS_LASTMOD = "2026-11-10";
+export const DOCS_PERMISSIONS_LASTMOD = "2026-11-28";
 
 const MIC_USAGE = "Dictivo records microphone audio only when you start dictation.";
 const AUTOMATION_USAGE = "Dictivo may need automation permission to paste dictated text into the active application.";
@@ -120,6 +120,13 @@ export function docsPermissionsCopy({ windows }) {
           "If you do not allow it, the transcript stays in Dictivo and on the clipboard. Click where you want the text and press Cmd+V yourself.",
           "Cmd+Shift+V, the default Paste Last shortcut, pastes the last transcript again. Without Auto paste, it copies the last transcript to the clipboard instead.",
         ],
+        figure: {
+          src: "/assets/screenshots-2026-11/dictivo-privacy-permissions.webp",
+          width: 1440,
+          height: 952,
+          alt: "Dictivo 0.3.60 Settings > Privacy on macOS showing Microphone Ready, Accessibility Ready, Auto paste Not verified, and Open settings buttons",
+          caption: "Dictivo 0.3.60 Settings › Privacy on macOS: Microphone and Accessibility report Ready once granted, while Auto paste shows Not verified with an Open settings shortcut.",
+        },
         notes: [
           "Dictivo does not check the status of this permission. Settings › Privacy shows Auto paste as Not verified. Click Open settings to see Privacy & Security › Automation.",
         ],
