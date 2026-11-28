@@ -7,7 +7,8 @@ import { APPLE_DICTATION_HELP, MAC_DICTATION_GUIDES_CHECKED, dictivoShortcutDefa
 // its v0.3.52 defaults (DEFAULT_HOTKEYS in the desktop app) and appear only where labelled as
 // this site's product.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const MAC_DICTATION_SHORTCUT_LASTMOD = "2026-11-24";
+// 2026-11-28: deduplicated repeated product disclosures and compacted trial panel (hold until after 2026-12-09).
+export const MAC_DICTATION_SHORTCUT_LASTMOD = "2026-11-28";
 
 const checked = `(checked ${MAC_DICTATION_GUIDES_CHECKED})`;
 const checkedOn = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${MAC_DICTATION_GUIDES_CHECKED}T00:00:00Z`));
@@ -110,7 +111,7 @@ export function macDictationShortcutCopy({ windows, troubleshootingPath }) {
     dictivo: {
       title: "Dictivo's shortcut",
       paragraphs: [
-        `Dictivo is this site's product. It is a separate dictation app with its own shortcut, which you set in Dictivo rather than in Keyboard settings. The default is ${dictivoShortcutDefault(windows)}: press it once to start recording and again to stop. To hold the keys while you speak instead, choose Press and hold under Dictation activation in Dictivo's Settings > Hotkeys.`,
+        `Dictivo is a separate dictation app with its own shortcut, which you set in Dictivo rather than in Keyboard settings. The default is ${dictivoShortcutDefault(windows)}: press it once to start recording and again to stop. To hold the keys while you speak instead, choose Press and hold under Dictation activation in Dictivo's Settings > Hotkeys.`,
         `Paste Last, ${dictivoPasteLastDefault(windows)} by default, pastes the last transcript again. Both shortcuts can be changed in Settings > Hotkeys.`,
         "Dictivo's shortcut and the macOS Dictation shortcut are separate settings and do not change each other; if you use both, give them different keys. When a transcription finishes, Dictivo pastes the text into the app you are using. If you copy something else while it is still transcribing, it leaves your clipboard alone and keeps the transcript for Paste Last.",
       ],
@@ -134,7 +135,7 @@ export function macDictationShortcutCopy({ windows, troubleshootingPath }) {
       ],
       [
         "Does Dictivo use the same shortcut as macOS Dictation?",
-        `No. Dictivo, this site's product, has its own shortcut (by default ${dictivoShortcutDefault(windows)}), set in Dictivo's Settings > Hotkeys. Changing one does not change the other.`,
+        `No. Dictivo has its own shortcut (by default ${dictivoShortcutDefault(windows)}), set in Dictivo's Settings > Hotkeys. Changing one does not change the other.`,
       ],
     ],
     referencesTitle: "References",

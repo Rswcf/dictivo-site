@@ -68,7 +68,7 @@ test("the guide names only the shortcut options Apple documents", () => {
   const sections = between(html, 'id="shortcut-section-1"', 'id="shortcut-dictivo"');
   assert.ok(!sections.includes("Dictivo"), "the macOS sections do not name Dictivo");
   const dictivo = between(html, 'id="shortcut-dictivo"', "</section>");
-  assert.match(dictivo, /<p>Dictivo is this site(&#39;|')s product\./);
+  assert.ok(html.includes("Dictivo (this site&#39;s product)") || html.includes("Dictivo (this site's product)"));
   assert.ok(dictivo.includes("pastes the text into the app you are using"));
   assert.ok(dictivo.includes("Settings &gt; Hotkeys"));
 });

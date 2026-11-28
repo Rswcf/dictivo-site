@@ -137,7 +137,6 @@ test("Dictivo appears only in the groups it fits, and states its limits", () => 
   assert.equal(headings.length, 13);
   assert.equal(headings.at(-1), "Dictivo (this site's product)");
   const dictivo = notes.slice(notes.lastIndexOf("<h3"));
-  assert.match(dictivo, /<p>Dictivo is this site(&#39;|')s product\./);
   assert.ok(dictivo.includes("pastes the text into the app you are using"));
   assert.ok(dictivo.includes("It has no mobile app and does not import recorded files."));
   assert.ok(dictivo.includes('href="/pricing/"'));

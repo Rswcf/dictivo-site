@@ -11,7 +11,8 @@ import { OFFLINE_GUIDE_PRICES_CHECKED } from "./offline-dictation-guide.mjs";
 // 2026-11-11: the VoiceInk row (shared with the comparison page) no longer calls its prices a
 // "current offer"; the vendor page shows no sale wording. Prices unchanged.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD = "2026-11-24";
+// 2026-11-28: deduplicated repeated product disclosures and compacted trial panel (hold until after 2026-12-09).
+export const SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD = "2026-11-28";
 export const SPEECH_TO_TEXT_MAC_GUIDE_CHECKED = "2026-11-10";
 
 export const SPEECH_TO_TEXT_MAC_GUIDE_REFERENCES = [
@@ -185,7 +186,7 @@ export function speechToTextMacGuideCopy({ windows, checked = SPEECH_TO_TEXT_MAC
       {
         title: "What this comparison does and does not measure",
         paragraphs: [
-          "Dictivo wrote this guide, and Dictivo is this site's product. The guide groups apps by task, processing location, platform and purchase model. It uses the vendors' public pages linked under Evidence links. It is a shortlist, not a scored ranking.",
+          "This guide groups apps by task, processing location, platform and purchase model. It uses the vendors' public pages linked under Evidence links. It is a shortlist, not a scored ranking.",
           "For a useful trial, dictate the same short email and a paragraph from your own work in each app. Include names or specialist terms you use. Compare the corrections, the time from stopping to usable text, and whether the text lands in your usual app. Repeat with the local or cloud settings you would actually use.",
           "The linked Dictivo benchmark documents one hardware and audio setup. It does not compare Dictivo with the apps listed here.",
         ],

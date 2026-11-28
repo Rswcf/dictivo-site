@@ -3200,10 +3200,23 @@ function renderGuideIntro(code, idPrefix, source) {
 // platform "both" (a page about Mac and Windows) offers the Mac download and, while Windows
 // downloads are public, the Windows one: `<source>_mac` / `<source>_windows`. site.js moves the
 // Windows button first for Windows visitors (data-platform-downloads).
+function guideTrialCopy(code, source) {
+  const c = COMPARE_HUB_GUIDANCE[code];
+  // Keep /guides/offline-dictation-on-windows/ byte-identical (frozen Bing citation page).
+  if (code === "en" && source !== "offline_guide_windows") {
+    return {
+      title: "Try Dictivo Local",
+      body: `Try every local model free for ${LOCAL_OFFER.trialDays} days — no card or Dictivo account required.`,
+      pricing: c.pricing,
+    };
+  }
+  return c;
+}
+
 function renderGuideTrial(code, platform, source) {
   if (platform === "both") return renderGuideTrialBoth(code, source);
   if (platform === "windows" && !hasWindowsRelease) return "";
-  const c = COMPARE_HUB_GUIDANCE[code];
+  const c = guideTrialCopy(code, source);
   const t = HOME_COPY[code];
   const button = platform === "windows" ? windowsDownloadCopy(code).exeButton : t.hero.download;
   return `<section class="doc-section guide-trial" data-guide-trial aria-labelledby="guide-trial-title">
@@ -3219,7 +3232,7 @@ function renderGuideTrial(code, platform, source) {
 }
 
 function renderGuideTrialBoth(code, source) {
-  const c = COMPARE_HUB_GUIDANCE[code];
+  const c = guideTrialCopy(code, source);
   const t = HOME_COPY[code];
   const mac = `${source}_mac`;
   const windows = `${source}_windows`;
