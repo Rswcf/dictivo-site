@@ -26,7 +26,7 @@ import { DOCS_CHECKED_VERSION } from "./docs-shared.mjs";
 //   privacy.connections; links open in the browser: privacy.connectionsIntro.
 // The host of the license service is written as its hostname only, never the merchant's name.
 // No price on this page.
-export const DOCS_CONNECTIONS_LASTMOD = "2026-11-28";
+export const DOCS_CONNECTIONS_LASTMOD = "2026-11-29";
 
 const code = (path) => `<code>${path}</code>`;
 
