@@ -12,7 +12,8 @@ import { DRAGON_PRICE_STATUS, DRAGON_PROFESSIONAL_PRICE_SENTENCE } from "./drago
 // is re-read (first re-check of 2027: 4 January).
 // Monthly re-check: docs/research/2026-10-08-ahrefs-audit/price-watch.md in the desktop repository.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const BEST_DICTATION_SOFTWARE_LASTMOD = "2026-11-24";
+// 2026-11-28: deduplicated repeated product disclosures and compacted trial panel (hold until after 2026-12-09).
+export const BEST_DICTATION_SOFTWARE_LASTMOD = "2026-11-28";
 export const BEST_DICTATION_SOFTWARE_CHECKED = "2026-10-10";
 // 2026-11-10: a live spot-check re-read the Spokenly Pro and Voibe prices only. Their price cells
 // and their pricing references carry this date; every other fact keeps BEST_DICTATION_SOFTWARE_CHECKED.
@@ -127,7 +128,7 @@ export function bestDictationSoftwareCopy({ windows, offer = LOCAL_OFFER }) {
     answer: `The right dictation software depends on your computer and on whether your voice may leave it. To pay nothing extra, start with what is built in: Dictation in macOS, voice typing (Windows key + H) or voice access in Windows 11, and voice typing in Google Docs. For free dictation that stays on your computer on Mac, Windows and Linux, Handy is free and open source, and Superwhisper and Spokenly have free local models. To buy once instead of subscribing, VoiceInk and MacWhisper (Mac) and Dictivo (${dictivoPlatforms}) sell one-time licenses, and Superwhisper and Voibe offer lifetime licenses beside their subscriptions. For dictation on a phone as well as a computer, Wispr Flow runs in the cloud on Mac, Windows, iPhone and Android. Dragon Professional is still sold for Windows, through Nuance's sales team.`,
     quickReference: {
       title: "Dictation software at a glance",
-      caption: `Built-in tools first, then apps in alphabetical order, with Dictivo (this site's product) last. Prices in each vendor's currency, as published on its own site, checked on ${checkedOn}; the Spokenly and Voibe prices on ${recheckedOn}.`,
+      caption: `Built-in tools first, then apps in alphabetical order, with Dictivo last. Prices in each vendor's currency, as published on its own site, checked on ${checkedOn}; the Spokenly and Voibe prices on ${recheckedOn}.`,
       headers: ["Software", "Runs on", "Where speech becomes text", "Free option", "Paid price"],
       rows: [
         ["macOS Dictation", "Mac", "Keyboard settings show whether it is processed on your Mac", "Built into macOS", "No separate price"],
@@ -331,7 +332,7 @@ export function bestDictationSoftwareCopy({ windows, offer = LOCAL_OFFER }) {
           {
             title: "Dictivo (this site's product)",
             paragraphs: [
-              `Dictivo is this site's product. It is a desktop dictation app for ${dictivoPlatforms}: in Local mode it transcribes on the computer after a model is installed, then pastes the text into the app you are using. Optional Cloud Fast, at {{price.cloudFast.inline}} a month, uploads only the recordings you send through it. The Tiny model is free, and a ${offer.trialDays}-day full Local trial needs no card or Dictivo account.`,
+              `Dictivo is a desktop dictation app for ${dictivoPlatforms}: in Local mode it transcribes on the computer after a model is installed, then pastes the text into the app you are using. Optional Cloud Fast, at {{price.cloudFast.inline}} a month, uploads only the recordings you send through it. The Tiny model is free, and a ${offer.trialDays}-day full Local trial needs no card or Dictivo account.`,
               `Dictivo Local is ${dictivoPrice} It has no mobile app and does not import recorded files.`,
             ],
             links: [

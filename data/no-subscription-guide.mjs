@@ -10,7 +10,8 @@ import { OFFLINE_GUIDE_PRICES_CHECKED } from "./offline-dictation-guide.mjs";
 // belongs to /guides/dictation-app-mac-windows-one-time-license/, so the H1, title, description,
 // intent rows and headings avoid "Windows", "cross-platform" and "offline".
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const NO_SUBSCRIPTION_GUIDE_LASTMOD = "2026-11-24";
+// 2026-11-28: deduplicated repeated product disclosures and compacted trial panel (hold until after 2026-12-09).
+export const NO_SUBSCRIPTION_GUIDE_LASTMOD = "2026-11-28";
 export const NO_SUBSCRIPTION_GUIDE_CHECKED = "2026-11-10";
 
 const checkedLabel = `(checked ${NO_SUBSCRIPTION_GUIDE_CHECKED})`;
@@ -172,7 +173,7 @@ export function noSubscriptionGuideCopy({ windows, checked = NO_SUBSCRIPTION_GUI
     lede: `Dictivo writes this page, and Dictivo is this site's product. The table shows ${rows.length} Mac dictation options: how you pay, what a one-time price costs, which updates it includes and where speech is turned into text.`,
     lastUpdated: lastmod,
     answerTitle: "Short answer",
-    answer: `Of the ${rows.length} Mac dictation options in the table, ${free} need no subscription; only Wispr Flow is subscription-only. The lowest one-time prices are JesType Personal at €14.95 and Voice Type at $19.99 on the App Store. Dictivo Local, this site's product, is a one-time purchase that includes 12 months of updates. Most rows were checked on ${checkedOn}; Voice Type on ${siteCheckedOn}.`,
+    answer: `Of the ${rows.length} Mac dictation options in the table, ${free} need no subscription; only Wispr Flow is subscription-only. The lowest one-time prices are JesType Personal at €14.95 and Voice Type at $19.99 on the App Store. Dictivo Local is a one-time purchase that includes 12 months of updates. Most rows were checked on ${checkedOn}; Voice Type on ${siteCheckedOn}.`,
     intentTitle: "Which no-subscription question are you asking?",
     intentCaption: "Common ways people search for a Mac dictation app without a subscription, and what to check for each",
     intentHeaders: ["How people ask", "Short answer", "What to check"],

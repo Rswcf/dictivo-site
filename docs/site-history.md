@@ -5,6 +5,20 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## Guide trial panel compaction and disclosure deduplication — 2026-11-28
+
+Reduced cross-page boilerplate repetition across English guides without changing
+`/guides/offline-dictation-on-windows/` (which stays byte-identical):
+
+- Replaced the repeated 43-word "Test the task you actually do" trial paragraph across non-frozen
+  English guides (`renderGuideTrial` / `renderGuideTrialBoth` in `scripts/generate-site.mjs`) with
+  a compact 1-line "Try Dictivo Local" trial bar keeping all download links, attribution tags,
+  pricing link and first-dictation link intact.
+- Removed redundant 2nd/3rd/4th repetitions of "this site's product" inside six English guides
+  (`best-dictation-software`, `offline-dictation-on-mac`, `mac-dictation-shortcut`,
+  `speech-to-text-mac`, `no-subscription`, `claude-code-guide`), while preserving each page's
+  primary opening/table disclosure. Hold merge until after the 2026-12-09 SEO check.
+
 ## Film re-render for the 7-day trial — 2026-11-24
 
 The founder shortened the trial from 14 to 7 days on 2026-11-22. The 68-second film is re-rendered

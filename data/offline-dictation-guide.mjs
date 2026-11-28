@@ -252,7 +252,7 @@ export function offlineDictationGuideEnCopy({ windows = true, checked = OFFLINE_
       {
         title: "Where Dictivo fits on a Mac",
         paragraphs: [
-          "Dictivo is this site's product. It is a dictation app for Apple Silicon and Intel Macs. Press Cmd+Shift+Space, speak, and press the shortcut again. Dictivo copies the text to the clipboard and pastes it into the app you are using. If the paste keystroke cannot be sent, the text stays on the clipboard for a manual paste.",
+          "Dictivo is a dictation app for Apple Silicon and Intel Macs. Press Cmd+Shift+Space, speak, and press the shortcut again. Dictivo copies the text to the clipboard and pastes it into the app you are using. If the paste keystroke cannot be sent, the text stays on the clipboard for a manual paste.",
           "Local mode transcribes on the Mac after the model download. Dictivo does not send Local dictation audio to a transcription server. Cloud Fast is a separate, optional paid add-on that uploads the selected recording for remote transcription. Updates, license checks and optional Cloud Fast use the network.",
           `Local needs no Dictivo account: you activate it with the license key from your purchase email. ${platforms}`,
         ],
@@ -285,7 +285,7 @@ export function offlineDictationGuideEnCopy({ windows = true, checked = OFFLINE_
       {
         title: "Try one offline sentence on your Mac",
         paragraphs: [
-          "Dictivo is this site's product. Use the 7-day full Local trial to check your microphone, your writing app and how much editing the text needs. The trial needs no account or card.",
+          "Use the 7-day full Local trial to check your microphone, your writing app and how much editing the text needs. The trial needs no account or card.",
         ],
         steps: [
           "Install Dictivo with the download button on this page.",
@@ -365,7 +365,8 @@ export function offlineDictationGuideEnCopy({ windows = true, checked = OFFLINE_
     // 2026-11-10: a "What is Dictivo?" block with downloads follows the answer.
     // 2026-11-10 (Batch B1): rebuilt in the answer-page shape.
     // 2026-11-11 (Batch B3): the Homebrew --zap FAQ says the Keychain items stay; install docs row.
-    lastUpdated: "2026-11-24",
+    // 2026-11-28: deduplicated repeated product disclosures and compacted trial panel.
+    lastUpdated: "2026-11-28",
   };
 }
 
