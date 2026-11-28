@@ -15,8 +15,8 @@ import { IMPRESSUM_CONTACT, IMPRESSUM_PAGE } from "./impressum.mjs";
  */
 const LEGAL_LASTMOD = "2026-08-01";
 // Revised for optional desktop acquisition-channel sharing (2026-10-17); 2026-11-24: the Local trial
-// is 7 days instead of 14.
-const PRIVACY_LASTMOD = "2026-11-24";
+// is 7 days instead of 14; 2026-11-28: trial milestone and reminder payloads include trial length in days (v0.3.60).
+const PRIVACY_LASTMOD = "2026-11-28";
 // The terms changed with the tax-inclusive price statement (09-16) and the licence-use sentence (09-26).
 const TERMS_LASTMOD = "2026-09-26";
 
@@ -1487,25 +1487,29 @@ export const TRUST_PAGES = [
     metaDescription:
       "Contact Dictivo support for purchases, activation, refunds, security reports, and product questions.",
     lede:
-      "Use the right address for the request and include enough context for us to reproduce the issue.",
+      "Email the address below that matches your request. Including your app version and OS avoids a round trip.",
+    relatedLinks: [
+      { label: "Documentation", href: "/docs/" },
+      { label: "Refund policy", href: "/refund/" },
+      { label: "Security & privacy", href: "/security/" },
+    ],
     sections: [
       {
-        title: "Customer support",
+        title: "Customer support and refunds",
         paragraphs: [
-          "For purchase, license, activation, update, refund, and Cloud Fast questions, email support@dictivo.app.",
-          "For faster help, include your purchase email, app version, operating system, and a short description of what you expected and what happened.",
+          "Email support@dictivo.app for purchase questions, license activation, device resets, update renewals, 14-day refunds, trial reminders, or bug reports.",
+          "Include the details that apply:",
+        ],
+        bullets: [
+          "Billing or activation: the email address used at checkout and your order or license reference.",
+          "Desktop issues: your Dictivo version (Settings › Account & Billing), OS version (macOS or Windows x64), active mode (Local or Cloud Fast), and the exact text of any error message.",
+          "Trial reminder cancellation: the email address you registered, or cancel directly inside Settings › Account & Billing.",
         ],
       },
       {
         title: "Security reports",
         paragraphs: [
-          "If you believe you found a security issue, email security@dictivo.app with reproduction steps. Please avoid public disclosure until we have had time to investigate and respond.",
-        ],
-      },
-      {
-        title: "Product questions",
-        paragraphs: [
-          "For general product questions, platform availability, or trial questions, support@dictivo.app is the best starting point.",
+          "Email security@dictivo.app with reproduction steps, affected version, and platform. Please hold public disclosure until we confirm and patch the issue.",
         ],
       },
     ],
@@ -1517,30 +1521,38 @@ export const TRUST_PAGES = [
     eyebrow: "About",
     metaTitle: "About · Dictivo",
     metaDescription:
-      "Dictivo is a private-first desktop dictation app for people who want Local by default and Cloud Fast only when they choose it.",
+      "Dictivo is a local-first desktop dictation app for macOS and Windows x64, with 49 public releases shipped since May 2026.",
     lede:
-      "Dictivo is a desktop dictation app for people who want the speed of voice without making cloud transcription the default.",
+      "Dictivo is a desktop dictation app for macOS and Windows x64. Press a shortcut, speak, and Dictivo pastes the text into the frontmost app.",
+    relatedLinks: [
+      { label: "Changelog", href: "/changelog/" },
+      { label: "Documentation", href: "/docs/" },
+      { label: "Security & privacy", href: "/security/" },
+      { label: "Local mode network test", href: "/privacy/local-dictation-network-test/" },
+      { label: "Mac dictation benchmark", href: "/guides/mac-dictation-benchmark-method/" },
+    ],
     sections: [
       {
-        title: "The product position",
+        title: "How Dictivo works",
         paragraphs: [
-          "Dictivo starts with Local mode because most dictation contains private working text: notes, drafts, names, client details, research, support replies, prompts, and unfinished thoughts.",
-          "Cloud Fast exists for a different moment: when the recording is low-sensitivity and speed matters more than keeping the entire workflow local.",
+          "Local mode runs speech recognition on your computer using downloaded on-device models (75 MiB Tiny through 3,100 MiB Large v3, verified by SHA-256 after download). Apple Silicon Macs run on Metal, Intel Macs on CPU, and Windows x64 machines on Vulkan or CPU.",
+          "Dictation history lives locally in SQLite (~/Library/Application Support/Dictivo/local.sqlite3 on macOS, %LOCALAPPDATA%\\Dictivo\\local.sqlite3 on Windows) with retention set to the last 100 entries by default, 30 days, or off. Temporary audio is deleted once the transcript is ready.",
+          "Cloud Fast is separate and opt-in: it runs only when you select Cloud Fast for a recording, and Lock Cloud Fast blocks cloud uploads for every recording started while locked.",
         ],
       },
       {
-        title: "What Dictivo is for",
+        title: "Release history and pricing model",
         bullets: [
-          "Private desktop dictation with public downloads for macOS and Windows x64.",
-          "A free Local tier, a 7-day full Local trial, and optional paid Local upgrade.",
-          "Optional Cloud Fast minutes and subscription for selected recordings.",
-          "A clear support path through support@dictivo.app.",
+          "First public release: v0.3.10 on May 19, 2026; 49 public desktop releases shipped through v0.3.60 (November 24, 2026). Full release history is published on /changelog/.",
+          "Platforms: signed and notarized universal DMG for macOS 13.3+ (Apple Silicon and Intel), plus Windows x64 EXE and MSI installers.",
+          "Pricing: Tiny local model free forever, 7-day full Local trial with no account or card, one-time Dictivo Local license covering up to 3 personal devices with 12 months of updates, and optional Cloud Fast monthly minutes.",
+          "Verifiable claims: the desktop network surface is listed host by host on /security/ and /docs/connections/, alongside a reproducible local network capture and Mac accuracy benchmark.",
         ],
       },
       {
-        title: "What Dictivo is not trying to be",
+        title: "Scope",
         paragraphs: [
-          "Dictivo is not a meeting recorder, not a call recorder, and not a cloud-first workspace. It is focused on turning speech into text where you are already writing.",
+          "Dictivo is built for live dictation into the editor, terminal, mail client, or note app already open on your screen. It is not a meeting recorder, call bot, or cloud transcript archive.",
         ],
       },
     ],

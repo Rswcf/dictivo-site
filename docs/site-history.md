@@ -5,6 +5,22 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## Privacy trial-length alignment and concrete /about/ + /contact/ facts — 2026-11-28
+
+Aligned `security.html` (`#network-traffic`, Last reviewed 2026-11-28) and
+`data/trial-milestone-copy.mjs` (`TRIAL_MILESTONE_LASTMOD = "2026-11-28"`, `PRIVACY_LASTMOD =
+"2026-11-28"`, all 10 source languages + `zh-hant`) with desktop v0.3.60 (`trialCensus.ts` and
+`trialReminder.ts`), disclosing that trial milestone reports and the optional trial reminder carry
+the trial's length in days. This resolves the open disclosure consistency question from PR #51
+without naming a fixed trial length in the reminder copy.
+
+Also replaced generic positioning prose on `/about/` and `/contact/` (`data/trust-pages.mjs`) with
+concrete v0.3.60 product facts (release cadence from v0.3.10 on 2026-05-19 through 49 public
+releases to v0.3.60, model sizes and SHA-256 verification, Metal/Vulkan/CPU runtime, SQLite history
+paths and retention defaults, and practical support intake details) plus links to `/changelog/`,
+`/docs/`, `/security/`, `/privacy/local-dictation-network-test/` and `/guides/mac-dictation-benchmark-method/`.
+
+
 ## Visual de-templating and compare price-span fix — 2026-11-28
 
 Refined `assets/site.css` to strip generic SaaS-template styling across marketing, docs, guide and
