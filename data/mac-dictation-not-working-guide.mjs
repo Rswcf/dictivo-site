@@ -2,8 +2,8 @@
 // sections must be backed by one of the references below (read on MAC_DICTATION_GUIDES_CHECKED)
 // or by `fieldTest`, which holds results from an actual Mac and stays null until those results
 // exist. Dictivo appears only in the closing section, disclosed as this site's product.
-// 2026-11-24: the Local trial is 7 days instead of 14.
-export const MAC_DICTATION_NOT_WORKING_LASTMOD = "2026-11-24";
+// 2026-11-28: added System Settings > Keyboard > Dictation screenshot captured on macOS 27.0.1.
+export const MAC_DICTATION_NOT_WORKING_LASTMOD = "2026-11-28";
 
 // The day the Apple and Google help pages below were read for both Mac dictation guides.
 export const MAC_DICTATION_GUIDES_CHECKED = "2026-10-09";
@@ -82,6 +82,13 @@ export function macDictationNotWorkingCopy({ windows }) {
           "If your Mac has no built-in microphone, check that an external microphone is connected and selected in Sound or Keyboard settings.",
           "Keep the microphone uncovered by clothing or your hand, speak at a normal distance and volume, and reduce background noise; in a noisy or echoing room, a headset microphone may help.",
         ],
+        figure: {
+          src: "/assets/screenshots-2026-11/macos-keyboard-dictation.webp",
+          width: 1015,
+          height: 810,
+          alt: "macOS System Settings Keyboard pane scrolled to Dictation, showing the Dictation toggle, Languages, Microphone source, Shortcut pop-up menu, and Auto-punctuation.",
+          caption: "System Settings > Keyboard > Dictation on macOS 27.0.1 (Apple Silicon, captured 2026-11-28), showing the Dictation toggle, Languages, Microphone source, Shortcut menu, and Auto-punctuation.",
+        },
       },
       {
         title: "Pressing the shortcut does nothing",
