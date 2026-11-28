@@ -26,7 +26,7 @@ import { DOCS_CHECKED_VERSION } from "./docs-shared.mjs";
 //   privacy.connections; links open in the browser: privacy.connectionsIntro.
 // The host of the license service is written as its hostname only, never the merchant's name.
 // No price on this page.
-export const DOCS_CONNECTIONS_LASTMOD = "2026-11-10";
+export const DOCS_CONNECTIONS_LASTMOD = "2026-11-28";
 
 const code = (path) => `<code>${path}</code>`;
 
@@ -118,6 +118,13 @@ export function docsConnectionsCopy({ windows }) {
               "Dictivo keeps working. If the download from downloads.dictivo.app fails as well, import the model from a file.",
             ],
           ],
+        },
+        figure: {
+          src: "/assets/screenshots-2026-11/dictivo-privacy-connections.webp",
+          width: 1440,
+          height: 952,
+          alt: "Dictivo 0.3.60 Settings > Privacy > Connections expanded to show the server-by-server list starting with downloads.dictivo.app and app.dictivo.app",
+          caption: "Dictivo 0.3.60 Settings › Privacy › Connections: the in-app server-by-server disclosure matching the table above.",
         },
         notes: [
           "When Dictivo starts at login, it waits about one minute before the update check and before the license check that follows a reinstall.",
