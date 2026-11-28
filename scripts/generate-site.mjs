@@ -9,6 +9,7 @@ import {
   BENCHMARK_METHOD_GUIDE_REFERENCES,
 } from "../data/benchmark-method-guide.mjs";
 import { MEDIA_KIT_COPY, MEDIA_KIT_LASTMOD } from "../data/media-kit.mjs";
+import { VENDOR_PRICE_LOGS } from "../data/vendor-price-log.mjs";
 import {
   MAC_ADVISOR_COPY,
   MAC_ADVISOR_FAMILIES,
@@ -3411,6 +3412,20 @@ function renderBenchmarkMethodSchema() {
   });
 }
 
+function renderPriceCheckLog(idPrefix, log) {
+  if (!log) return "";
+  const rows = log.rows.map(([vendor, checkedDate, quoted, label, url]) => [
+    vendor,
+    checkedDate,
+    quoted,
+    { html: `<a href="${attr(url)}">${html(label)}</a>` },
+  ]);
+  return `<section class="doc-section" aria-labelledby="${attr(`${idPrefix}-price-log`)}">
+        <h2 id="${attr(`${idPrefix}-price-log`)}">${html(log.title)}</h2>
+        ${renderBenchmarkMethodTable(log.caption, log.headers, rows)}
+      </section>`;
+}
+
 function renderBenchmarkMethodTable(caption, headers, rows) {
   return `<div class="compare-table-wrap">
             <table class="compare-table">
@@ -3651,6 +3666,7 @@ function renderNoSubscriptionGuidePage() {
     itemList: { name: "Mac dictation apps with no subscription", rows: factTable.rows.map((row) => [row[0], row[2]]) },
     headTags: translatedGuideHeadTags(NO_SUBSCRIPTION_GUIDE_PATHS, "en"),
     hrefForLocale: noSubscriptionHrefForLocale,
+    priceCheckLog: VENDOR_PRICE_LOGS.noSubscription,
   });
 }
 
@@ -3783,7 +3799,7 @@ function renderOfflineDictationWindowsGuidePage() {
 // hrefForLocale default to an English-only page; a translated guide passes its own.
 function renderAnswerGuidePage({
   code = "en", path, url, copy, lastmod, route, idPrefix, mainId, about, references,
-  introSource, trialPlatform = "macos", trialSource, factTable, itemList,
+  introSource, trialPlatform = "macos", trialSource, factTable, itemList, priceCheckLog,
   headTags = enOnlyHeadTags(url),
   hrefForLocale = (item) => (item.code === code ? path : localePath(item.code)),
 }) {
@@ -3836,6 +3852,8 @@ function renderAnswerGuidePage({
 
       ${renderGuideRelated(copy, idPrefix)}
 
+      ${renderPriceCheckLog(idPrefix, priceCheckLog)}
+
       ${renderGuideReferences(idPrefix, copy.referencesTitle ?? copy.referenceTitle, references)}
     </main>`,
   });
@@ -3864,6 +3882,7 @@ function renderOneTimeLicenseGuidePage() {
     trialSource: "one_time_guide",
     factTable,
     itemList: { name: "Dictation apps for Mac and Windows with a one-time license", rows: factTable.rows.map((row) => [row[0], row[1]]) },
+    priceCheckLog: VENDOR_PRICE_LOGS.oneTimeLicense,
   });
 }
 
@@ -4420,6 +4439,8 @@ ${guide.introSource ? `\n      ${renderGuideIntro(code, idPrefix, guide.introSou
 
       ${renderGuideFaq(idPrefix, copy.faqTitle, copy.faqs)}
 
+      ${renderPriceCheckLog(idPrefix, guide.priceCheckLog)}
+
       ${renderGuideReferences(idPrefix, copy.referencesTitle, references)}
     </main>`,
   });
@@ -4667,6 +4688,7 @@ function renderDragonPricingPage() {
     headline: copy.metaTitle,
     about: ["Dragon Professional", "Dragon Medical One", "Dragon for Mac", "Dragon pricing"],
     legacyFaqSchema: false,
+    priceCheckLog: VENDOR_PRICE_LOGS.dragonPricing,
   });
 }
 
@@ -4691,6 +4713,7 @@ function renderWisprFlowPricingPage() {
     headline: copy.metaTitle,
     about: ["Wispr Flow", "Wispr Flow pricing", "Wispr Flow Pro", "Wispr Flow free plan"],
     legacyFaqSchema: false,
+    priceCheckLog: VENDOR_PRICE_LOGS.wisprFlowPricing,
   });
 }
 
@@ -4720,6 +4743,7 @@ function renderBestDictationSoftwarePage() {
     headline: copy.metaTitle,
     about: ["dictation software", "free dictation software", "dictation software for Windows", "offline dictation"],
     legacyFaqSchema: false,
+    priceCheckLog: VENDOR_PRICE_LOGS.bestDictationSoftware,
   });
 }
 
