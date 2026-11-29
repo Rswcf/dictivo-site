@@ -5,6 +5,16 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## DeepViews checkout channel — 2026-11-29
+
+Added `deepviews` to the `checkoutChannel()` list in `assets/site.js`. DeepViews (deepviews.dev)
+links to Dictivo from its sidebar and Agent input with `utm_source=deepviews`. Before this change
+those visits were counted on the site but dropped at checkout and at the desktop source handoff,
+so trials and purchases from DeepViews had no channel. The desktop app and billing API accept the
+label from the matching `@dictivo/shared` `ACQUISITION_CHANNELS` change in the Dictivo app repo;
+deploy that API first. Covered by `tests/structure/checkout-channel.test.mjs`.
+
+
 ## Real Dictivo 0.3.60 settings screenshots on three docs pages — 2026-11-28
 
 Added three real window captures from Dictivo Direct 0.3.60 on macOS (`assets/screenshots-2026-11/`,
