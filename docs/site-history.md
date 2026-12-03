@@ -18,7 +18,7 @@ to `https://app.dictivo.app/billing`, excluded from the language Function. `robo
 `check-checkout-live.mjs` no longer follows into the Worker; it checks the first hop and
 `/checkout/health`. A 403, 429 or 5xx on the first hop now warns instead of failing. Push only after the Worker with `/checkout/*`, `/checkout/health` and
 `/billing` is deployed and verified. As a backstop, the deploy check reads `dist/_redirects` and
-fails when `/checkout/health` answers 404, 5xx or `"ready": false` for a build that targets the Worker.
+fails when `/checkout/health` answers 404/410 or `"ready": false` for a build that targets the Worker.
 
 
 ## DeepViews checkout channel — 2026-11-29

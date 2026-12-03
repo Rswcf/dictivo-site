@@ -15,7 +15,8 @@
 // checked, even while production still shows the old targets (the check runs
 // before the deploy). Fails only on a definitive dead end: 404/410, a page
 // instead of a redirect, a redirect loop, a disallowed host, a missing Location,
-// or a Worker that is missing or not ready. Network errors and bot walls only warn.
+// or a Worker health route that is missing (404/410) or not ready. Network
+// errors, timeouts (10 s per request), 5xx and bot walls only warn.
 
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -37,6 +38,10 @@ export function allowedCheckoutHost(hostname) {
   return hostname === "app.dictivo.app" || hostname === "checkout.stripe.com" || isLemonSqueezyHost(hostname);
 }
 
+export const FETCH_TIMEOUT_MS = 10_000;
+const HEALTH_ATTEMPTS = 3;
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+
 const isRedirect = (status) => status >= 300 && status < 400;
 
 async function get(fetchImpl, url, cookies) {
@@ -44,6 +49,7 @@ async function get(fetchImpl, url, cookies) {
   return fetchImpl(url, {
     redirect: "manual",
     headers: { "user-agent": UA, ...(cookieHeader ? { cookie: cookieHeader } : {}) },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 }
 
@@ -109,15 +115,26 @@ export async function probeRoute(fetchImpl, label, startUrl) {
 }
 
 // GET /checkout/health on the Worker. It reports the mode and creates nothing.
-export async function probeWorkerHealth(fetchImpl, url = WORKER_HEALTH_URL) {
+// A network error, timeout or 5xx is retried (3 attempts, short backoff) and then
+// only warns, like the public routes, so a Worker blip cannot block an unrelated
+// site deploy. A 404/410 (route missing) or "ready": false (misconfigured) fails.
+export async function probeWorkerHealth(fetchImpl, url = WORKER_HEALTH_URL, { backoffMs = 1000 } = {}) {
   let res;
-  try {
-    res = await get(fetchImpl, url);
-  } catch (error) {
-    return { label: "worker-health", url, status: 0, verdict: "inconclusive", error: String(error) };
+  let lastError = null;
+  for (let attempt = 1; attempt <= HEALTH_ATTEMPTS; attempt += 1) {
+    lastError = null;
+    try {
+      res = await get(fetchImpl, url);
+    } catch (error) {
+      res = null;
+      lastError = String(error);
+    }
+    if (res && res.status < 500) break;
+    if (attempt < HEALTH_ATTEMPTS) await sleep(backoffMs * attempt);
   }
+  if (!res) return { label: "worker-health", url, status: 0, verdict: "inconclusive", error: lastError };
   if (res.status !== 200) {
-    const verdict = res.status === 404 || res.status === 410 || res.status >= 500 ? "fail" : "inconclusive";
+    const verdict = res.status === 404 || res.status === 410 ? "fail" : "inconclusive";
     return { label: "worker-health", url, status: res.status, verdict };
   }
   // Body: {"ok":true,"mode":"lemon"|"stripe"|"stripe-only",...,"ready":bool}.
@@ -145,10 +162,10 @@ export function buildTargetsWorker(redirectsText) {
     .some((line) => /^\/checkout\/\S+\s+https:\/\/app\.dictivo\.app\//.test(line.trim()));
 }
 
-export async function checkCheckoutLive(fetchImpl = fetch, log = console, { shipsWorker = false } = {}) {
+export async function checkCheckoutLive(fetchImpl = fetch, log = console, { shipsWorker = false, backoffMs } = {}) {
   const results = [];
   for (const [label, route] of ROUTES) results.push(await probeRoute(fetchImpl, label, route));
-  if (shipsWorker || results.some((result) => result.worker)) results.push(await probeWorkerHealth(fetchImpl));
+  if (shipsWorker || results.some((result) => result.worker)) results.push(await probeWorkerHealth(fetchImpl, WORKER_HEALTH_URL, { backoffMs }));
   let failed = false;
   for (const result of results) {
     const detail = result.reason || result.error || "";
