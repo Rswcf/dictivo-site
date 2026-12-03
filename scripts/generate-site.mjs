@@ -132,20 +132,19 @@ const hasWindowsRelease = release.publicWindowsDownloads === true && hasWindowsA
 const sourceRedirects = existsSync(resolve(root, "_redirects"))
   ? readFileSync(resolve(root, "_redirects"), "utf8")
   : "";
-const localCheckoutTarget = redirectTargetFromSource(
-  "/checkout/local",
-  "https://dictivo.lemonsqueezy.com/checkout/buy/d4cb72ba-68a7-494f-a711-29993b2ea7a1",
-);
-const cloudFastCheckoutTarget = redirectTargetFromSource(
-  "/checkout/cloud-fast",
-  "https://dictivo.lemonsqueezy.com/checkout/buy/2a12baa1-2368-47ac-884b-0721f8b5484d",
-);
-// The $24 renewal (Lemon Squeezy product 1349218): a Local licence with a
-// fresh 12-month window, bought from inside the app with a claim nonce.
+// The checkout Worker on app.dictivo.app answers all three routes and picks the
+// processor (CHECKOUT_MODE). The fallbacks apply only when _redirects lacks a line.
+const localCheckoutTarget = redirectTargetFromSource("/checkout/local", "https://app.dictivo.app/checkout/local");
+const cloudFastCheckoutTarget = redirectTargetFromSource("/checkout/cloud-fast", "https://app.dictivo.app/checkout/cloud-fast");
+// The $24 renewal: a Local licence with a fresh 12-month window, bought from
+// inside the app with a claim nonce.
 const localRenewalCheckoutTarget = redirectTargetFromSource(
   "/checkout/local-renewal",
-  "https://dictivo.lemonsqueezy.com/checkout/buy/c4d5fb99-22fc-434f-b17b-66743f50275a",
+  "https://app.dictivo.app/checkout/local-renewal",
 );
+// The new desktop build opens /billing to manage a Cloud Fast subscription. The
+// Worker's /billing sends it on to the billing portal for the current CHECKOUT_MODE.
+const BILLING_TARGET = "https://app.dictivo.app/billing";
 const transparentPng = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+P+/HgAFeAKBuc622QAAAABJRU5ErkJggg==",
   "base64",
@@ -5916,6 +5915,8 @@ ${RETIRED_FILM_URLS.map(([from, to]) => `${from} ${to} 301`).join("\n")}
 /checkout/local ${localCheckoutTarget} 302
 /checkout/cloud-fast ${cloudFastCheckoutTarget} 302
 /checkout/local-renewal ${localRenewalCheckoutTarget} 302
+/billing ${BILLING_TARGET} 302
+/billing/ ${BILLING_TARGET} 302
 `;
 }
 

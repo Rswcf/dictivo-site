@@ -1,28 +1,37 @@
 User-agent: GPTBot
 Allow: /
+Disallow: /checkout/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /checkout/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /checkout/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /checkout/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /checkout/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /checkout/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /checkout/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /checkout/
 
 User-agent: *
 Allow: /
+Disallow: /checkout/
 
 Sitemap: https://dictivo.app/sitemap.xml

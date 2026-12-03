@@ -67,7 +67,7 @@ test("_routes.json sends every mapped page, and nothing static, to the Function"
   assert.ok(choicePaths.length >= LOCALES.length, `${choicePaths.length} language choice paths`);
   for (const path of choicePaths) assert.ok(routedToFunction(path), `language choice ${path}`);
   for (const path of ["/checkout/local", "/checkout/cloud-fast", "/checkout/local-renewal", "/download/mac",
-    "/downloads/Dictivo-macOS-universal.dmg", "/assets/site.css", "/cloud-fast", "/downloads.json", "/sitemap.xml",
+    "/downloads/Dictivo-macOS-universal.dmg", "/billing", "/billing/", "/assets/site.css", "/cloud-fast", "/downloads.json", "/sitemap.xml",
     "/de/llms.txt", "/about/"]) assert.ok(!routedToFunction(path), path);
   assert.match(readFileSync(`${root}dist/_redirects`, "utf8"), /^\/checkout\/local https:\/\/\S+ 302$/m);
 });

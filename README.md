@@ -629,69 +629,39 @@ When a conversion reads wrong in context, add a `[pattern, replacement]` pair to
 test in `tests/structure/hant.test.mjs`; `tests/structure/zh-hant-output.test.mjs` fails if any Simplified character is
 left on a zh-hant page. The film uses a converted `captions.zh-Hant.vtt` generated at build time.
 
-## Local checkout
+## Checkout routes and /billing
 
-The Dictivo Local pricing CTA points to `/checkout/local`, so the Lemon Squeezy one-time checkout URL can be swapped
-without changing page markup.
+The pricing CTAs and the desktop app open `/checkout/local`, `/checkout/cloud-fast` and
+`/checkout/local-renewal`. The root `_redirects` sends each one with a 302 to the checkout Worker at
+`https://app.dictivo.app/checkout/<same route>`. The Worker reads `CHECKOUT_MODE` and picks the
+processor, so a processor switch needs no site change. The target carries no query, so Pages passes
+the visitor's query string through (`checkout[custom][claim_nonce]`, `checkout[custom][channel]`,
+`app`). The build also writes `/billing` and `/billing/` to `https://app.dictivo.app/billing`.
+All of these paths are excluded from the language Function (`STATIC_EXCLUDES`), and `robots.txt`
+disallows `/checkout/`.
 
-`_redirects` sends `/checkout/local` to the configured Lemon Squeezy Local checkout URL.
-
-Check the current route before deploy. The script accepts either the local pending placeholder or a valid Lemon
-Squeezy checkout URL:
+`scripts/lib/checkout-target.mjs` holds the target rule for the set and check scripts: the Worker URL
+whose path equals the route, or a `*.lemonsqueezy.com` buy URL (rollback only).
 
 ```sh
 node scripts/check-local-checkout.mjs
+node scripts/check-cloud-fast-checkout.mjs
+EXPECT_LOCAL_CHECKOUT_URL=https://app.dictivo.app/checkout/local node scripts/check-local-checkout.mjs
 ```
 
-After replacing the redirect with a Lemon Squeezy URL, verify the exact target:
+To change a target (this changes where paying customers go):
 
 ```sh
-EXPECT_LOCAL_CHECKOUT_URL=https://dictivo.lemonsqueezy.com/checkout/buy/... node scripts/check-local-checkout.mjs
-```
-
-To replace the route safely:
-
-```sh
-node scripts/set-local-checkout.mjs https://dictivo.lemonsqueezy.com/checkout/buy/...
-```
-
-To return to the pending placeholder if needed:
-
-```sh
+node scripts/set-local-checkout.mjs https://app.dictivo.app/checkout/local
+node scripts/set-cloud-fast-checkout.mjs https://app.dictivo.app/checkout/cloud-fast
 node scripts/set-local-checkout.mjs --pending
 ```
 
-## Cloud Fast checkout
-
-Cloud Fast now lives inside the main homepage at `/#cloud-fast` and in the pricing section. Its CTAs point to
-`/checkout/cloud-fast`, so the Lemon Squeezy checkout URL can be swapped without changing page markup.
-
-`_redirects` sends `/checkout/cloud-fast` to the configured Lemon Squeezy checkout URL.
-
-Check the current route before deploy. The script accepts either the local pending placeholder or a valid Lemon
-Squeezy checkout URL:
-
-```sh
-node scripts/check-cloud-fast-checkout.mjs
-```
-
-After replacing the redirect with a Lemon Squeezy URL, verify the exact target:
-
-```sh
-EXPECT_CLOUD_FAST_CHECKOUT_URL=https://dictivo.lemonsqueezy.com/checkout/buy/... node scripts/check-cloud-fast-checkout.mjs
-```
-
-To replace the route safely:
-
-```sh
-node scripts/set-cloud-fast-checkout.mjs https://dictivo.lemonsqueezy.com/checkout/buy/...
-```
-
-To return to the pending placeholder if needed:
-
-```sh
-node scripts/set-cloud-fast-checkout.mjs --pending
-```
+`scripts/check-checkout-live.mjs` runs in the deploy. It requires a 302/303 from each route to
+`app.dictivo.app`, `checkout.stripe.com` or `*.lemonsqueezy.com`. It never requests a checkout route
+on the Worker, because in `stripe` mode each request creates a checkout session. It requests
+`https://app.dictivo.app/checkout/health` instead and fails on 404, 5xx or `"ready": false`.
+A Lemon Squeezy target is still followed with cookie replay.
 
 ## Manual release checklist
 
