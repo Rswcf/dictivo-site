@@ -1,28 +1,54 @@
-// Live probe: follows each public checkout route with cookie replay and
-// fails only on a definitive dead end (404/410 or a redirect loop).
-// Lemon Squeezy stores the cart in a cookie set on the 302 — a cookie-less
-// client lands on a bare /checkout and gets 404 on EVERY store, so cookie
-// replay here is load-bearing, not an optimization.
+// Live probe of the public checkout routes. The deploy workflow runs it after
+// the tests; it calls production, so do not run it from tests.
+//
+// First hop: dictivo.app/checkout/<route> must answer 302/303 to an allowed host.
+// - app.dictivo.app (the checkout Worker): do NOT request the Worker's route. In
+//   "stripe" mode each request creates a checkout session and uses the rate
+//   limit, and this check runs on every deploy and once a day. Request
+//   GET /checkout/health instead, which creates nothing.
+// - *.lemonsqueezy.com (rollback target): follow the chain with cookie replay.
+//   Lemon Squeezy stores the cart in a cookie set on the 302, so a cookie-less
+//   client lands on a bare /checkout and gets 404 on every store.
+// - checkout.stripe.com: accepted, not followed.
+// Fails only on a definitive dead end (404/410, a redirect loop, a disallowed
+// host, a missing Location). Network errors and bot walls only warn.
 
-const ROUTES = [
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { isLemonSqueezyHost } from "./lib/checkout-target.mjs";
+
+export const ROUTES = [
   ["local", "https://dictivo.app/checkout/local"],
   ["cloud-fast", "https://dictivo.app/checkout/cloud-fast"],
+  ["local-renewal", "https://dictivo.app/checkout/local-renewal"],
 ];
+
+export const WORKER_HEALTH_URL = "https://app.dictivo.app/checkout/health";
 
 const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
 
-async function probe(label, startUrl) {
+export function allowedCheckoutHost(hostname) {
+  return hostname === "app.dictivo.app" || hostname === "checkout.stripe.com" || isLemonSqueezyHost(hostname);
+}
+
+const isRedirect = (status) => status >= 300 && status < 400;
+
+async function get(fetchImpl, url, cookies) {
+  const cookieHeader = cookies ? [...cookies.entries()].map(([k, v]) => `${k}=${v}`).join("; ") : "";
+  return fetchImpl(url, {
+    redirect: "manual",
+    headers: { "user-agent": UA, ...(cookieHeader ? { cookie: cookieHeader } : {}) },
+  });
+}
+
+async function followLemonSqueezy(fetchImpl, label, startUrl) {
   let url = startUrl;
   const cookies = new Map();
   for (let hop = 0; hop < 8; hop += 1) {
-    const cookieHeader = [...cookies.entries()].map(([k, v]) => `${k}=${v}`).join("; ");
     let res;
     try {
-      res = await fetch(url, {
-        redirect: "manual",
-        headers: { "user-agent": UA, ...(cookieHeader ? { cookie: cookieHeader } : {}) },
-      });
+      res = await get(fetchImpl, url, cookies);
     } catch (error) {
       return { label, url, status: 0, verdict: "inconclusive", error: String(error) };
     }
@@ -31,9 +57,9 @@ async function probe(label, startUrl) {
       const eq = pair.indexOf("=");
       if (eq > 0) cookies.set(pair.slice(0, eq).trim(), pair.slice(eq + 1).trim());
     }
-    if (res.status >= 300 && res.status < 400) {
+    if (isRedirect(res.status)) {
       const location = res.headers.get("location");
-      if (!location) return { label, url, status: res.status, verdict: "fail" };
+      if (!location) return { label, url, status: res.status, verdict: "fail", reason: "redirect without Location" };
       url = new URL(location, url).toString();
       continue;
     }
@@ -41,19 +67,85 @@ async function probe(label, startUrl) {
     if (res.status === 404 || res.status === 410) return { label, url, status: res.status, verdict: "fail" };
     return { label, url, status: res.status, verdict: "inconclusive" };
   }
-  return { label, url, status: 0, verdict: "fail" };
+  return { label, url, status: 0, verdict: "fail", reason: "redirect loop" };
 }
 
-let failed = false;
-for (const [label, route] of ROUTES) {
-  const result = await probe(label, route);
-  if (result.verdict === "fail") {
-    failed = true;
-    console.error(`FAIL ${label}: ${result.status} at ${result.url} — checkout appears dead.`);
-  } else if (result.verdict === "inconclusive") {
-    console.warn(`WARN ${label}: ${result.status} at ${result.url} — inconclusive${result.error ? ` (${result.error})` : " (bot mitigation?)"}, not failing.`);
-  } else {
-    console.log(`OK ${label}: checkout renders (${result.url}).`);
+// Checks one public route. Never requests a checkout route on the Worker.
+export async function probeRoute(fetchImpl, label, startUrl) {
+  let res;
+  try {
+    res = await get(fetchImpl, startUrl);
+  } catch (error) {
+    return { label, url: startUrl, status: 0, verdict: "inconclusive", error: String(error) };
   }
+  if (res.status === 404 || res.status === 410) return { label, url: startUrl, status: res.status, verdict: "fail" };
+  if (res.status !== 302 && res.status !== 303) {
+    return { label, url: startUrl, status: res.status, verdict: "fail", reason: "expected a 302 or 303 redirect" };
+  }
+  const location = res.headers.get("location");
+  if (!location) return { label, url: startUrl, status: res.status, verdict: "fail", reason: "redirect without Location" };
+  const target = new URL(location, startUrl);
+  if (target.protocol !== "https:" || !allowedCheckoutHost(target.hostname)) {
+    return { label, url: target.toString(), status: res.status, verdict: "fail", reason: "redirect to a host that is not allowed" };
+  }
+  if (target.hostname === "app.dictivo.app") {
+    return { label, url: target.toString(), status: res.status, verdict: "pass", worker: true };
+  }
+  if (isLemonSqueezyHost(target.hostname)) return followLemonSqueezy(fetchImpl, label, target.toString());
+  return { label, url: target.toString(), status: res.status, verdict: "pass" };
 }
-if (failed) process.exit(1);
+
+// GET /checkout/health on the Worker. It reports the mode and creates nothing.
+export async function probeWorkerHealth(fetchImpl, url = WORKER_HEALTH_URL) {
+  let res;
+  try {
+    res = await get(fetchImpl, url);
+  } catch (error) {
+    return { label: "worker-health", url, status: 0, verdict: "inconclusive", error: String(error) };
+  }
+  if (res.status !== 200) {
+    const verdict = res.status === 404 || res.status === 410 || res.status >= 500 ? "fail" : "inconclusive";
+    return { label: "worker-health", url, status: res.status, verdict };
+  }
+  // Body: {"ok":true,"mode":"lemon"|"stripe"|"stripe-only",...,"ready":bool}.
+  // "ready" is false when the current mode lacks a key, price or buy URL; the
+  // Worker then answers every checkout route with 503.
+  let body = null;
+  try {
+    body = await res.json();
+  } catch {
+    return { label: "worker-health", url, status: 200, verdict: "inconclusive", reason: "answer is not JSON" };
+  }
+  const mode = body?.mode ?? null;
+  if (body?.ready === false) {
+    return { label: "worker-health", url, status: 200, verdict: "fail", mode, reason: `mode ${mode} is not ready (missing configuration)` };
+  }
+  return { label: "worker-health", url, status: 200, verdict: "pass", mode };
+}
+
+export async function checkCheckoutLive(fetchImpl = fetch, log = console) {
+  const results = [];
+  for (const [label, route] of ROUTES) results.push(await probeRoute(fetchImpl, label, route));
+  if (results.some((result) => result.worker)) results.push(await probeWorkerHealth(fetchImpl));
+  let failed = false;
+  for (const result of results) {
+    const detail = result.reason || result.error || "";
+    if (result.verdict === "fail") {
+      failed = true;
+      log.error(`FAIL ${result.label}: ${result.status} at ${result.url}${detail ? ` (${detail})` : ""} — checkout appears dead.`);
+    } else if (result.verdict === "inconclusive") {
+      log.warn(`WARN ${result.label}: ${result.status} at ${result.url} — inconclusive${detail ? ` (${detail})` : " (bot mitigation?)"}, not failing.`);
+    } else if (result.label === "worker-health") {
+      log.log(`OK worker-health: ${result.url}${result.mode ? ` (mode ${result.mode})` : ""}.`);
+    } else if (result.worker) {
+      log.log(`OK ${result.label}: ${result.status} to the checkout Worker (${result.url}), not followed.`);
+    } else {
+      log.log(`OK ${result.label}: checkout renders (${result.url}).`);
+    }
+  }
+  return !failed;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  if (!(await checkCheckoutLive())) process.exit(1);
+}
