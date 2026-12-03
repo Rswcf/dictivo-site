@@ -16,8 +16,9 @@ to `https://app.dictivo.app/billing`, excluded from the language Function. `robo
 `/checkout/` for every crawler group. The set and check scripts share
 `scripts/lib/checkout-target.mjs` and still accept a `*.lemonsqueezy.com` target for rollback.
 `check-checkout-live.mjs` no longer follows into the Worker; it checks the first hop and
-`/checkout/health`. Push only after the Worker with `/checkout/*`, `/checkout/health` and
-`/billing` is deployed and verified: the deploy check fails on a 404 from `/checkout/health`.
+`/checkout/health`. A 403, 429 or 5xx on the first hop now warns instead of failing. Push only after the Worker with `/checkout/*`, `/checkout/health` and
+`/billing` is deployed and verified. As a backstop, the deploy check reads `dist/_redirects` and
+fails when `/checkout/health` answers 404, 5xx or `"ready": false` for a build that targets the Worker.
 
 
 ## DeepViews checkout channel — 2026-11-29

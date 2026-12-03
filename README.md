@@ -658,10 +658,12 @@ node scripts/set-local-checkout.mjs --pending
 ```
 
 `scripts/check-checkout-live.mjs` runs in the deploy. It requires a 302/303 from each route to
-`app.dictivo.app`, `checkout.stripe.com` or `*.lemonsqueezy.com`. It never requests a checkout route
-on the Worker, because in `stripe` mode each request creates a checkout session. It requests
-`https://app.dictivo.app/checkout/health` instead and fails on 404, 5xx or `"ready": false`.
-A Lemon Squeezy target is still followed with cookie replay.
+`app.dictivo.app`, `checkout.stripe.com` or `*.lemonsqueezy.com` (a same-site pending anchor also
+passes). It never requests a checkout route on the Worker, because in `stripe` mode each request
+creates a checkout session. It requests `https://app.dictivo.app/checkout/health` instead and fails
+on 404, 5xx or `"ready": false`. It runs before the deploy, so it also requests the health check
+when the build in `dist/_redirects` targets the Worker while production does not yet. A Lemon
+Squeezy target is still followed with cookie replay. A 403, 429 or 5xx on the first hop only warns.
 
 ## Manual release checklist
 

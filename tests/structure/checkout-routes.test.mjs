@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { checkoutTargetError } from "../../scripts/lib/checkout-target.mjs";
-import { allowedCheckoutHost, checkCheckoutLive, probeRoute, probeWorkerHealth } from "../../scripts/check-checkout-live.mjs";
+import { allowedCheckoutHost, buildTargetsWorker, checkCheckoutLive, probeRoute, probeWorkerHealth } from "../../scripts/check-checkout-live.mjs";
 
 // Payment migration (2026-12): the three checkout routes and /billing point to the
 // checkout Worker on app.dictivo.app. The Worker picks the processor, so the site
@@ -71,7 +71,6 @@ test("a 302 to the Worker passes without requesting the Worker route", async () 
 test("a redirect to another host, a 404 or a 200 page fails", async () => {
   for (const [answer, reason] of [
     [{ status: 302, headers: { location: "https://evil.example/pay" } }, "other host"],
-    [{ status: 301, headers: { location: "https://app.dictivo.app/checkout/local" } }, "301"],
     [{ status: 302 }, "no Location"],
     [{ status: 404 }, "404"],
     [{ status: 200 }, "page instead of redirect"],
@@ -79,6 +78,18 @@ test("a redirect to another host, a 404 or a 200 page fails", async () => {
     const { impl } = fakeFetch({ "https://dictivo.app/checkout/local": answer });
     assert.equal((await probeRoute(impl, "local", "https://dictivo.app/checkout/local")).verdict, "fail", reason);
   }
+});
+
+test("a bot wall or an outage on the first hop only warns", async () => {
+  for (const status of [301, 403, 429, 500, 503]) {
+    const { impl } = fakeFetch({ "https://dictivo.app/checkout/local": { status, headers: { location: "https://app.dictivo.app/checkout/local" } } });
+    assert.equal((await probeRoute(impl, "local", "https://dictivo.app/checkout/local")).verdict, "inconclusive", status);
+  }
+});
+
+test("the pending placeholder passes", async () => {
+  const { impl } = fakeFetch({ "https://dictivo.app/checkout/local": { status: 302, headers: { location: "/#checkout-local-pending" } } });
+  assert.equal((await probeRoute(impl, "local", "https://dictivo.app/checkout/local")).verdict, "pass");
 });
 
 test("a Lemon Squeezy target is followed with cookie replay", async () => {
@@ -108,6 +119,22 @@ test("the full live check asks the Worker only for /checkout/health", async () =
   const quiet = { log() {}, warn() {}, error() {} };
   assert.equal(await checkCheckoutLive(impl, quiet), true);
   assert.deepEqual(calls.filter((url) => url.startsWith("https://app.dictivo.app/")), ["https://app.dictivo.app/checkout/health"]);
+});
+
+// The check runs before the deploy. When the build in dist/ targets the Worker, the Worker
+// must answer /checkout/health even while production still redirects to Lemon Squeezy.
+test("the health check runs for a build that targets the Worker, whatever production shows", async () => {
+  assert.equal(buildTargetsWorker(readFileSync(`${root}dist/_redirects`, "utf8")), true);
+  assert.equal(buildTargetsWorker("/checkout/local https://dictivo.lemonsqueezy.com/checkout/buy/x 302\n"), false);
+  const answers = {};
+  for (const route of ROUTES) answers[`https://dictivo.app${route}`] = { status: 302, headers: { location: "https://dictivo.lemonsqueezy.com/checkout/buy/x" } };
+  answers["https://dictivo.lemonsqueezy.com/checkout/buy/x"] = { status: 200 };
+  const quiet = { log() {}, warn() {}, error() {} };
+  const missing = fakeFetch({ ...answers, "https://app.dictivo.app/checkout/health": { status: 404 } });
+  assert.equal(await checkCheckoutLive(missing.impl, quiet, { shipsWorker: true }), false, "Worker not deployed");
+  const unused = fakeFetch(answers);
+  assert.equal(await checkCheckoutLive(unused.impl, quiet), true, "Lemon Squeezy build needs no Worker");
+  assert.ok(!unused.calls.some((url) => url.startsWith("https://app.dictivo.app/")));
 });
 
 test("robots.txt keeps every crawler out of /checkout/", () => {
