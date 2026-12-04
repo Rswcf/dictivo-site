@@ -1,6 +1,9 @@
 # Source for the checkout targets only. scripts/generate-site.mjs reads these three
 # lines (scripts/set-*-checkout.mjs edit them) and writes every other rule into
-# dist/_redirects itself, including the download routes for the current release.
-/checkout/local https://dictivo.lemonsqueezy.com/checkout/buy/d4cb72ba-68a7-494f-a711-29993b2ea7a1 302
-/checkout/cloud-fast https://dictivo.lemonsqueezy.com/checkout/buy/2a12baa1-2368-47ac-884b-0721f8b5484d 302
-/checkout/local-renewal https://dictivo.lemonsqueezy.com/checkout/buy/c4d5fb99-22fc-434f-b17b-66743f50275a 302
+# dist/_redirects itself, including /billing and the download routes for the
+# current release. Since the payment migration each target is the checkout Worker
+# on app.dictivo.app, which picks the processor; a lemonsqueezy.com URL is still
+# accepted for rollback.
+/checkout/local https://app.dictivo.app/checkout/local 302
+/checkout/cloud-fast https://app.dictivo.app/checkout/cloud-fast 302
+/checkout/local-renewal https://app.dictivo.app/checkout/local-renewal 302

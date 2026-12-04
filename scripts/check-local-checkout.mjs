@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { checkoutTargetError } from "./lib/checkout-target.mjs";
 
 const root = resolve(new URL("..", import.meta.url).pathname);
 const publicRoot = resolve(root, "dist");
@@ -9,7 +10,6 @@ const page = readFileSync(resolve(publicRoot, "index.html"), "utf8");
 const route = "/checkout/local";
 const pendingTarget = "/#checkout-local-pending";
 const expectedUrl = process.env.EXPECT_LOCAL_CHECKOUT_URL?.trim();
-const lemonSqueezyHostSuffix = ".lemonsqueezy.com";
 
 if (!page.includes('href="/checkout/local" data-local-checkout')) {
   fail("Local pricing CTA must point to /checkout/local.");
@@ -47,21 +47,8 @@ if (expectedUrl) {
 }
 
 function validateCheckoutUrl(value, label) {
-  let parsed;
-  try {
-    parsed = new URL(value);
-  } catch {
-    fail(`${label} must be a valid absolute URL.`);
-  }
-  if (parsed.protocol !== "https:") {
-    fail(`${label} must be an HTTPS Lemon Squeezy checkout URL.`);
-  }
-  if (!(parsed.hostname === "lemonsqueezy.com" || parsed.hostname.endsWith(lemonSqueezyHostSuffix))) {
-    fail(`${label} must be hosted on lemonsqueezy.com.`);
-  }
-  if (parsed.username || parsed.password || parsed.hash) {
-    fail(`${label} must not include credentials or a URL fragment.`);
-  }
+  const error = checkoutTargetError(route, value);
+  if (error) fail(`${label} ${error}`);
 }
 
 function fail(message) {

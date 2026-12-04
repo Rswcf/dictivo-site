@@ -1,11 +1,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { checkoutTargetError } from "./lib/checkout-target.mjs";
 
 const root = resolve(new URL("..", import.meta.url).pathname);
 const redirectsPath = resolve(root, "_redirects");
 const route = "/checkout/cloud-fast";
 const pendingTarget = "/#cloud-fast";
-const lemonSqueezyHostSuffix = ".lemonsqueezy.com";
 
 const rawTarget = process.argv[2]?.trim();
 if (!rawTarget) {
@@ -35,29 +35,8 @@ writeFileSync(redirectsPath, nextLines.join("\n"));
 console.log(`Updated ${route} -> ${target}`);
 
 function validateCheckoutUrl(value) {
-  let parsed;
-  try {
-    parsed = new URL(value);
-  } catch {
-    fail("Checkout URL must be a valid absolute URL.");
-  }
-
-  if (parsed.protocol !== "https:") {
-    fail("Checkout URL must use HTTPS.");
-  }
-  if (!isLemonSqueezyHost(parsed.hostname)) {
-    fail("Checkout URL must be hosted on lemonsqueezy.com.");
-  }
-  if (parsed.username || parsed.password) {
-    fail("Checkout URL must not include credentials.");
-  }
-  if (parsed.hash) {
-    fail("Checkout URL must not include a URL fragment.");
-  }
-}
-
-function isLemonSqueezyHost(hostname) {
-  return hostname === "lemonsqueezy.com" || hostname.endsWith(lemonSqueezyHostSuffix);
+  const error = checkoutTargetError(route, value);
+  if (error) fail(`Checkout URL ${error}`);
 }
 
 function fail(message) {

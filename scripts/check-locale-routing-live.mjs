@@ -61,7 +61,8 @@ await expect("?lang= works on English-only pages", visit("/guides/mac-dictation-
 await expect("?lang= works on pages outside translated sections", visit("/media-kit/?lang=en", { headers: { "sec-fetch-site": "same-origin" } }), (r) => [status(r, 302), location(r, "/media-kit/"), header(r, "set-cookie", /^dictivo_lang=en;/)]);
 await expect("crawler is never redirected", visit("/", { headers: { cookie: "dictivo_lang=fr", "user-agent": GOOGLEBOT } }), (r) => [status(r, 200), route(r, "automated"), noPrompt(r)]);
 await expect("internal click is never redirected", visit("/", { headers: { cookie: "dictivo_lang=fr", "sec-fetch-site": "same-origin" } }), (r) => [status(r, 200), route(r, "internal")]);
-await expect("checkout stays a static redirect", visit("/checkout/local"), (r) => [status(r, 302), header(r, "location", /^https:\/\/dictivo\.lemonsqueezy\.com\//), r.headers.has("x-dictivo-locale-route") && "Function ran on checkout"]);
+await expect("checkout stays a static redirect", visit("/checkout/local"), (r) => [status(r, 302), header(r, "location", /^https:\/\/(app\.dictivo\.app\/checkout\/local$|dictivo\.lemonsqueezy\.com\/)/), r.headers.has("x-dictivo-locale-route") && "Function ran on checkout"]);
+await expect("billing stays a static redirect", visit("/billing"), (r) => [status(r, 302), header(r, "location", /^https:\/\/app\.dictivo\.app\/billing$/), r.headers.has("x-dictivo-locale-route") && "Function ran on billing"]);
 await expect("download stays a static redirect", visit("/download/mac"), (r) => [status(r, 302), header(r, "location", /^https:\/\/api\.dictivo\.app\//)]);
 await expect("assets do not invoke the Function", visit("/assets/site.css", { headers: { accept: "text/css", "sec-fetch-dest": "style" } }), (r) => [status(r, 200), r.headers.has("x-dictivo-locale-route") && "Function ran on asset"]);
 await expect("slash canonicalization still works", visit("/de"), (r) => [status(r, 308), location(r, "/de/")]);
