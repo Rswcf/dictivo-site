@@ -16,7 +16,7 @@ import { IMPRESSUM_CONTACT, IMPRESSUM_PAGE } from "./impressum.mjs";
 const LEGAL_LASTMOD = "2026-08-01";
 // Revised for optional desktop acquisition-channel sharing (2026-10-17); 2026-11-24: the Local trial
 // is 7 days instead of 14; 2026-11-28: trial milestone and reminder payloads include trial length in days (v0.3.60).
-const PRIVACY_LASTMOD = "2026-11-28";
+const PRIVACY_LASTMOD = "2026-12-06";
 // The terms changed with the tax-inclusive price statement (09-16) and the licence-use sentence (09-26).
 const TERMS_LASTMOD = "2026-09-26";
 
@@ -118,6 +118,8 @@ export const TRUST_PAGES = [
         title: "Purchases, licenses, and support",
         paragraphs: [
           "When you buy Dictivo, the checkout provider handles payment details, billing address, tax calculation, receipts, and payment security. Dictivo receives the information needed to issue and validate the license.",
+          "Since December 2026, new purchases are processed by Stripe (Stripe Managed Payments). Stripe is the merchant of record: it is the seller on your receipt and processes your payment details, billing address, tax data, and receipts under its own privacy policy (stripe.com/privacy). Checkout can offer Link, Stripe's service for saved payment details; if you use it, Link stores those details under its own privacy policy (link.com/privacy). Earlier purchases and existing subscriptions stay with the provider named on their receipt until they move.",
+          "Dictivo never receives your card number. From Stripe, Dictivo receives your email address, the product you bought, and the order and subscription references. We use them to issue your license key, email it to you, and keep the license status current, for example when a subscription renews, ends, or is refunded.",
           "When you follow a recognized campaign or referral link, the website may pass a short source label, such as reddit or google, to checkout. We associate that label with payment events to understand which channels bring purchases. We do not pass dictation content, practice text, search queries, or website visit identifiers to checkout. This does not use cookies or browser storage; visits without a recognized source remain unattributed.",
           "In desktop versions that offer source sharing, you can separately agree to share a registered channel name with your trial milestones and future purchases. The desktop app stores that choice locally for up to 90 days. You can stop future sharing in Settings › Privacy; previously processed statistics are not recalled. Website visitor identifiers, browsing history, audio and transcript text are not passed with the label. This choice is optional and does not affect the trial or purchase.",
           "If you email support, we use your message, email address, order reference, and related troubleshooting details only to answer the request and operate the customer relationship.",
