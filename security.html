@@ -188,10 +188,10 @@
               </tr>
               <tr>
                 <th scope="row">app.dictivo.app</th>
-                <td>Trial start; the first Local trial transcription you paste or copy; once when the app is first opened and when microphone (on a Mac also accessibility) access is decided; usage statistics only if you opt in; purchase claims after you start a checkout, until the licence arrives; Local price and renewal information when that screen opens; the optional trial reminder, only if you ask for it</td>
-                <td>Hashed device id, platform, app version, timestamps; install census (first open, permission state); trial reminder email address (optional, deleted when sent); a one-time checkout nonce (the reply carries the licence key and product family); statistics events carry operational metadata — never content</td>
+                <td>Trial start; the first Local trial transcription you paste or copy; once when the app is first opened and when microphone (on a Mac also accessibility) access is decided; usage statistics only if you opt in; purchase claims after you start a checkout, until the licence arrives; Local price and renewal information when that screen opens; the optional trial reminder, only if you ask for it; the licence service: when you activate, refresh or remove a licence, once after a reinstall restores a licence, and once to register a licence saved by an earlier version</td>
+                <td>Hashed device id, platform, app version, timestamps; install census (first open, permission state); trial reminder email address (optional, deleted when sent); a one-time checkout nonce (the reply carries the licence key and product family); statistics events carry operational metadata — never content; for a licence: the licence key and a short device label that the app creates (activation), or the licence key and instance id (refresh, removal)</td>
                 <td>Unchanged</td>
-                <td>Yes; paste the licence key manually after buying</td>
+                <td>Yes, once your licence is active; activating, refreshing or removing a licence needs it</td>
               </tr>
               <tr>
                 <th scope="row">api.dictivo.app</th>
@@ -199,13 +199,6 @@
                 <td>The recording, its duration, language, audio format and the output style you chose; session and device identifiers (licence key, instance id, device id and label, platform, app version)</td>
                 <td>Recordings started while locked are not uploaded. A Cloud Fast recording already in progress when you lock finishes as Cloud Fast, and Cloud Fast licence or status checks may still contact this service.</td>
                 <td>Yes, if you never use Cloud Fast</td>
-              </tr>
-              <tr>
-                <th scope="row">Licence service (third-party merchant; hostname in Settings › Privacy › Connections)</th>
-                <td>When you activate, refresh or remove a licence; once after a reinstall restores a licence</td>
-                <td>Licence key and a short device label that the app creates</td>
-                <td>Unchanged</td>
-                <td>Except during activation</td>
               </tr>
               <tr>
                 <th scope="row">huggingface.co (model mirror fallback)</th>
@@ -216,7 +209,7 @@
               </tr>
               <tr>
                 <th scope="row">Run check (Settings › Account & Billing)</th>
-                <td>Only when you click it: probes the update host, app.dictivo.app, the Cloud Fast service and the licence service</td>
+                <td>Only when you click it: probes the update host, app.dictivo.app and the Cloud Fast service</td>
                 <td>Nothing beyond the probe requests</td>
                 <td>Unchanged</td>
                 <td>—</td>
@@ -225,7 +218,9 @@
           </table>
         </div>
         <p>
-          The <a href="/docs/connections/">network connections reference</a> lists every path on each host, what
+          From version 0.3.61 the licence service runs on app.dictivo.app. Earlier versions send licence calls to
+          the previous merchant's licence service instead. The
+          <a href="/docs/connections/">network connections reference</a> lists every path on each host, what
           triggers each request, and what happens when your network blocks it.
         </p>
         <p>
@@ -281,7 +276,7 @@
           to acknowledge within two business days and to ship a fix or mitigation as quickly as the severity warrants.
         </p>
         <p>
-          Last reviewed <time datetime="2026-11-28">November&nbsp;28,&nbsp;2026</time>.
+          Last reviewed <time datetime="2026-12-15">December&nbsp;15,&nbsp;2026</time>.
         </p>
       </section>
     </main>

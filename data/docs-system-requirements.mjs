@@ -1,7 +1,7 @@
 import { DOCS_CHECKED_VERSION } from "./docs-shared.mjs";
 
 // Docs page S (Batch B2): what Dictivo needs on a Mac and on Windows x64. Every fact comes from the
-// desktop app at tag v0.3.60 (DOCS_CHECKED_VERSION), from the installed 0.3.57 app, or from a page
+// desktop app at tag v0.3.61 (DOCS_CHECKED_VERSION), from the installed 0.3.57 app, or from a page
 // the site already publishes:
 // - recording limits (since 0.3.59): recordingLimits.ts RECORDING_LIMITS and deliversTranscript,
 //   displayLanguage.ts recordingLimit (banners; History or the window after an automatic stop);

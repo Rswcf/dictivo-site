@@ -2,7 +2,7 @@ import { DOCS_CHECKED_VERSION } from "./docs-shared.mjs";
 
 // Docs page C (Batch B2): every host the Dictivo desktop app can contact, with its paths, when it
 // connects, what it sends and what happens if a network blocks it. Every fact comes from the desktop
-// app at tag v0.3.60 (DOCS_CHECKED_VERSION) or from security.html #network-traffic:
+// app at tag v0.3.61 (DOCS_CHECKED_VERSION) or from security.html #network-traffic:
 // - the two Dictivo service hosts and their jobs: serviceHosts.ts; the window's allowed hosts:
 //   tauri.conf.json app.security.csp (connect-src);
 // - downloads.dictivo.app: tauri.conf.json plugins.updater.endpoints, lib.rs
@@ -12,21 +12,27 @@ import { DOCS_CHECKED_VERSION } from "./docs-shared.mjs";
 //   the "Share how you found Dictivo" consent in AcquisitionSource.tsx), trialReminder.ts,
 //   analyticsEmitter.ts (opt-in, off by default: displayLanguage.ts shareUsageStatsBody),
 //   cloudFastEngine.ts claimParkedLicense, localOffer.ts (fetchLocalOffer, localOfferWanted);
+//   since 0.3.61 also the license service: license.rs LICENSE_SERVICE_BASE_URL and service_post
+//   (/v1/licenses/activate, validate, deactivate). Activation sends licenseKey, instanceName,
+//   productFamily, platform and appVersion (LicenseActivateRequest); validate and deactivate send
+//   licenseKey and instanceId (LicenseInstanceRequest). The instanceName is a label the app builds,
+//   "Dictivo on <navigator.platform>" (SettingsView.tsx handleActivate, App.tsx localInstanceName),
+//   not the computer's name; the in-app Connections row says otherwise. When: activate, refresh,
+//   remove, the refresh after lib.rs restore_from_credential_store, and lib.rs setup ->
+//   license.rs register_cached_seats_once (a validate for a license an earlier version saved, tried
+//   at each launch until the service confirms the seat: seat_registration_needed);
 // - api.dictivo.app: cloudFastEngine.ts (entitlement, transcribe), license.rs
 //   license_cloud_fast_session and cloud_fast_deactivate_device, App.tsx and SettingsView.tsx (when
 //   the entitlement is refreshed), serviceHosts.ts (pre-0.3.51 use);
-// - api.lemonsqueezy.com: license.rs (activate, validate, deactivate; instance_name on activation,
-//   instance_id afterwards), lib.rs restore_from_credential_store. The instance_name is a label the
-//   app builds, "Dictivo on <navigator.platform>" (SettingsView.tsx handleActivate, App.tsx
-//   localInstanceName), not the computer's name; the in-app Connections row says otherwise;
+// - builds before 0.3.61 sent the license calls to api.lemonsqueezy.com (license.rs at v0.3.60);
 // - the Cloud Fast device label: license.rs cloud_fast_device_label ("Dictivo on <os> <arch>");
 // - huggingface.co: private_fast.rs (second download source), model_download.rs (tried after the first);
-// - Run check: network_diagnostics.rs (four probes, the placeholder key);
+// - Run check: network_diagnostics.rs (three probes, all on dictivo.app hosts, since 0.3.61);
 // - the in-app wording of When / What it sends / If your network blocks it: displayLanguage.ts
 //   privacy.connections; links open in the browser: privacy.connectionsIntro.
-// The host of the license service is written as its hostname only, never the merchant's name.
+// A license host is written as its hostname only, never the merchant's name.
 // No price on this page.
-export const DOCS_CONNECTIONS_LASTMOD = "2026-11-29";
+export const DOCS_CONNECTIONS_LASTMOD = "2026-12-15";
 
 const code = (path) => `<code>${path}</code>`;
 
@@ -48,7 +54,7 @@ export function docsConnectionsCopy({ windows }) {
     lastmod: DOCS_CONNECTIONS_LASTMOD,
     title: "Every server the Dictivo desktop app contacts, and why",
     lede: "Reference facts about every host the Dictivo desktop app can contact: the paths it calls, when it calls them, what each request carries, and what happens if your network blocks it.",
-    answer: "The Dictivo desktop app can contact five hosts: downloads.dictivo.app, app.dictivo.app, api.dictivo.app, api.lemonsqueezy.com and huggingface.co. Of these, api.dictivo.app serves only Cloud Fast, and huggingface.co is only a fallback for model downloads. The only request that carries audio is a Cloud Fast transcription. The list below is the one the app shows under Settings › Privacy › Connections, with the paths added.",
+    answer: "The Dictivo desktop app can contact four hosts: downloads.dictivo.app, app.dictivo.app, api.dictivo.app and huggingface.co. Of these, api.dictivo.app serves only Cloud Fast, and huggingface.co is only a fallback for model downloads. The only request that carries audio is a Cloud Fast transcription. The list below is the one the app shows under Settings › Privacy › Connections, with the paths added.",
     answerLinks: [
       ["The security page's host table", "/security/#network-traffic"],
       ["Check it with a network monitor", "/privacy/local-dictation-network-test/"],
@@ -84,11 +90,12 @@ export function docsConnectionsCopy({ windows }) {
                 `${code("/v1/analytics/events")} (usage statistics)`,
                 `${code("/v1/cloud-fast/claim")} (purchase claim, for Local and Cloud Fast purchases)`,
                 `${code("/v1/local-offer")} (Local price)`,
+                `${code("/v1/licenses/activate")}, ${code("/v1/licenses/validate")} and ${code("/v1/licenses/deactivate")} (license service)`,
                 `${code("/health")} (Run check)`,
               ].join("; ") },
-              "Once when the app is first opened. When microphone access, and on a Mac accessibility access, is decided. When your trial starts, and when your first trial transcript is copied or pasted. The trial reminder only if you ask for it: once to save it, once to cancel it. Usage statistics only if you turn them on. After you start a purchase in the app, until your license arrives. The Local price and renewal address when a screen that shows the Local offer opens. Run check.",
-              "A device id that does not name you (a hash), your platform and your app version. The install report adds the first-open time and the permission result as one word: granted, denied or no audio. The trial report adds the trial's start and activation times, its length in days and a yes/no flag, and the channel you found Dictivo through only if you agreed to share it. The reminder sends the email address you typed, your interface language and the trial's start date and length. A purchase claim sends a one-time code; the reply carries your license key and the product it is for. The Local price request sends nothing about you. Statistics events describe how the app was used, never your audio, your text, or file and app names.",
-              "Dictivo keeps working, including the trial. After a purchase, paste the license key from your email yourself. The app shows no Local price.",
+              "Once when the app is first opened. When microphone access, and on a Mac accessibility access, is decided. When your trial starts, and when your first trial transcript is copied or pasted. The trial reminder only if you ask for it: once to save it, once to cancel it. Usage statistics only if you turn them on. After you start a purchase in the app, until your license arrives. The Local price and renewal address when a screen that shows the Local offer opens. When you activate, refresh or remove a license, Local or Cloud Fast, and once after a reinstall restores one. After an update from an earlier version, once to register a license that version saved, tried again at each launch until it succeeds. Run check.",
+              "A device id that does not name you (a hash), your platform and your app version. The install report adds the first-open time and the permission result as one word: granted, denied or no audio. The trial report adds the trial's start and activation times, its length in days and a yes/no flag, and the channel you found Dictivo through only if you agreed to share it. The reminder sends the email address you typed, your interface language and the trial's start date and length. A purchase claim sends a one-time code; the reply carries your license key and the product it is for. The Local price request sends nothing about you. Statistics events describe how the app was used, never your audio, your text, or file and app names. A license activation sends your license key, a short device label that Dictivo creates, whether it is a Local or Cloud Fast license, your platform and your app version. A refresh or a removal sends the license key and its activation id.",
+              "Dictivo keeps working, including the trial and a license that is already active. After a purchase, paste the license key from your email yourself. The app shows no Local price. Activating, refreshing or removing a license, or restoring one after a reinstall, needs this connection.",
             ],
             [
               "api.dictivo.app",
@@ -104,13 +111,6 @@ export function docsConnectionsCopy({ windows }) {
               "Local dictation keeps working. Cloud Fast does not.",
             ],
             [
-              "api.lemonsqueezy.com",
-              { html: [code("/v1/licenses/activate"), code("/v1/licenses/validate"), code("/v1/licenses/deactivate")].join("; ") },
-              "When you activate, refresh or remove a license, Local or Cloud Fast, and once after a reinstall restores one. Run check. Not at every launch.",
-              "Your license key and a short device label that Dictivo creates. A refresh or a removal sends the license key and its activation id.",
-              "Dictivo keeps working with a license that is already active. Activating, refreshing or removing one, or restoring one after a reinstall, needs this connection.",
-            ],
-            [
               "huggingface.co",
               { html: "The model file only" },
               "Only if a model download from downloads.dictivo.app fails.",
@@ -124,10 +124,10 @@ export function docsConnectionsCopy({ windows }) {
           width: 1440,
           height: 952,
           alt: "Dictivo 0.3.60 Settings > Privacy > Connections expanded to show the server-by-server list starting with downloads.dictivo.app and app.dictivo.app",
-          caption: "Dictivo 0.3.60 Settings › Privacy › Connections: the in-app server-by-server list. The table above also names the trial length that the trial report and the reminder send.",
+          caption: "Dictivo 0.3.60 Settings › Privacy › Connections: the in-app server-by-server list. Since 0.3.61 the app.dictivo.app row is titled Licences, trial, purchases and statistics, and the list has no separate license row. The table above also names the trial length that the trial report and the reminder send.",
         },
         notes: [
-          "When Dictivo starts at login, it waits about one minute before the update check and before the license check that follows a reinstall.",
+          "When Dictivo starts at login, it waits about one minute before the update check and before the license checks it makes at launch: the one that follows a reinstall, and the one that registers a license saved by an earlier version.",
           "Lock Cloud Fast changes only the api.dictivo.app row. While it is on, no recording you start is uploaded. A Cloud Fast recording already in progress when you lock finishes as Cloud Fast, and Cloud Fast license or status checks may still contact api.dictivo.app.",
         ],
         links: [
@@ -169,12 +169,11 @@ export function docsConnectionsCopy({ windows }) {
         ],
         bullets: [
           { html: `${code("https://downloads.dictivo.app/latest.json")}, the update check` },
-          { html: `${code("https://app.dictivo.app/health")}, trial reports and purchases` },
+          { html: `${code("https://app.dictivo.app/health")}, license activation, trial reports and purchases` },
           { html: `${code("https://api.dictivo.app/health")}, Cloud Fast` },
-          { html: `${code("https://api.lemonsqueezy.com/v1/licenses/validate")}, the license service` },
         ],
         notes: [
-          "The license test sends a placeholder key, not yours. No test sends anything about you or your work.",
+          "No test sends a license key or anything else about you or your work.",
         ],
       },
       {
@@ -191,14 +190,14 @@ export function docsConnectionsCopy({ windows }) {
         ],
         bullets: [
           { html: `${code("downloads.dictivo.app")}, for updates and models` },
-          { html: `${code("app.dictivo.app")}, for reports, the Local price and purchase claims` },
+          { html: `${code("app.dictivo.app")}, for license activation, reports, the Local price and purchase claims` },
           { html: `${code("api.dictivo.app")}, for Cloud Fast only` },
-          { html: `${code("api.lemonsqueezy.com")}, for license activation` },
           { html: `${code("huggingface.co")}, the model fallback` },
           { html: `${code("dictivo.app")}, for links that open in the browser` },
         ],
         notes: [
           "If you never use Cloud Fast, Dictivo works without api.dictivo.app. Checkout and billing pages open in the browser and can need more hosts there.",
+          "Versions before 0.3.61 sent license activation, refresh and removal to api.lemonsqueezy.com instead of app.dictivo.app. Allow that host too while older versions run on your network.",
           `To verify, watch Dictivo and its helper processes with a per-app network monitor: ${monitors}. Dictate in Local mode, then block the network and dictate again.`,
           "If you see Dictivo contact a host that is not on this page, email support@dictivo.app with the host, the time and your Dictivo version.",
         ],
@@ -212,15 +211,15 @@ export function docsConnectionsCopy({ windows }) {
       ],
       [
         "Which hosts do I allow on a company network?",
-        "downloads.dictivo.app, app.dictivo.app, api.dictivo.app, api.lemonsqueezy.com and huggingface.co, over HTTPS, plus dictivo.app for links that open in the browser. Without api.dictivo.app, everything except Cloud Fast works.",
+        "downloads.dictivo.app, app.dictivo.app, api.dictivo.app and huggingface.co, over HTTPS, plus dictivo.app for links that open in the browser. Without api.dictivo.app, everything except Cloud Fast works.",
       ],
       [
         "Why does Dictivo contact app.dictivo.app if I turned statistics off?",
-        "The trial and install reports go there whatever the statistics setting says. They carry a hashed device id that does not name you and no audio or text. The list on this page names every field. The Local price and purchase claims use this host too.",
+        "The trial and install reports go there whatever the statistics setting says. They carry a hashed device id that does not name you and no audio or text. The list on this page names every field. The Local price, purchase claims and the license service use this host too.",
       ],
       [
         "Does the license check run every time I start Dictivo?",
-        "No. Dictivo contacts api.lemonsqueezy.com when you activate, refresh or remove a license, and once after a reinstall restores one. A license that is already active works offline.",
+        "No. Dictivo contacts the license service on app.dictivo.app when you activate, refresh or remove a license, and once after a reinstall restores one. After an update from an earlier version, it registers a license that version saved once, and tries again at the next launch until that works. A license that is already active works offline.",
       ],
       [
         "What is huggingface.co doing in the list?",

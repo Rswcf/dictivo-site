@@ -5,6 +5,22 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## Docs re-read against desktop 0.3.61: the license service is app.dictivo.app — 2026-12-15
+
+Desktop 0.3.61 sends every license call (`/v1/licenses/activate`, `validate`, `deactivate`) to
+`https://app.dictivo.app` (`license.rs` `LICENSE_SERVICE_BASE_URL`), for `DCTV-` keys and older
+keys alike. `/docs/connections/`, `/docs/offline/` and `/docs/license-and-devices/` now name four
+hosts, put the license paths on the `app.dictivo.app` row, drop the license probe from Run check, and
+describe the one-time launch check that registers a license an earlier version saved
+(`register_cached_seats_once`, retried each launch until it succeeds). `/security/` folds the
+third-party licence row into the `app.dictivo.app` row. The connections allow-list notes that
+versions before 0.3.61 still call `api.lemonsqueezy.com`. `DOCS_CHECKED_VERSION` is 0.3.61 on all
+docs pages; the other five pages' cited sources did not change between the tags. The third-party
+"(checked …)" stamps now read `DOCS_SOURCES_CHECKED`, which stays 2026-11-26 until someone opens
+those sources again. The Connections screenshot is still the 0.3.60 one; its caption says that 0.3.61 renamed the
+`app.dictivo.app` row and dropped the license row.
+
+
 ## Checkout routes and /billing point to the checkout Worker — 2026-12-03
 
 Payment migration, site PR 4 (plan in the app repo:
