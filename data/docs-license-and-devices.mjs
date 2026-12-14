@@ -2,13 +2,14 @@ import { LOCAL_OFFER } from "./local-offer.mjs";
 
 // Docs page L (Batch B2): what one Dictivo Local license covers, activation without an account, how
 // devices are counted and moved, reinstall and the system keychain, the trial, and refunds. Every
-// fact comes from the desktop app at tag v0.3.60 (DOCS_CHECKED_VERSION) or from a page the site
+// fact comes from the desktop app at tag v0.3.61 (DOCS_CHECKED_VERSION) or from a page the site
 // already publishes:
 // - what the license includes, devices, commercial use, no account, platforms: data/local-offer.mjs,
 //   data/local-offer-copy.mjs (pricingFaqs), data/pricing-page.mjs, data/trust-pages.mjs (terms);
 // - Cloud Fast is a separate license that never unlocks Local: license.rs local_license_unlocks_paid_models;
-// - activation, the license host and what it receives: license.rs (activate/validate/deactivate URLs),
-//   displayLanguage.ts Connections row 4. The app labels the activation "Dictivo on <platform>"
+// - activation, the license host and what it receives: license.rs LICENSE_SERVICE_BASE_URL
+//   (app.dictivo.app since 0.3.61, for new and older keys alike), service_post, LicenseActivateRequest;
+//   displayLanguage.ts Connections row 2. The app labels the activation "Dictivo on <platform>"
 //   (SettingsView.tsx handleActivate, App.tsx localInstanceName), so the page says "a short device
 //   label" rather than "computer name";
 // - the same key on the same device spends no activation: license.rs activate_license_in_slot;
@@ -20,10 +21,13 @@ import { LOCAL_OFFER } from "./local-offer.mjs";
 //   displayLanguage.ts storage rows; restore without a new activation: lib.rs setup;
 // - the trial starts with a local file write and has a keychain copy: license.rs ensure_local_trial_started;
 // - refunds: data/trust-pages.mjs (refund); a disabled key and the status check: license.rs
-//   friendly_activation_error, refresh_license_in_slot, local_license_unlocks_paid_models_from_license.
+//   friendly_activation_error, refresh_license_in_slot, local_license_unlocks_paid_models_from_license;
+// - the one-time registration of a license an earlier version saved: lib.rs setup,
+//   license.rs register_cached_seats_once and seat_registration_needed (retried at each launch).
 // The Local price is the page's one price, a token in "What you buy".
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const DOCS_LICENSE_LASTMOD = "2026-11-24";
+// 2026-12-15: since 0.3.61 the license service is app.dictivo.app.
+export const DOCS_LICENSE_LASTMOD = "2026-12-15";
 
 const devices = LOCAL_OFFER.personalDevices;
 const months = LOCAL_OFFER.includedUpdateMonths;
@@ -83,7 +87,7 @@ export function docsLicenseCopy({ windows }) {
         notes: [
           "A link that starts with dictivo://activate?key= opens Dictivo with your key filled in. Check the key and click Activate.",
           "If you start the purchase from inside Dictivo, the app receives the key after checkout and activates it on its own.",
-          "Activation sends your license key and a short device label that Dictivo creates to the license service at api.lemonsqueezy.com. It sends no audio and no transcripts.",
+          "Activation sends your license key, a short device label that Dictivo creates, your platform and your app version to the license service at app.dictivo.app. It sends no audio and no transcripts.",
         ],
         links: [["Every connection Dictivo makes", "/docs/connections/"]],
       },
@@ -119,7 +123,7 @@ export function docsLicenseCopy({ windows }) {
         ],
         notes: [
           `When you reinstall Dictivo, or the data folder is gone, Dictivo restores the license from the keychain copy at launch. It then checks the license once with the license service. This check does not use one of your ${devices} devices.`,
-          "Dictivo does not check the license on every launch. It checks when you activate, refresh or remove the license, and once after a restore.",
+          "Dictivo does not check the license on every launch. It checks when you activate, refresh or remove the license, and once after a restore. After an update from an earlier version, it checks a license that version saved once more, to register it with the license service. If that check fails, Dictivo tries again at the next launch. The check does not change your license.",
           "The keychain copies stay when you delete the folders. To remove every copy, quit Dictivo, delete the folders, then delete the keychain items. While the files exist, Dictivo writes the copies again at the next launch.",
         ],
         links: [["Install and uninstall Dictivo", "/docs/install-and-uninstall/"]],

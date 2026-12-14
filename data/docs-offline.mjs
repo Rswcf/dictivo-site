@@ -2,7 +2,7 @@ import { LOCAL_OFFER } from "./local-offer.mjs";
 import { DOCS_CHECKED_VERSION } from "./docs-shared.mjs";
 
 // Docs page O (Batch B2): what the Dictivo desktop app does with no network, and which actions need
-// one. Every fact comes from the desktop app at tag v0.3.60 (DOCS_CHECKED_VERSION) or from a page the
+// one. Every fact comes from the desktop app at tag v0.3.61 (DOCS_CHECKED_VERSION) or from a page the
 // site already publishes:
 // - Local dictation on the device, the temporary recording file: displayLanguage.ts (privacy
 //   storage rows); the site's /privacy/where-dictation-audio-goes/;
@@ -18,11 +18,14 @@ import { DOCS_CHECKED_VERSION } from "./docs-shared.mjs";
 // - the Local price: localOffer.ts (null on failure, retried on the next screen);
 // - reports retry: trialCensus.ts, installCensus.ts; statistics: analyticsEmitter.ts (lifecycle
 //   events queued, the rest fire-and-forget);
+// - the license service is app.dictivo.app since 0.3.61: license.rs LICENSE_SERVICE_BASE_URL; the
+//   launch-time registration of a license an earlier version saved: license.rs register_cached_seats_once;
 // - hosts and when: displayLanguage.ts Connections rows; Lock Cloud Fast: displayLanguage.ts
 //   privacy.networkAudio and the site's /security/#lock-cloud-fast.
 // No price on this page.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const DOCS_OFFLINE_LASTMOD = "2026-11-24";
+// 2026-12-15: four hosts; license calls go to app.dictivo.app (0.3.61).
+export const DOCS_OFFLINE_LASTMOD = "2026-12-15";
 
 const trialDays = LOCAL_OFFER.trialDays;
 
@@ -61,7 +64,7 @@ export function docsOfflineCopy({ windows }) {
         ["First download of a model", "Yes", "The download stops. It resumes where it stopped when you try again online."],
         ["Importing a model from a file", "No", "Dictivo checks the file against the official checksum and installs it."],
         ["Activating, refreshing or removing a license", "Yes", "Activation fails. A refresh keeps the license as it is. Removal deletes the license from this device, but the license service still counts the device."],
-        ["Using an already active license", "No", "Dictivo reads the license from this device. It does not check it at launch."],
+        ["Using an already active license", "No", "Dictivo reads the license from this device. It does not check it at every launch. After an update from an earlier version, it registers the license once; offline, it tries again at the next launch, and the license keeps working."],
         ["Update check", "Yes", "The check fails without an error message. The app keeps working."],
         ["Cloud Fast", "Yes", "Cloud Fast does not work. Switch to Local to dictate."],
         ["Showing the Local price in the app", "Yes", "The price is not shown. Dictivo asks again the next time a screen shows the offer."],
@@ -104,12 +107,11 @@ export function docsOfflineCopy({ windows }) {
       {
         title: "What uses the network, and when",
         paragraphs: [
-          "Dictivo can contact five hosts. Each one has a fixed job.",
+          "Dictivo can contact four hosts. Each one has a fixed job.",
           "downloads.dictivo.app: an update check about five seconds after launch and every 24 hours, update downloads, and the model downloads you start.",
-          "app.dictivo.app: short reports when the app is first opened, when microphone access is decided and when your trial starts; the Local price when a screen shows it; and a purchase claim after you start a checkout in the app. Dictivo sends the trial and install reports whatever the statistics setting says. They carry no audio or text. Usage statistics go here only if you turn them on, and the trial reminder only if you ask for one.",
+          "app.dictivo.app: short reports when the app is first opened, when microphone access is decided and when your trial starts; the Local price when a screen shows it; a purchase claim after you start a checkout in the app; and the license service, when you activate, refresh or remove a license and once after a reinstall restores one. Dictivo sends the trial and install reports whatever the statistics setting says. They carry no audio or text. Usage statistics go here only if you turn them on, and the trial reminder only if you ask for one.",
           "api.dictivo.app: Cloud Fast only.",
-          "api.lemonsqueezy.com: when you activate, refresh or remove a license, and once after a reinstall restores one.",
-          "huggingface.co: only if a model download from downloads.dictivo.app fails.",
+                    "huggingface.co: only if a model download from downloads.dictivo.app fails.",
         ],
         links: [["Every host, path and payload", "/docs/connections/"]],
       },
@@ -147,7 +149,7 @@ export function docsOfflineCopy({ windows }) {
       ],
       [
         "Can I set up Dictivo on a computer that is never online?",
-        `Yes, with limits. The ${trialDays}-day trial starts without a network, and you can import a model file copied from another computer. The Tiny model is free. The other models need the trial or a license, and activating a license needs one connection to api.lemonsqueezy.com.`,
+        `Yes, with limits. The ${trialDays}-day trial starts without a network, and you can import a model file copied from another computer. The Tiny model is free. The other models need the trial or a license, and activating a license needs one connection to app.dictivo.app.`,
       ],
       [
         "Does the trial need an internet connection?",

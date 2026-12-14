@@ -2,7 +2,7 @@ import { LOCAL_OFFER } from "./local-offer.mjs";
 
 // Docs page M (Batch B2): the seven local speech models, their sizes, who can use them, how Dictivo
 // picks a default for the machine, where models come from and live, and the dictation languages.
-// Every fact comes from the desktop app at tag v0.3.60 (DOCS_CHECKED_VERSION) or from a page the
+// Every fact comes from the desktop app at tag v0.3.61 (DOCS_CHECKED_VERSION) or from a page the
 // site already publishes:
 // - catalog order, labels and size labels, the free Tiny model, the 256 MiB download margin (the
 //   app prints it as "256 MB"): private_fast.rs MODEL_CATALOG, FREE_LOCAL_MODEL_ID,
@@ -21,7 +21,7 @@ import { LOCAL_OFFER } from "./local-offer.mjs";
 //   Advanced — full model catalog, Delete and its confirmation, Import: ModelManager.tsx;
 // - Settings › Engine › Local model setup: SettingsView.tsx, displayLanguage.ts settingsText;
 // - download hosts and what a download sends: private_fast.rs download sources,
-//   displayLanguage.ts Connections rows 1 and 5 (the fallback is written as the host only);
+//   displayLanguage.ts Connections rows 1 and 4 (the fallback is written as the host only);
 // - folders: SettingsView.tsx storage locations, private_fast.rs private_fast_roots;
 // - import: private_fast.rs import_private_fast_model (.bin, checksum, entitlement);
 // - languages: packages/shared index.ts SUPPORTED_LANGUAGES, LANGUAGE_LABELS (11) and Auto-detect,

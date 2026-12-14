@@ -46,7 +46,7 @@ test("the license page states the device limit, the remove button, the license h
   for (const phrase of [
     `${devices} personal devices`,
     "Remove license from this device",
-    "api.lemonsqueezy.com",
+    "license service at app.dictivo.app",
     "dictivo://activate",
     "14-day",
     `${LOCAL_OFFER.includedUpdateMonths} months of updates`,
@@ -56,6 +56,8 @@ test("the license page states the device limit, the remove button, the license h
     assert.ok(body.includes(phrase), `missing: ${phrase}`);
   }
   assert.match(body, /keychain/i);
+  // Since 0.3.61 every license call goes to app.dictivo.app; the old host is gone from this page.
+  assert.doesNotMatch(page(), /lemonsqueezy|Lemon Squeezy/i);
   // A reinstall restores the license from the keychain copy and spends no device.
   assert.match(text(section(main(page()), 4)), /does not use (up )?one of your/i);
   // One key covers both platforms only while Windows downloads are public.
