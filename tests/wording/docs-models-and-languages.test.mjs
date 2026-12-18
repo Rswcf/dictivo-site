@@ -37,7 +37,7 @@ const MODELS = [
   ["Base", "~142 MB"],
   ["Small", "~469 MB"],
   ["Medium Q5", "~540 MB"],
-  ["TheWhisper Large v3 Turbo Q5", "~547 MB"],
+  ["TheWhisper Large v3 Turbo Q5", "~574 MB"],
   ["Large v3 Turbo Q5", "~600 MB"],
   ["Large v3 Turbo", "~1.6 GB"],
   ["Large v3", "~3.1 GB"],

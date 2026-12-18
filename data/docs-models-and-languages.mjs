@@ -76,7 +76,7 @@ export function docsModelsCopy({ windows }) {
             ["Base", "~142 MB", licensed, "When Small is too slow"],
             ["Small", "~469 MB", licensed, `When ${best} is too slow or not possible on this computer`],
             ["Medium Q5", "~540 MB", licensed, notDefault],
-            [best, "~547 MB", licensed, "First choice, when this computer can use it"],
+            [best, "~574 MB", licensed, "First choice, when this computer can use it"],
             ["Large v3 Turbo Q5", "~600 MB", licensed, notDefault],
             ["Large v3 Turbo", "~1.6 GB", licensed, notDefault],
             ["Large v3", "~3.1 GB", licensed, notDefault],
