@@ -64,12 +64,14 @@ test("the quick reference has seven rows for Mac and Windows, and the Mac row gi
   assert.match(table[6][1], /macOS 13 or later/);
 });
 
-test("the memory table gives the default model per tier for the three groups", () => {
+// Since 0.3.62 the app measures the model (local_plan.rs): Apple Silicon with 7 GiB or more starts at
+// the best model; a CPU never gets it; below that memory, Small is the cap.
+test("the memory table gives the largest automatic model for the three kinds of machine", () => {
   const body = rows(section(main(page()), 3));
   assert.equal(body.length, 3);
-  assert.deepEqual(body[0].slice(1), ["Small", "Large v3 Turbo Q5", "Large v3"]);
-  assert.deepEqual(body[1].slice(1), ["Base", "Small", "Large v3 Turbo Q5"]);
-  assert.deepEqual(body[2].slice(1), ["Tiny", "Base", "Small"]);
+  assert.deepEqual(body.map((row) => row[1]), ["TheWhisper Large v3 Turbo Q5", "TheWhisper Large v3 Turbo Q5", "Small"]);
+  assert.match(body[0][0], /^Apple Silicon Mac with 8 GB of memory or more$/);
+  assert.match(body[2][0], /Intel Mac/);
 });
 
 test("the page states the platforms, engines and limits as the source states them", () => {
@@ -85,8 +87,10 @@ test("the page states the platforms, engines and limits as the source states the
     "Intel",
     "x64",
     "no ARM build",
-    "16 GB",
     "8 GB",
+    "10 seconds of speech",
+    "within 3 seconds",
+    "Faster",
     "Metal",
     "Vulkan",
     "Visual C++",
@@ -97,7 +101,8 @@ test("the page states the platforms, engines and limits as the source states the
   }
   assert.doesNotMatch(body, /ARM64/);
   assert.doesNotMatch(body, /not published/);
-  assert.doesNotMatch(body, /whisper/i);
+  assert.doesNotMatch(body.replace(/TheWhisper Large v3 Turbo Q5/g, ""), /whisper/i);
+  assert.doesNotMatch(body, /speed tiers?|Fast, Medium and Quality/);
   assert.ok(!page().includes('<span class="price">'));
   assert.equal((JSON.stringify(copy).match(/\{\{price\./g) || []).length, 0);
 });

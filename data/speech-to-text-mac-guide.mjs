@@ -11,7 +11,7 @@ import { OFFLINE_GUIDE_PRICES_CHECKED } from "./offline-dictation-guide.mjs";
 // 2026-11-11: the VoiceInk row (shared with the comparison page) no longer calls its prices a
 // "current offer"; the vendor page shows no sale wording. Prices unchanged.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD = "2026-11-24";
+export const SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD = "2026-12-18";
 export const SPEECH_TO_TEXT_MAC_GUIDE_CHECKED = "2026-11-10";
 
 export const SPEECH_TO_TEXT_MAC_GUIDE_REFERENCES = [
@@ -236,7 +236,7 @@ export function speechToTextMacGuideCopy({ windows, checked = SPEECH_TO_TEXT_MAC
         bullets: [
           "Use Dictivo Local for sensitive everyday dictation into the current app.",
           "Use Cloud Fast only for selected low-sensitivity recordings where speed matters more than keeping audio local.",
-          "Use the benchmark method page to see how Dictivo chooses local model tiers.",
+          "Use the benchmark method page to see how Dictivo measures local model speed.",
         ],
       },
       {

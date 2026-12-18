@@ -22,7 +22,8 @@ const rowHeaders = (html) => [...html.matchAll(/<th scope="row">([^<]*)<\/th>/g)
 const columnHeaders = (html) => [...html.matchAll(/<th scope="col">([^<]*)<\/th>/g)].map(([, cell]) => text(cell).trim());
 const rows = (html) => html.split("<tbody>")[1].split("</tr>").filter((row) => row.includes("<th"));
 
-const HOSTS = ["downloads.dictivo.app", "app.dictivo.app", "api.dictivo.app", "api.lemonsqueezy.com", "huggingface.co"];
+// Since desktop 0.3.61, license requests go to app.dictivo.app; the separate license host is gone.
+const HOSTS = ["downloads.dictivo.app", "app.dictivo.app", "api.dictivo.app", "huggingface.co"];
 
 // Every path the tag calls, per host row. huggingface.co is named by host only: its path names the
 // speech engine, which the site does not name.
@@ -36,10 +37,12 @@ const PATHS = [
     "/v1/analytics/events",
     "/v1/cloud-fast/claim",
     "/v1/local-offer",
+    "/v1/licenses/activate",
+    "/v1/licenses/validate",
+    "/v1/licenses/deactivate",
     "/health",
   ],
   ["/v1/cloud-fast/entitlement", "/v1/cloud-fast/session", "/v1/cloud-fast/transcribe", "/v1/cloud-fast/device/deactivate", "/health"],
-  ["/v1/licenses/activate", "/v1/licenses/validate", "/v1/licenses/deactivate"],
   [],
 ];
 
@@ -67,7 +70,7 @@ test("the connections page is ready, wide, dated by its constant, and keeps its 
   );
 });
 
-test("the list has the five hosts in order, with the exact columns", () => {
+test("the list has the four hosts in order, with the exact columns", () => {
   const list = table(page());
   assert.deepEqual(columnHeaders(list), ["Host", "Paths", "When", "What it sends", "If your network blocks it"]);
   assert.deepEqual(rowHeaders(list), HOSTS);
@@ -85,16 +88,16 @@ test("each host row names every path the app calls, in code, and no engine path"
 
 test("the connections page states the audio boundary, Run check and the old host use", () => {
   const body = text(main(page()));
-  for (const phrase of ["Run check", "0.3.51", "The only request that carries audio is a Cloud Fast transcription", "placeholder key", "off by default"]) {
+  for (const phrase of ["Run check", "0.3.51", "The only request that carries audio is a Cloud Fast transcription", "no separate license test", "off by default", "TheWhisper Large v3 Turbo Q5 has no second source"]) {
     assert.ok(body.includes(phrase), `missing: ${phrase}`);
   }
   assert.ok(body.indexOf("app.dictivo.app") < body.indexOf("api.dictivo.app"));
   assert.doesNotMatch(body, /never connects|never uses the network|lifetime/i);
-  assert.doesNotMatch(page(), /Lemon Squeezy/);
+  assert.doesNotMatch(page(), /Lemon Squeezy|lemonsqueezy/);
   assert.doesNotMatch(body, /ggerganov|resolve\/main/);
 });
 
-test("the allow-list names the five hosts and the site, and nothing else", () => {
+test("the allow-list names the four hosts and the site, and nothing else", () => {
   const allow = section(main(page()), 6);
   const listed = [...allow.split("</ul>")[0].matchAll(/<li><code>([^<]*)<\/code>/g)].map(([, host]) => host);
   assert.deepEqual(listed, [...HOSTS, "dictivo.app"]);

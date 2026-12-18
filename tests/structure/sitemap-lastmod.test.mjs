@@ -76,8 +76,9 @@ test("Guide dates reflect scoped trial improvements without redating unchanged s
     // Batch B1: the English date comes from the guide's data (re-dated at integration).
     ["/guides/offline-dictation-on-mac/", offlineDictationGuideLastmod("en")],
     // 2026-11-24: both first-dictation guides state the 7-day Local trial.
-    ["/ja/guides/first-local-dictation/", "2026-11-24"],
-    ["/guides/first-local-dictation/", "2026-11-24"],
+    // 2026-12-18: both describe the 0.3.62 setup step (no "Download & set up" button any more).
+    ["/ja/guides/first-local-dictation/", "2026-12-18"],
+    ["/guides/first-local-dictation/", "2026-12-18"],
   ]) {
     const body = readFileSync(`${dist}${path.slice(1)}index.html`, "utf8");
     assert.ok(body.includes(`"dateModified":"${date}"`) || body.includes(`"dateModified": "${date}"`), path);

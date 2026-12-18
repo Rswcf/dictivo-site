@@ -483,7 +483,6 @@ function initMacAdvisor(root) {
     title: root.querySelector("[data-mac-title]"),
     summary: root.querySelector("[data-mac-summary]"),
     fit: root.querySelector("[data-mac-fit]"),
-    tier: root.querySelector("[data-mac-tier]"),
     dailyModel: root.querySelector("[data-mac-daily-model]"),
     qualityModel: root.querySelector("[data-mac-quality-model]"),
     cloud: root.querySelector("[data-mac-cloud]"),
@@ -529,7 +528,6 @@ function initMacAdvisor(root) {
     setText(resultNodes.title, fillTemplate(copy.resultTitle, { mac: family.label, memory }));
     setText(resultNodes.summary, copy.fitSummary?.[profile.fit]);
     setText(resultNodes.fit, copy.fit?.[profile.fit]);
-    setText(resultNodes.tier, copy.tierNames?.[profile.tier]);
     setText(resultNodes.dailyModel, profile.dailyModel);
     setText(resultNodes.qualityModel, profile.qualityModel);
     setText(resultNodes.cloud, copy.cloud?.[profile.cloud]);

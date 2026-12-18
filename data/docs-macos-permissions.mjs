@@ -1,7 +1,7 @@
 import { DOCS_CHECKED_VERSION, docsCheckedLabel } from "./docs-shared.mjs";
 
 // Docs page P (Batch B2): the macOS permissions Dictivo asks for, what each one does and what
-// happens without it. Every fact comes from the desktop app at tag v0.3.60 (DOCS_CHECKED_VERSION)
+// happens without it. Every fact comes from the desktop app at tag v0.3.62 (DOCS_CHECKED_VERSION; read at main 36900c22)
 // or from a page the site already publishes:
 // - the three rows, their requirement words and descriptions: displayLanguage.ts
 //   settingsText.permissions; they render in Settings › Privacy (SettingsView.tsx permission-list),

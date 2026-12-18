@@ -46,7 +46,7 @@ test("the license page states the device limit, the remove button, the license h
   for (const phrase of [
     `${devices} personal devices`,
     "Remove license from this device",
-    "api.lemonsqueezy.com",
+    "license service at app.dictivo.app",
     "dictivo://activate",
     "14-day",
     `${LOCAL_OFFER.includedUpdateMonths} months of updates`,
