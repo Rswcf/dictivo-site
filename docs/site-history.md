@@ -5,6 +5,19 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## Store privacy and support pages describe Cloud Fast — 2026-12-18
+
+The Mac App Store edition 0.3.62 (store build 8) adds Cloud Fast, an optional monthly
+subscription that uploads recordings to `api.dictivo.app`, which passes them to ElevenLabs, Groq or
+fal. `/privacy/mac-app-store/` said that audio never leaves the Mac. It now limits that to Local and
+adds a "Cloud Fast" section: what is sent, who receives it, what the server keeps, what the
+providers keep, consent and withdrawal, and deletion requests. Founder decisions of 2026-12-18:
+the server keeps a subscription record for 12 months after the subscription ends; a deletion
+request names the order ID from Apple's receipt email. `/support/mac-app-store/` gains a "Cloud
+Fast subscription" section and three questions. Both stamps are 2026-12-18. The provider text
+follows the 2026-12-17 drafts in the app's session notes. The fact tests no longer forbid the
+words "Cloud Fast" on these pages.
+
 ## Changelog and docs for Dictivo 0.3.61 and 0.3.62 — 2026-12-18
 
 Written before the 0.3.62 tag existed, from desktop main 36900c22 (the commit the tag names), the
