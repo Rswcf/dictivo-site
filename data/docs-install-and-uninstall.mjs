@@ -3,7 +3,7 @@ import { docsCheckedLabel } from "./docs-shared.mjs";
 
 // Docs page I (Batch B2): install Dictivo from the disk image, with Homebrew or from the Windows EXE
 // or MSI, and remove it again, including what stays behind. Every fact comes from the desktop app
-// at tag v0.3.60 (DOCS_CHECKED_VERSION), the Homebrew tap, or a page the site already publishes:
+// at tag v0.3.62 (DOCS_CHECKED_VERSION; read at main 36900c22), the Homebrew tap, or a page the site already publishes:
 // - Mac build: release-desktop.yml (universal, Developer ID signed, notarized); site README
 //   "Download hosting"; install steps: data/first-dictation-guide.mjs;
 // - Start at login needs the app in Applications: autostart.rs NeedsApplicationsFolder and
@@ -28,7 +28,7 @@ import { docsCheckedLabel } from "./docs-shared.mjs";
 // deepviewsdev/dictivo-releases. Its daily Action copies each installer from downloads.dictivo.app,
 // checks the SHA-256 against downloads.json and attaches SHA256SUMS; it holds no source code.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const DOCS_INSTALL_LASTMOD = "2026-11-24";
+export const DOCS_INSTALL_LASTMOD = "2026-12-18";
 
 const RELEASES_REPO = "https://github.com/deepviewsdev/dictivo-releases";
 
@@ -143,7 +143,7 @@ export function docsInstallCopy({ windows }) {
         title: "After installing",
         paragraphs: [
           `Open Dictivo and choose Set up Local. This starts the ${trialDays}-day Local trial, with no account and no card.`,
-          "Dictivo recommends a speech model for your hardware. Choose Download & set up. The first model download needs an internet connection.",
+          "Dictivo then prepares local recognition for this computer. It downloads the speech files once and checks the speed, with one progress bar. The first download needs an internet connection.",
           "On a Mac, allow the microphone when macOS asks. Accessibility and Auto paste let Dictivo paste the transcript into other apps.",
         ],
         links: [

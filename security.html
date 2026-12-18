@@ -181,17 +181,17 @@
             <tbody>
               <tr>
                 <th scope="row">downloads.dictivo.app</th>
-                <td>Update manifest (<code>/latest.json</code>) about 5 s after launch and every 24 h; model downloads you start</td>
+                <td>Update manifest (<code>/latest.json</code>) about 5 s after launch and every 24 h; model downloads of setup and those you start; in Local mode, a better model for this computer in the background</td>
                 <td>The updater component's name and version as its user agent; the installer you download is platform-specific</td>
                 <td>Unchanged</td>
-                <td>Yes; no update checks and no model downloads from this mirror (fallback: huggingface.co; offline model import exists)</td>
+                <td>Yes; no update checks and no model downloads from this mirror (fallback: huggingface.co, except for TheWhisper Large v3 Turbo Q5; offline model import exists)</td>
               </tr>
               <tr>
                 <th scope="row">app.dictivo.app</th>
-                <td>Trial start; the first Local trial transcription you paste or copy; once when the app is first opened and when microphone (on a Mac also accessibility) access is decided; usage statistics only if you opt in; purchase claims after you start a checkout, until the licence arrives; Local price and renewal information when that screen opens; the optional trial reminder, only if you ask for it</td>
-                <td>Hashed device id, platform, app version, timestamps; install census (first open, permission state); trial reminder email address (optional, deleted when sent); a one-time checkout nonce (the reply carries the licence key and product family); statistics events carry operational metadata — never content</td>
+                <td>Trial start; the first Local trial transcription you paste or copy; once when the app is first opened and when microphone (on a Mac also accessibility) access is decided; usage statistics only if you opt in; purchase claims after you start a checkout, until the licence arrives; Local price and renewal information when that screen opens; the optional trial reminder, only if you ask for it; since 0.3.61, when you activate, refresh or remove a licence, and once after a reinstall restores one</td>
+                <td>Hashed device id, platform, app version, timestamps; install census (first open, permission state); trial reminder email address (optional, deleted when sent); a one-time checkout nonce (the reply carries the licence key and product family); for a licence, the licence key, a short device label that the app creates, the product, platform and app version; statistics events carry operational metadata — never content</td>
                 <td>Unchanged</td>
-                <td>Yes; paste the licence key manually after buying</td>
+                <td>Yes, except to activate, refresh or remove a licence; a licence that is already active keeps working</td>
               </tr>
               <tr>
                 <th scope="row">api.dictivo.app</th>
@@ -201,22 +201,15 @@
                 <td>Yes, if you never use Cloud Fast</td>
               </tr>
               <tr>
-                <th scope="row">Licence service (third-party merchant; hostname in Settings › Privacy › Connections)</th>
-                <td>When you activate, refresh or remove a licence; once after a reinstall restores a licence</td>
-                <td>Licence key and a short device label that the app creates</td>
-                <td>Unchanged</td>
-                <td>Except during activation</td>
-              </tr>
-              <tr>
                 <th scope="row">huggingface.co (model mirror fallback)</th>
-                <td>Only if downloads.dictivo.app fails</td>
+                <td>Only if downloads.dictivo.app fails; never for TheWhisper Large v3 Turbo Q5, which has no second source</td>
                 <td>A plain download request; no Dictivo licence or installation id is added</td>
                 <td>Unchanged</td>
                 <td>Yes</td>
               </tr>
               <tr>
                 <th scope="row">Run check (Settings › Account & Billing)</th>
-                <td>Only when you click it: probes the update host, app.dictivo.app, the Cloud Fast service and the licence service</td>
+                <td>Only when you click it: probes the update host, app.dictivo.app and the Cloud Fast service</td>
                 <td>Nothing beyond the probe requests</td>
                 <td>Unchanged</td>
                 <td>—</td>
@@ -281,7 +274,7 @@
           to acknowledge within two business days and to ship a fix or mitigation as quickly as the severity warrants.
         </p>
         <p>
-          Last reviewed <time datetime="2026-11-28">November&nbsp;28,&nbsp;2026</time>.
+          Last reviewed <time datetime="2026-12-18">December&nbsp;18,&nbsp;2026</time>.
         </p>
       </section>
     </main>
