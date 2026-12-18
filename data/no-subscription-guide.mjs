@@ -143,8 +143,8 @@ function factRows(windows) {
     [
       DICTIVO,
       windows
-        ? "Apple Silicon and Intel. Minimum macOS: Not stated. The same license also covers Windows x64."
-        : "Apple Silicon and Intel. Minimum macOS: Not stated. Windows downloads are temporarily unavailable.",
+        ? "Apple Silicon and Intel. Minimum macOS: 13.3. The same license also covers Windows x64."
+        : "Apple Silicon and Intel. Minimum macOS: 13.3. Windows downloads are temporarily unavailable.",
       "One-time (Dictivo Local)",
       guideLocalPrice("en"),
       "12 months included, then optional renewal. The version you bought keeps working.",
