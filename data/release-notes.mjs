@@ -1,4 +1,32 @@
 export const RELEASE_NOTES = Object.freeze({
+  // 0.3.61 and 0.3.62: read from the desktop repository on 2026-12-18. 0.3.61 at its tag (license.rs,
+  // network_diagnostics.rs, displayLanguage.ts); 0.3.62 at main 36900c22, the commit its tag will name
+  // (local_plan.rs, private_fast.rs catalog, ModelManager.tsx, OnboardingWizard.tsx, App.tsx no-speech
+  // path, desktop PR 51 for the Metal wait) and docs/superpowers/specs/2026-12-17-local-auto-model-design.md.
+  // The 0.3.62 date is the day this note was written; the release had no tag yet.
+  "0.3.62": Object.freeze({
+    date: "2026-12-18",
+    title: "Dictivo now measures your computer and picks the local model itself.",
+    bullets: Object.freeze([
+      "Local setup is now one line, one progress bar and one test sentence. Dictivo downloads the speech files, checks the speed on this computer and keeps the largest model that turns 10 seconds of speech into text within 3 seconds. The hardware scan step and the Fast, Medium and Quality tiers are gone.",
+      "Settings › Engine now offers two modes: Automatic (recommended) and Faster, which uses the next smaller model. The full model list, Check speed again and model import are under Advanced.",
+      "The new recommended model is TheWhisper Large v3 Turbo Q5, a 574 MB download from downloads.dictivo.app. It is TheWhisper Large V3 Turbo by TheStage AI, licensed under CC BY 4.0 and credited in the app under Advanced. A speech detector that ships with Dictivo skips silence for this model.",
+      "On Intel Macs and Windows PCs, Dictivo first times a small model to decide what to download. Without a faster GPU engine, the largest model it picks by itself is Small.",
+      "If you update from an earlier version, Dictivo keeps your model while it downloads and measures the new one in the background, then switches and says \"Local recognition was updated.\" On a test Mac with Apple silicon, dictation kept working during the download. The background switch never moves you to a smaller model, and Dictivo keeps a model you chose yourself.",
+      "If a recording has no speech, Dictivo now says so and pastes nothing. Your clipboard and History stay as they were.",
+      "On Apple silicon Macs with macOS 15 or later, a local transcript arrives 0.2 to 0.4 seconds sooner: Dictivo no longer waits for the engine to finish a sleep before it exits.",
+    ]),
+  }),
+  "0.3.61": Object.freeze({
+    date: "2026-12-04",
+    title: "Licenses now go through Dictivo's own license service.",
+    bullets: Object.freeze([
+      "Dictivo now activates, refreshes and removes licenses at app.dictivo.app, its own license service, instead of the license server of the previous payment provider. License keys you already have keep working.",
+      "Once after the update, Dictivo checks a license that is already active with the new service.",
+      "Settings › Privacy › Connections now lists license requests under app.dictivo.app, and Run check no longer tests a separate license server.",
+      "A license check now waits up to 25 seconds for an answer instead of 12.",
+    ]),
+  }),
   // 0.3.58 to 0.3.60: read from the desktop repository at each tag (license.rs,
   // recordingLimits.ts, clipboard.rs, prepare-private-fast-engine.mjs), 2026-11-26.
   "0.3.60": Object.freeze({

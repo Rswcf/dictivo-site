@@ -1,4 +1,6 @@
-export const MAC_ADVISOR_LASTMOD = "2026-08-01";
+// 2026-12-18: desktop 0.3.62 drops the Fast, Medium and Quality tiers and picks the model by measuring the
+// Mac; on Apple Silicon with 8 GB or more it tries TheWhisper Large v3 Turbo Q5 first, then Small.
+export const MAC_ADVISOR_LASTMOD = "2026-12-18";
 
 export const MAC_ADVISOR_MEMORY = [
   { id: "8", label: "8 GB" },
@@ -11,7 +13,6 @@ export const MAC_ADVISOR_MEMORY = [
 export const MAC_ADVISOR_PROFILES = {
   legacyAir: {
     fit: "basic",
-    tier: "fast",
     dailyModel: "Tiny / Base",
     qualityModel: "Small",
     cloud: "recommended",
@@ -19,7 +20,6 @@ export const MAC_ADVISOR_PROFILES = {
   },
   legacyPro: {
     fit: "good",
-    tier: "medium",
     dailyModel: "Base / Small",
     qualityModel: "Medium Q5",
     cloud: "recommended",
@@ -27,56 +27,49 @@ export const MAC_ADVISOR_PROFILES = {
   },
   appleAir8: {
     fit: "good",
-    tier: "medium",
-    dailyModel: "Small",
+    dailyModel: "TheWhisper Large v3 Turbo Q5 / Small",
     qualityModel: "Medium Q5",
     cloud: "optional",
     note: "fanless",
   },
   appleAir16: {
     fit: "strong",
-    tier: "medium",
-    dailyModel: "Small / Large v3 Turbo Q5",
+    dailyModel: "TheWhisper Large v3 Turbo Q5 / Small",
     qualityModel: "Large v3",
     cloud: "optional",
     note: "fanless",
   },
   modernAir: {
     fit: "strong",
-    tier: "quality",
-    dailyModel: "Large v3 Turbo Q5",
+    dailyModel: "TheWhisper Large v3 Turbo Q5",
     qualityModel: "Large v3",
     cloud: "optional",
     note: "fanless",
   },
   basePro8: {
     fit: "good",
-    tier: "medium",
-    dailyModel: "Small",
+    dailyModel: "TheWhisper Large v3 Turbo Q5 / Small",
     qualityModel: "Medium Q5",
     cloud: "optional",
     note: "pro",
   },
   basePro16: {
     fit: "strong",
-    tier: "quality",
-    dailyModel: "Large v3 Turbo Q5",
+    dailyModel: "TheWhisper Large v3 Turbo Q5",
     qualityModel: "Large v3",
     cloud: "optional",
     note: "pro",
   },
   proChip: {
     fit: "excellent",
-    tier: "quality",
-    dailyModel: "Large v3 Turbo Q5",
+    dailyModel: "TheWhisper Large v3 Turbo Q5",
     qualityModel: "Large v3",
     cloud: "rare",
     note: "pro",
   },
   maxChip: {
     fit: "excellent",
-    tier: "quality",
-    dailyModel: "Large v3 Turbo / Large v3 Turbo Q5",
+    dailyModel: "TheWhisper Large v3 Turbo Q5",
     qualityModel: "Large v3",
     cloud: "rare",
     note: "max",
@@ -177,7 +170,6 @@ export const MAC_ADVISOR_COPY = {
     resultKicker: "Recommended starting point",
     resultTitle: "{mac} · {memory}",
     fitLabel: "Local fit",
-    tierLabel: "Start mode",
     dailyModelLabel: "Daily local model",
     qualityModelLabel: "Try for quality",
     cloudLabel: "Cloud Fast",
@@ -189,13 +181,13 @@ export const MAC_ADVISOR_COPY = {
       "Choose your MacBook model and memory size to see which Dictivo local model is the best starting point before you download.",
     pageTitle: "Find the right Dictivo local model for your MacBook.",
     pageLede:
-      "This guide is for purchase confidence, not a hard limit. Dictivo checks the real Mac after install and can recommend a safer local tier.",
+      "This guide is for purchase confidence, not a hard limit. Dictivo measures the real Mac after install and picks the local model itself.",
     pageSectionTitle: "Use the advisor first.",
     pageSectionBody:
       "Select the closest MacBook family and memory size. If you are not sure, choose that option and start with the recommended safe model.",
     faqTitle: "How to read the recommendation",
     faqItems: [
-      ["Is this a guarantee?", "No. It is a starting point. Dictivo checks the actual Mac after install before recommending a local tier."],
+      ["Is this a guarantee?", "No. It is a starting point. Dictivo measures the actual Mac after install and steps down to a smaller model if the larger one is too slow."],
       ["Should I pick Cloud Fast on an older Mac?", "Use Cloud Fast when speed matters more than keeping that recording local. Local mode remains available for sensitive audio."],
       ["What if I do not know my memory size?", "Choose “I'm not sure.” Dictivo will still inspect the Mac locally when the app starts."],
     ],
@@ -211,7 +203,6 @@ export const MAC_ADVISOR_COPY = {
       strong: "This Mac is a strong fit for private local dictation. Start with the recommended model and try the quality option when accuracy matters more.",
       excellent: "This Mac is one of the best fits for Dictivo Local. You can start high and reserve Cloud Fast for low-sensitivity work that needs immediate turnaround.",
     },
-    tierNames: { fast: "Fast", medium: "Medium", quality: "Quality" },
     cloud: {
       recommended: "Recommended for long or urgent low-sensitivity recordings.",
       optional: "Optional when speed matters more than local-only processing.",
@@ -234,7 +225,6 @@ export const MAC_ADVISOR_COPY = {
     resultKicker: "Empfohlener Startpunkt",
     resultTitle: "{mac} · {memory}",
     fitLabel: "Lokale Eignung",
-    tierLabel: "Startmodus",
     dailyModelLabel: "Lokales Alltagsmodell",
     qualityModelLabel: "Für Qualität testen",
     cloudLabel: "Cloud Fast",
@@ -261,7 +251,6 @@ export const MAC_ADVISOR_COPY = {
       strong: "Dieser Mac eignet sich stark für privates lokales Diktieren. Starten Sie empfohlen und testen Sie die Qualitätsoption.",
       excellent: "Dieser Mac passt sehr gut zu Dictivo Local. Sie können hoch starten und Cloud Fast für eilige, wenig sensible Arbeit behalten.",
     },
-    tierNames: { fast: "Fast", medium: "Medium", quality: "Quality" },
     cloud: {
       recommended: "Empfohlen für lange oder eilige, wenig sensible Aufnahmen.",
       optional: "Optional, wenn Tempo wichtiger ist als rein lokale Verarbeitung.",
@@ -284,7 +273,6 @@ export const MAC_ADVISOR_COPY = {
     resultKicker: "Point de départ recommandé",
     resultTitle: "{mac} · {memory}",
     fitLabel: "Aptitude locale",
-    tierLabel: "Mode de départ",
     dailyModelLabel: "Modèle local quotidien",
     qualityModelLabel: "À tester pour la qualité",
     cloudLabel: "Cloud Fast",
@@ -310,7 +298,6 @@ export const MAC_ADVISOR_COPY = {
       strong: "Ce Mac convient très bien à la dictée locale privée. Commencez recommandé et testez l'option qualité.",
       excellent: "Ce Mac est un excellent choix pour Dictivo Local. Vous pouvez commencer haut et garder Cloud Fast pour les urgences peu sensibles.",
     },
-    tierNames: { fast: "Fast", medium: "Medium", quality: "Quality" },
     cloud: {
       recommended: "Recommandé pour les enregistrements longs ou urgents peu sensibles.",
       optional: "Optionnel quand la vitesse compte plus que le tout-local.",
@@ -333,7 +320,6 @@ export const MAC_ADVISOR_COPY = {
     resultKicker: "Punto de partida recomendado",
     resultTitle: "{mac} · {memory}",
     fitLabel: "Ajuste local",
-    tierLabel: "Modo inicial",
     dailyModelLabel: "Modelo local diario",
     qualityModelLabel: "Probar por calidad",
     cloudLabel: "Cloud Fast",
@@ -359,7 +345,6 @@ export const MAC_ADVISOR_COPY = {
       strong: "Este Mac encaja muy bien con dictado local privado. Empieza recomendado y prueba la opción de calidad.",
       excellent: "Este Mac es de los mejores para Dictivo Local. Puedes empezar alto y reservar Cloud Fast para trabajos urgentes poco sensibles.",
     },
-    tierNames: { fast: "Fast", medium: "Medium", quality: "Quality" },
     cloud: {
       recommended: "Recomendado para grabaciones largas o urgentes poco sensibles.",
       optional: "Opcional cuando la velocidad importa más que procesar todo localmente.",
@@ -382,7 +367,6 @@ export const MAC_ADVISOR_COPY = {
     resultKicker: "Punto di partenza consigliato",
     resultTitle: "{mac} · {memory}",
     fitLabel: "Idoneità locale",
-    tierLabel: "Modalità iniziale",
     dailyModelLabel: "Modello locale quotidiano",
     qualityModelLabel: "Da provare per qualità",
     cloudLabel: "Cloud Fast",
@@ -408,7 +392,6 @@ export const MAC_ADVISOR_COPY = {
       strong: "Questo Mac è molto adatto alla dettatura locale privata. Parti dal consiglio e prova l'opzione qualità.",
       excellent: "Questo Mac è tra i migliori per Dictivo Local. Puoi partire alto e usare Cloud Fast per lavori urgenti poco sensibili.",
     },
-    tierNames: { fast: "Fast", medium: "Medium", quality: "Quality" },
     cloud: {
       recommended: "Consigliato per registrazioni lunghe o urgenti poco sensibili.",
       optional: "Opzionale quando la velocità conta più del solo locale.",
@@ -431,7 +414,6 @@ export const MAC_ADVISOR_COPY = {
     resultKicker: "Aanbevolen startpunt",
     resultTitle: "{mac} · {memory}",
     fitLabel: "Lokale fit",
-    tierLabel: "Startmodus",
     dailyModelLabel: "Dagelijks lokaal model",
     qualityModelLabel: "Test voor kwaliteit",
     cloudLabel: "Cloud Fast",
@@ -457,7 +439,6 @@ export const MAC_ADVISOR_COPY = {
       strong: "Deze Mac past sterk bij private lokale dictatie. Start met het advies en test de kwaliteitsoptie.",
       excellent: "Deze Mac is een van de beste keuzes voor Dictivo Local. Start hoog en bewaar Cloud Fast voor spoedwerk met lage gevoeligheid.",
     },
-    tierNames: { fast: "Fast", medium: "Medium", quality: "Quality" },
     cloud: {
       recommended: "Aanbevolen voor lange of urgente opnames met lage gevoeligheid.",
       optional: "Optioneel wanneer snelheid belangrijker is dan volledig lokaal.",
@@ -480,7 +461,6 @@ export const MAC_ADVISOR_COPY = {
     resultKicker: "Ponto de partida recomendado",
     resultTitle: "{mac} · {memory}",
     fitLabel: "Ajuste local",
-    tierLabel: "Modo inicial",
     dailyModelLabel: "Modelo local diário",
     qualityModelLabel: "Teste por qualidade",
     cloudLabel: "Cloud Fast",
@@ -506,7 +486,6 @@ export const MAC_ADVISOR_COPY = {
       strong: "Este Mac é forte para ditado local privado. Comece pelo recomendado e teste a opção de qualidade.",
       excellent: "Este Mac é uma das melhores opções para Dictivo Local. Comece alto e deixe Cloud Fast para urgências pouco sensíveis.",
     },
-    tierNames: { fast: "Fast", medium: "Medium", quality: "Quality" },
     cloud: {
       recommended: "Recomendado para gravações longas ou urgentes pouco sensíveis.",
       optional: "Opcional quando velocidade importa mais do que processar só localmente.",
@@ -528,7 +507,6 @@ export const MAC_ADVISOR_COPY = {
     resultKicker: "推荐起点",
     resultTitle: "{mac} · {memory}",
     fitLabel: "本地适配",
-    tierLabel: "起步模式",
     dailyModelLabel: "日常本地模型",
     qualityModelLabel: "更高质量可试",
     cloudLabel: "Cloud Fast",
@@ -543,7 +521,7 @@ export const MAC_ADVISOR_COPY = {
     pageSectionBody: "选择最接近的 MacBook 系列和内存。如果不确定，就选择“不确定”，从更稳妥的推荐开始。",
     faqTitle: "如何理解推荐",
     faqItems: [
-      ["这是保证吗？", "不是。这只是起点。Dictivo 安装后会检测真实 Mac，再推荐本地档位。"],
+      ["这是保证吗？", "不是。这只是起点。Dictivo 安装后会实测这台 Mac 的速度，较大的模型太慢时会自动换用更小的模型。"],
       ["旧 Mac 要不要用 Cloud Fast？", "当速度比这段录音留在本地更重要时，可以用 Cloud Fast；敏感音频仍建议 Local。"],
       ["不知道内存怎么办？", "选择“不确定”。Dictivo 启动时也会在本机检查设备。"],
     ],
@@ -554,7 +532,6 @@ export const MAC_ADVISOR_COPY = {
       strong: "这台 Mac 很适合本地私密听写。先用推荐模型，准确率更重要时再试质量选项。",
       excellent: "这台 Mac 非常适合 Dictivo Local。可以从高质量本地模型开始，Cloud Fast 留给低敏感且紧急的任务。",
     },
-    tierNames: { fast: "Fast", medium: "Medium", quality: "Quality" },
     cloud: {
       recommended: "长录音或低敏感紧急任务建议使用。",
       optional: "当速度比纯本地处理更重要时可选。",
@@ -576,7 +553,6 @@ export const MAC_ADVISOR_COPY = {
     resultKicker: "おすすめの開始点",
     resultTitle: "{mac} · {memory}",
     fitLabel: "ローカル適性",
-    tierLabel: "開始モード",
     dailyModelLabel: "日常用ローカルモデル",
     qualityModelLabel: "品質重視で試す",
     cloudLabel: "Cloud Fast",
@@ -602,7 +578,6 @@ export const MAC_ADVISOR_COPY = {
       strong: "このMacはローカル音声入力に強く適しています。おすすめから始め、精度が重要なときに品質オプションを試してください。",
       excellent: "このMacはDictivo Localに非常に適しています。高品質から始め、Cloud Fastは緊急の低機密作業に残せます。",
     },
-    tierNames: { fast: "Fast", medium: "Medium", quality: "Quality" },
     cloud: {
       recommended: "長い録音や急ぎの低機密作業におすすめです。",
       optional: "完全ローカルより速度が重要なときに使えます。",
@@ -624,7 +599,6 @@ export const MAC_ADVISOR_COPY = {
     resultKicker: "추천 시작점",
     resultTitle: "{mac} · {memory}",
     fitLabel: "로컬 적합도",
-    tierLabel: "시작 모드",
     dailyModelLabel: "일상 로컬 모델",
     qualityModelLabel: "품질용으로 시도",
     cloudLabel: "Cloud Fast",
@@ -650,7 +624,6 @@ export const MAC_ADVISOR_COPY = {
       strong: "이 Mac은 개인 로컬 받아쓰기에 강하게 적합합니다. 추천 모델로 시작하고 정확도가 중요할 때 품질 옵션을 시험하세요.",
       excellent: "이 Mac은 Dictivo Local에 매우 적합합니다. 높은 모델로 시작하고 Cloud Fast는 긴급한 낮은 민감도 작업에 남겨둘 수 있습니다.",
     },
-    tierNames: { fast: "Fast", medium: "Medium", quality: "Quality" },
     cloud: {
       recommended: "길거나 긴급한 낮은 민감도 녹음에 추천합니다.",
       optional: "완전 로컬 처리보다 속도가 중요할 때 선택하세요.",

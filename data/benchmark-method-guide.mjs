@@ -1,4 +1,7 @@
-export const BENCHMARK_METHOD_GUIDE_LASTMOD = "2026-09-29";
+// 2026-12-18: one dated line for desktop 0.3.62 (no tiers; the app measures the model on a 10 s sample),
+// the tier table titled as history, and the GPU answer and Re-run setup note brought up to date.
+// The measured results are unchanged.
+export const BENCHMARK_METHOD_GUIDE_LASTMOD = "2026-12-18";
 
 export const BENCHMARK_METHOD_GUIDE_REFERENCES = [
   ["Dictivo Mac model guide", "https://dictivo.app/mac-model-guide/"],
@@ -16,7 +19,7 @@ export const BENCHMARK_METHOD_GUIDE_COPY = {
   eyebrow: "Benchmark method",
   title: "How Dictivo benchmarks local dictation on Mac",
   lede:
-    "Listen to the input, read the output, and reproduce the published local-engine runs. Dictivo also uses a short calibration to help choose models for your Mac.",
+    "Listen to the input, read the output, and reproduce the published local-engine runs. Dictivo also uses a short calibration to help choose models for your Mac. Since Dictivo 0.3.62 (December 2026), the app has no Fast, Medium and Quality tiers: it times the downloaded model on a 10-second sample and steps down to a smaller model if the text takes longer than 3 seconds; the calibration steps and tier table below describe versions up to 0.3.61.",
   answerTitle: "Short answer",
   answer:
     "On an Apple M4 Pro, Large v3 Turbo Q5 transcribed a 25.3-second human-read English sample in a median 2.067 s, including process startup and model loading, with 0 of 69 normalized word errors on this sample. The published runs use one Apple M4 Pro with 48 GB memory. A 25-second human-read English example includes the input, model outputs and run records. Separate five-second calibration results explain model selection. These are engine measurements, not full-app latency or a comparison with other dictation apps.",
@@ -36,7 +39,7 @@ export const BENCHMARK_METHOD_GUIDE_COPY = {
     "Map the measured profile to Fast, Medium, and Quality local tiers.",
     "Show Cloud Fast as a fallback when local performance or model download size is a poor fit.",
   ],
-  tierTitle: "Current local model tier logic",
+  tierTitle: "Local model tier logic up to Dictivo 0.3.61",
   tierCaption: "How Dictivo maps hardware capacity to local dictation models",
   tierHeaders: ["Hardware capacity", "Fast tier", "Medium tier", "Quality tier", "Practical meaning"],
   tierRows: [
@@ -76,7 +79,7 @@ export const BENCHMARK_METHOD_GUIDE_COPY = {
       "One machine is published so far. Results vary with thermal state and background load; numbers for other Macs are added only after they are measured with this exact method.",
     ],
     submitNote:
-      "Have a different Mac? Run Settings -> Engine -> Re-run setup in Dictivo and email the measured tier numbers to support@dictivo.app. Measured machines are added to this table with their macOS version and date.",
+      "Have a different Mac? Email support@dictivo.app. Measured machines are added to this table with their macOS version and date, once they are measured with this exact method.",
   },
   sections: [
     {
@@ -132,7 +135,7 @@ export const BENCHMARK_METHOD_GUIDE_COPY = {
     ],
     [
       "Does Dictivo use the GPU on Apple Silicon?",
-      "Yes. Since the 0.3.33 engine update, calibration benchmarks both CPU and Metal and picks the faster path; on Apple Silicon, Metal is typically 2-3x faster end-to-end. Settings -> Engine shows which engine is active, and the app falls back to CPU automatically if the GPU path fails.",
+      "Yes. From the 0.3.33 engine update to 0.3.61, calibration benchmarked both CPU and Metal and picked the faster path; on Apple Silicon, Metal was typically 2-3x faster end-to-end. Since 0.3.62, Dictivo uses Metal on Apple Silicon without a CPU comparison, and it falls back to the CPU automatically if the GPU path fails.",
     ],
     [
       "Why benchmark on the Mac instead of assuming a model?",

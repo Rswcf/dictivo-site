@@ -2,27 +2,30 @@ import { LOCAL_OFFER } from "./local-offer.mjs";
 import { DOCS_CHECKED_VERSION } from "./docs-shared.mjs";
 
 // Docs page O (Batch B2): what the Dictivo desktop app does with no network, and which actions need
-// one. Every fact comes from the desktop app at tag v0.3.60 (DOCS_CHECKED_VERSION) or from a page the
+// one. Every fact comes from the desktop app at tag v0.3.62 (DOCS_CHECKED_VERSION; read at main 36900c22) or from a page the
 // site already publishes:
 // - Local dictation on the device, the temporary recording file: displayLanguage.ts (privacy
 //   storage rows); the site's /privacy/where-dictation-audio-goes/;
 // - the trial starts with a local file write: license.rs ensure_local_trial_started;
 // - a cached license works offline, refresh keeps it, removal deletes it locally even when the
 //   license service cannot be reached: license.rs license_refresh, deactivate_license_in_slot;
-// - model sources, fallback, resume: private_fast.rs (download sources), model_download.rs
-//   (download_with_ladder, the resume message);
+// - model sources, fallback, resume: private_fast.rs (download sources; TheWhisper has no
+//   upstream_url), model_download.rs (download_with_ladder, the resume message); the background
+//   download in Local mode: local_plan.rs, displayLanguage.ts Connections row 1;
 // - model import: private_fast.rs import_private_fast_model (entitlement, checksum), the
-//   "Advanced — full model catalog" row in ModelManager.tsx under Settings › Engine
+//   import row under Advanced in ModelManager.tsx, Settings › Engine
 //   (SettingsView.tsx section labels); models folder: private_fast.rs private_fast_models_dir;
 // - the update check fails quietly: updater.rs CheckResultKind::Failed;
 // - the Local price: localOffer.ts (null on failure, retried on the next screen);
 // - reports retry: trialCensus.ts, installCensus.ts; statistics: analyticsEmitter.ts (lifecycle
 //   events queued, the rest fire-and-forget);
-// - hosts and when: displayLanguage.ts Connections rows; Lock Cloud Fast: displayLanguage.ts
+// - hosts and when: displayLanguage.ts Connections rows (license requests on app.dictivo.app since
+//   0.3.61: license.rs LICENSE_SERVICE_BASE_URL); Lock Cloud Fast: displayLanguage.ts
 //   privacy.networkAudio and the site's /security/#lock-cloud-fast.
 // No price on this page.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const DOCS_OFFLINE_LASTMOD = "2026-11-24";
+// 2026-12-18: 0.3.61 license host, 0.3.62 background model download and the TheWhisper source.
+export const DOCS_OFFLINE_LASTMOD = "2026-12-18";
 
 const trialDays = LOCAL_OFFER.trialDays;
 
@@ -86,14 +89,15 @@ export function docsOfflineCopy({ windows }) {
       {
         title: "The one thing that needs a download first",
         paragraphs: [
-          "Local dictation needs a speech model on the device. Dictivo downloads models from downloads.dictivo.app. If that download fails, it tries huggingface.co instead. An interrupted download resumes where it stopped.",
+          "Local dictation needs a speech model on the device. Dictivo downloads models from downloads.dictivo.app. If that download fails, it tries huggingface.co instead, except for TheWhisper Large v3 Turbo Q5, which comes only from downloads.dictivo.app. An interrupted download resumes where it stopped.",
+          "During setup, Dictivo downloads the model it picks for this computer. Later, in Local mode, it can download a better model in the background. You can keep dictating during the download.",
           `The Tiny model is free. Every other model needs the ${trialDays}-day trial or a Dictivo Local license. The models range from about 75 MB to about 3.1 GB.`,
           "For a computer that never goes online, import the model from a file:",
         ],
         steps: [
           "On a computer that is online, download the model in Dictivo.",
           { html: modelFolders },
-          "On the offline computer, open Settings › Engine and expand Advanced — full model catalog.",
+          "On the offline computer, open Settings › Engine and expand Advanced.",
           "Choose the model, type the path to the file, and click Import.",
         ],
         notes: [
@@ -104,12 +108,11 @@ export function docsOfflineCopy({ windows }) {
       {
         title: "What uses the network, and when",
         paragraphs: [
-          "Dictivo can contact five hosts. Each one has a fixed job.",
-          "downloads.dictivo.app: an update check about five seconds after launch and every 24 hours, update downloads, and the model downloads you start.",
-          "app.dictivo.app: short reports when the app is first opened, when microphone access is decided and when your trial starts; the Local price when a screen shows it; and a purchase claim after you start a checkout in the app. Dictivo sends the trial and install reports whatever the statistics setting says. They carry no audio or text. Usage statistics go here only if you turn them on, and the trial reminder only if you ask for one.",
+          "Dictivo can contact four hosts. Each one has a fixed job.",
+          "downloads.dictivo.app: an update check about five seconds after launch and every 24 hours, update downloads, the model downloads of setup and the ones you start, and in Local mode a better model for this computer in the background.",
+          "app.dictivo.app: short reports when the app is first opened, when microphone access is decided and when your trial starts; the Local price when a screen shows it; and a purchase claim after you start a checkout in the app. Dictivo sends the trial and install reports whatever the statistics setting says. They carry no audio or text. Usage statistics go here only if you turn them on, and the trial reminder only if you ask for one. Since version 0.3.61, license requests go here too: when you activate, refresh or remove a license, and once after a reinstall restores one.",
           "api.dictivo.app: Cloud Fast only.",
-          "api.lemonsqueezy.com: when you activate, refresh or remove a license, and once after a reinstall restores one.",
-          "huggingface.co: only if a model download from downloads.dictivo.app fails.",
+          "huggingface.co: only if a model download from downloads.dictivo.app fails. TheWhisper Large v3 Turbo Q5 has no second source.",
         ],
         links: [["Every host, path and payload", "/docs/connections/"]],
       },
@@ -147,7 +150,7 @@ export function docsOfflineCopy({ windows }) {
       ],
       [
         "Can I set up Dictivo on a computer that is never online?",
-        `Yes, with limits. The ${trialDays}-day trial starts without a network, and you can import a model file copied from another computer. The Tiny model is free. The other models need the trial or a license, and activating a license needs one connection to api.lemonsqueezy.com.`,
+        `Yes, with limits. The ${trialDays}-day trial starts without a network, and you can import a model file copied from another computer. The Tiny model is free. The other models need the trial or a license, and activating a license needs one connection to app.dictivo.app.`,
       ],
       [
         "Does the trial need an internet connection?",

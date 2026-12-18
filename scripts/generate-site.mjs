@@ -2879,7 +2879,6 @@ function macAdvisorResult(currentCode, familyId = "air-m3-m5", memoryId = "") {
     memoryLabel: memory,
     fit: copy.fit[profile.fit],
     summary: copy.fitSummary[profile.fit],
-    tier: copy.tierNames[profile.tier],
     dailyModel: profile.dailyModel,
     qualityModel: profile.qualityModel,
     cloud: copy.cloud[profile.cloud],
@@ -2945,7 +2944,6 @@ function renderMacAdvisorTool(currentCode = "en") {
               <h3 data-mac-title>${html(result.title)}</h3>
               <p data-mac-summary aria-live="polite">${html(result.summary)}</p>
               <dl class="mac-advisor-metrics">
-                ${renderMacAdvisorMetric(copy.tierLabel, result.tier, "data-mac-tier")}
                 ${renderMacAdvisorMetric(copy.dailyModelLabel, result.dailyModel, "data-mac-daily-model")}
                 ${renderMacAdvisorMetric(copy.qualityModelLabel, result.qualityModel, "data-mac-quality-model")}
                 ${renderMacAdvisorMetric(copy.cloudLabel, result.cloud, "data-mac-cloud")}
@@ -3447,7 +3445,7 @@ function renderGuideSection(idPrefix) {
 function renderBenchmarkMethodRelatedSection(sourceId = "benchmark-method") {
   return `<section class="doc-section" id="${attr(`${sourceId}-benchmark-method`)}" aria-labelledby="${attr(`${sourceId}-benchmark-method-title`)}">
         <h2 id="${attr(`${sourceId}-benchmark-method-title`)}">How Dictivo decides local model fit</h2>
-        <p>Dictivo's Mac model recommendations are backed by a local calibration method that measures real-time factor and maps the result to Fast, Medium, and Quality local model tiers.</p>
+        <p>Dictivo's Mac model recommendations are backed by a local calibration method that measures real-time factor. Since Dictivo 0.3.62, the app times the downloaded model on the device and steps down to a smaller model when it is too slow.</p>
         <p><a href="${attr(benchmarkMethodGuidePath())}">Read the Mac dictation benchmark method</a> or <a href="${attr(benchmarkMethodGuidePath())}#human-speech-example">hear the 25-second human-speech sample and inspect its actual output</a>.</p>
       </section>`;
 }

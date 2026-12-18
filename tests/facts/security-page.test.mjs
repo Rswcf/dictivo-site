@@ -23,9 +23,11 @@ test("the host table lists every desktop host with when and what it carries (M10
   const heading = html.indexOf('<h2 id="network-traffic">');
   const table = html.indexOf('<table class="compare-table">');
   assert.ok(heading > 0 && table > heading, "the host table must sit inside the Network traffic section");
-  for (const host of ["downloads.dictivo.app", "app.dictivo.app", "api.dictivo.app", "Licence service", "huggingface.co", "Run check"]) {
+  // Since desktop 0.3.61, licences go to app.dictivo.app; the third-party licence service row is gone.
+  for (const host of ["downloads.dictivo.app", "app.dictivo.app", "api.dictivo.app", "huggingface.co", "Run check"]) {
     assert.ok(html.includes(`<th scope="row">${host}`), `${host} row missing`);
   }
+  assert.ok(!html.includes('<th scope="row">Licence service'), "the old licence service row is back");
   for (const header of ["Host", "When", "Carries", "While Cloud Fast is locked", "Safe to block?"]) {
     assert.ok(html.includes(`<th scope="col">${header}</th>`), `${header} column missing`);
   }

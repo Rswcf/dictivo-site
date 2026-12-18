@@ -66,13 +66,13 @@ test("the quick reference lists the twelve actions in order, in three columns", 
 
 test("the offline page names the boundary, the model import and the hosts", () => {
   const body = text(main(page()));
-  for (const phrase of ["Lock Cloud Fast", "import", "transcription server", "downloads.dictivo.app", "app.dictivo.app", "api.lemonsqueezy.com"]) {
+  for (const phrase of ["Lock Cloud Fast", "import", "transcription server", "downloads.dictivo.app", "app.dictivo.app", "four hosts", "in the background", "TheWhisper Large v3 Turbo Q5"]) {
     assert.ok(body.includes(phrase), `missing: ${phrase}`);
   }
   // The trial starts with a file on the device; a license that is already active needs no check.
   assert.match(text(tableAfter(main(page()), 'id="docs-offline-quick-reference"')), /Starting the \d+-day trial No/);
   assert.doesNotMatch(body, /never connects|never uses the network|lifetime/i);
-  assert.doesNotMatch(body, /Lemon Squeezy|ggerganov|resolve\/main/);
+  assert.doesNotMatch(body, /Lemon Squeezy|lemonsqueezy|ggerganov|resolve\/main/);
 });
 
 test("the offline page links the network test, the lock, connections and models", () => {

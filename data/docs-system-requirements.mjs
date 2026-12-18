@@ -1,7 +1,7 @@
 import { DOCS_CHECKED_VERSION } from "./docs-shared.mjs";
 
 // Docs page S (Batch B2): what Dictivo needs on a Mac and on Windows x64. Every fact comes from the
-// desktop app at tag v0.3.60 (DOCS_CHECKED_VERSION), from the installed 0.3.57 app, or from a page
+// desktop app at tag v0.3.62 (DOCS_CHECKED_VERSION; read at main 36900c22), from the installed 0.3.57 app, or from a page
 // the site already publishes:
 // - recording limits (since 0.3.59): recordingLimits.ts RECORDING_LIMITS and deliversTranscript,
 //   displayLanguage.ts recordingLimit (banners; History or the window after an automatic stop);
@@ -27,18 +27,20 @@ import { DOCS_CHECKED_VERSION } from "./docs-shared.mjs";
 // - Windows 10 and 11: data/windows-installer-help.mjs (en environment), the site's statement;
 // - no ARM build: data/one-time-license-guide.mjs, plan Decision 3 (nothing promised about emulation);
 // - engines: private_fast.rs default_backend_for_platform, gpu_probe_backend_for_platform (Metal on
-//   Apple Silicon, CPU on Intel Macs, Vulkan when Windows reports a GPU), benchmark_tier and
-//   choose_backend_from_benchmarks (setup times CPU and GPU, keeps the faster);
+//   Apple Silicon, CPU on Intel Macs, Vulkan when Windows reports a GPU); local_plan.rs probe (on
+//   Intel Macs and Windows, setup times Base on CPU and GPU and keeps the GPU if it is faster);
 // - Visual C++ files and the CPU fallback on Windows: data/release-notes.mjs (0.3.54);
-// - the three groups and their default models: private_fast.rs compute_performance_class,
-//   default_model_for_tier, detect_gpu_uncached (Apple Silicon GPU memory = half the memory, at
-//   least 8 GB); tier labels Fast, Medium, Quality: tierDisplay.ts;
+// - the automatic model choice (since 0.3.62): local_plan.rs largest_for_ram (MIN_RAM_FOR_BEST 7 GiB,
+//   written as "8 GB" because an 8 GB machine reports a little less; unknown memory counts as
+//   little), candidate (Apple Silicon starts at the best model), first_candidate (a CPU never gets
+//   the best model), TARGET_SECONDS_10S, lower() for Faster; the background download: displayLanguage.ts
+//   Connections row 1;
 // - model sizes and the 256 MiB download margin (printed by the app as "256 MB"): private_fast.rs;
 // - microphone choice and fallback: displayLanguage.ts microphone; permission levels:
 //   displayLanguage.ts permissions; temporary recordings: displayLanguage.ts storage rows;
 // - Intel Macs and larger models: data/mac-model-advisor.mjs notes.intel.
 // No price on this page.
-export const DOCS_SYSTEM_REQUIREMENTS_LASTMOD = "2026-11-29";
+export const DOCS_SYSTEM_REQUIREMENTS_LASTMOD = "2026-12-18";
 
 const MAC_MINIMUM = "10.13";
 const MAC_LOCAL_MINIMUM = "13.3";
@@ -50,7 +52,7 @@ export function docsSystemRequirementsCopy({ windows }) {
   const windowsBuild = windows
     ? "Dictivo for Windows is an x64 installer, as an EXE or an MSI file. There is no ARM build."
     : "Dictivo for Windows is an x64 installer, as an EXE or an MSI file. There is no ARM build. Windows downloads are temporarily unavailable.";
-  const memoryCell = "Dictivo sets no minimum. Below 16 GB, the defaults are Tiny, Base and Small.";
+  const memoryCell = "Dictivo sets no minimum. Below 8 GB, the largest model Dictivo picks by itself is Small.";
   const diskCell = "The app plus each model you keep: ~75 MB to ~3.1 GB. A download needs 256 MB free on top.";
   const networkCell = "For the first model download, updates and license activation. Local dictation needs none.";
   return {
@@ -70,7 +72,7 @@ export function docsSystemRequirementsCopy({ windows }) {
     answer: `Dictivo for Mac is one universal app for Apple Silicon and Intel Macs. From Dictivo ${MAC_LOCAL_SINCE}, Local dictation needs macOS ${MAC_LOCAL_MINIMUM} or later. Dictivo for Windows is an x64 installer for Windows 10 and 11. You need a microphone and disk space for the app plus one model, from about 75 MB to about 3.1 GB. Local dictation needs no network. The first model download, updates and license activation do.`,
     answerLinks: [
       ["Which Mac suits the larger models", "/mac-model-guide/"],
-      ["The seven local models", "/docs/models-and-languages/"],
+      ["The eight local models", "/docs/models-and-languages/"],
     ],
     about: ["Dictivo system requirements", "Apple Silicon Intel dictation", "Windows x64 dictation", "RAM for local speech models"],
     quickReference: {
@@ -129,25 +131,25 @@ export function docsSystemRequirementsCopy({ windows }) {
       {
         title: "Memory and processor: how Dictivo decides",
         paragraphs: [
-          "Dictivo sets no minimum for memory or processor. It reads your machine and gives smaller machines smaller models.",
-          "It puts your machine in the first of these three groups that fits. Each group has a default model for the three speed tiers the app shows: Fast, Medium and Quality.",
+          "Dictivo sets no minimum for memory or processor. Since version 0.3.62, it measures your computer and picks the model itself.",
+          "It keeps the largest model that turns 10 seconds of speech into text within 3 seconds on your computer. It tries TheWhisper Large v3 Turbo Q5 first, then Small, Base and Tiny. The table shows where it starts.",
         ],
         table: {
-          caption: "Default model per speed tier, by machine group",
-          headers: ["Your machine", "Fast", "Medium", "Quality"],
+          caption: "The largest model Dictivo picks by itself, by machine",
+          headers: ["Your machine", "Largest automatic model"],
           rows: [
-            ["16 GB of memory or more and a GPU with 8 GB of memory or more", "Small", "Large v3 Turbo Q5", "Large v3"],
-            ["16 GB of memory or more and 8 or more processor cores", "Base", "Small", "Large v3 Turbo Q5"],
-            ["Any other machine", "Tiny", "Base", "Small"],
+            ["Apple Silicon Mac with 8 GB of memory or more", "TheWhisper Large v3 Turbo Q5"],
+            ["Windows PC with 8 GB of memory or more whose GPU engine is faster than its CPU engine", "TheWhisper Large v3 Turbo Q5"],
+            ["Intel Mac, Windows PC on the CPU, or any machine with less than 8 GB of memory", "Small"],
           ],
         },
         notes: [
-          "On Apple Silicon, the GPU shares the Mac's memory. Dictivo counts half the memory as GPU memory, and at least 8 GB. A Mac with 16 GB of memory or more is in the first group. A Mac with 8 GB is in the last. If Dictivo cannot read the memory size, it uses the last group.",
-          "The app marks Medium as Recommended. Without the trial or a Local license, the Fast and Medium tiers use Tiny.",
-          "You can still choose a larger model on any machine. During setup, Dictivo times your machine and marks a tier that may run slowly.",
+          "On Intel Macs and Windows PCs, Dictivo first times the Base model to decide which model to download. On an Apple Silicon Mac, it starts with TheWhisper Large v3 Turbo Q5. In every case it measures the downloaded model and steps one model down if it is too slow. If Dictivo cannot read the memory size, it treats the machine as one with less than 8 GB.",
+          "Settings › Engine also offers Faster, which uses the next smaller model. Without the trial or a Local license, Dictivo uses Tiny.",
+          "You can still choose any model yourself, under Advanced in Settings › Engine.",
         ],
         links: [
-          ["All seven models and their sizes", "/docs/models-and-languages/"],
+          ["All eight models and their sizes", "/docs/models-and-languages/"],
           ["Which Mac suits Dictivo's local models", "/mac-model-guide/"],
         ],
       },
@@ -172,7 +174,7 @@ export function docsSystemRequirementsCopy({ windows }) {
       {
         title: "Network",
         paragraphs: [
-          "Local dictation needs no network once a model is on your computer. The first model download, update checks, license activation and the optional Cloud Fast mode use the network. On a computer that never goes online, you can import a model from a file.",
+          "Local dictation needs no network once a model is on your computer. The first model download, update checks, license activation and the optional Cloud Fast mode use the network. In Local mode, Dictivo can also download a better model for your computer in the background. On a computer that never goes online, you can import a model from a file.",
         ],
         links: [
           ["What Dictivo does offline", "/docs/offline/"],
@@ -204,11 +206,11 @@ export function docsSystemRequirementsCopy({ windows }) {
       ],
       [
         "How much RAM do I need for the larger models?",
-        "Dictivo sets no minimum. It makes Large v3 a default only with 16 GB of memory or more and a GPU with 8 GB or more; an Apple Silicon Mac with 16 GB counts. With 16 GB and 8 or more processor cores, the largest default is Large v3 Turbo Q5. Below 16 GB, the defaults are Tiny, Base and Small.",
+        "Dictivo sets no minimum. It picks TheWhisper Large v3 Turbo Q5 by itself only with 8 GB of memory or more, on an Apple Silicon Mac or on a Windows PC with a faster GPU engine, and only if the model is fast enough on that computer. Otherwise the largest model it picks is Small. You can choose any model yourself, including Large v3 at about 3.1 GB.",
       ],
       [
         "Do I need a GPU?",
-        "No. The local engine also runs on the CPU. Where Dictivo can use the GPU, through Metal on Apple Silicon or Vulkan on Windows, setup times both and keeps the faster. Intel Macs use the CPU.",
+        "No. The local engine also runs on the CPU. On Apple Silicon, it uses the GPU through Metal. On Windows, setup times the CPU and the GPU through Vulkan and keeps the faster. Intel Macs use the CPU. On the CPU, the largest model Dictivo picks by itself is Small.",
       ],
     ],
     references: [
