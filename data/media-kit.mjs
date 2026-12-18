@@ -1,7 +1,7 @@
 import { mediaKitLocalFacts } from "./local-offer-copy.mjs";
 
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const MEDIA_KIT_LASTMOD = "2026-11-24";
+export const MEDIA_KIT_LASTMOD = "2026-12-18";
 
 const localFacts = mediaKitLocalFacts();
 
@@ -67,7 +67,7 @@ export const MEDIA_KIT_COPY = {
     ["Wispr Flow", "Use Dictivo as the local-first desktop alternative when audio location and one-time Local pricing matter more than mobile/cloud workflow."],
     ["Superwhisper", "Use Dictivo as the simpler paid local desktop dictation alternative with a lower one-time Local entry price."],
     ["MacWhisper", "Both offer live dictation. Compare setup, model choice, editing and paste behavior; MacWhisper also offers audio/video file transcription."],
-    ["VoiceInk", "Compare Dictivo when guided setup, support, Local vs Cloud Fast clarity, and hardware-aware model tiers matter more than lowest lifetime price."],
+    ["VoiceInk", "Compare Dictivo when guided setup, support, Local vs Cloud Fast clarity, and an automatic, measured local model choice matter more than lowest lifetime price."],
     ["macOS Dictation", "Compare Dictivo when users want local model choice, local history, dictionary terms, snippets, and a clearer Local vs Cloud Fast boundary."],
   ],
   linksTitle: "Evidence links",

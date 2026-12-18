@@ -31,6 +31,7 @@ test("the media kit states the Local price from placeholders, dated only while t
   }
   // 2026-11-12: the product film section describes the 68-second film.
   // 2026-11-24: the Local trial is 7 days instead of 14.
-  assert.equal(MEDIA_KIT_LASTMOD, "2026-11-24");
+  // 2026-12-18: the VoiceInk row names the measured local model choice of desktop 0.3.62, not tiers.
+  assert.equal(MEDIA_KIT_LASTMOD, "2026-12-18");
   assert.ok(page.includes(`"dateModified":"${MEDIA_KIT_LASTMOD}"`));
 });

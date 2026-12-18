@@ -5,6 +5,27 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## Changelog and docs for Dictivo 0.3.61 and 0.3.62 — 2026-12-18
+
+Written before the 0.3.62 tag existed, from desktop main 36900c22 (the commit the tag names), the
+0.3.61 tag and `docs/superpowers/specs/2026-12-17-local-auto-model-design.md` in the app repo.
+
+- `data/release-notes.mjs`: entries for 0.3.61 (license requests on app.dictivo.app) and 0.3.62
+  (automatic model choice by measurement, Automatic or Faster, TheWhisper Large v3 Turbo Q5, the
+  no-speech path, the Metal wait fix). The in-app update notes link to `/changelog#0.3.62`. The 0.3.62
+  date is the day the note was written; correct it if the release ships on another day.
+- Docs: `DOCS_CHECKED_VERSION` 0.3.62. The models and system requirements pages describe the
+  measured choice instead of the three tiers and list eight models. The offline, connections and
+  license pages name app.dictivo.app as the license host (since 0.3.61) and four hosts instead of
+  five; TheWhisper has no huggingface.co fallback. The 0.3.60 screenshots on the models and
+  connections pages are captioned as the earlier layout and need a recapture.
+- `security.html`: the third-party licence service row is gone; Run check probes three hosts.
+- Mac model guide: no "Start mode" row (the tiers are gone); Apple Silicon rows name TheWhisper
+  Large v3 Turbo Q5. Benchmark method page: one dated line; the measured tables are unchanged.
+- Not changed: `/guides/offline-dictation-on-windows/` (its "finish calibration" step stays) and the
+  dated evidence on `/guides/mac-dictation-benchmark-method/`.
+
+
 ## Checkout routes and /billing point to the checkout Worker — 2026-12-03
 
 Payment migration, site PR 4 (plan in the app repo:

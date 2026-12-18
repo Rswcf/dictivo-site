@@ -456,8 +456,8 @@ export const COMPARE_PAGES = [
           "Dictivo's privacy promise is the product workflow: Local mode keeps microphone audio, transcripts, history, dictionary terms, snippets, and settings on the customer's device, with no Dictivo account required for Local dictation.",
         ],
         bullets: [
-          "Guided Local setup with hardware-aware model tiers.",
-          "Hardware-aware model tier recommendations.",
+          "Guided Local setup that measures your computer and picks the local model.",
+          "Automatic local model choice, measured on your computer.",
           "A visible choice between Local mode and optional Cloud Fast.",
           "Commercial support and update cadence around a paid product.",
         ],
@@ -497,8 +497,8 @@ export const COMPARE_PAGES = [
           {
             title: "Choose Dictivo if",
             items: [
-              "You want guided setup and a choice of local model tiers.",
-              "You care about guided setup and hardware-aware local model tiers.",
+              "You want guided setup and an automatic local model choice.",
+              "You care about guided setup and a local model picked for your hardware.",
               "You want no Dictivo account for Local dictation.",
               "You prefer a license for the purchased version, with optional renewals for future updates.",
             ],
