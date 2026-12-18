@@ -17,7 +17,7 @@ import { docsCheckedLabel } from "./docs-shared.mjs";
 //   hand-picked model stay manual);
 // - Settings › Engine: SettingsView.tsx and ModelManager.tsx (Recognition mode, Automatic
 //   (recommended), Faster, Advanced with the model list, Check speed again, Import, the credits);
-//   displayLanguage.ts localSetup and modelList; the slow prompt: App.tsx (3 of the last 5);
+//   displayLanguage.ts localSetup and modelList; the slow prompt: slowDictation.ts (3 of the last 5);
 // - the model credit: displayLanguage.ts modelList.modelCredit, modelCredits.ts;
 // - download hosts and what a download sends: private_fast.rs download sources (TheWhisper has no
 //   upstream_url), displayLanguage.ts Connections rows 1 and 4 (the fallback is written as the host only);
@@ -96,7 +96,7 @@ export function docsModelsCopy({ windows }) {
           `Faster uses the next smaller model: Small instead of ${best}, Base instead of Small, Tiny instead of Base. When Automatic already uses Tiny, Faster is not available.`,
           "Without the trial or a Local license, Dictivo uses Tiny. The app says that this is a license limit, not a limit of your computer.",
           "If your dictations are slow, Dictivo offers to switch to Faster. To measure again, for example after a hardware change, click Check speed again under Advanced in Settings › Engine.",
-          "When you update from an earlier version, Dictivo keeps your model while it downloads and measures its new choice in the background. Then it switches and shows \"Local recognition was updated.\" It never moves you to a smaller model by itself. If you chose a model yourself, or used the Quality tier, Dictivo keeps your choice.",
+          "When you update from an earlier version, Dictivo keeps your model while it downloads and measures its new choice in the background. Then it switches and shows \"Local recognition was updated.\" The background switch never moves you to a smaller model. If you chose a model yourself, or used the Quality tier, Dictivo keeps your choice.",
         ],
         figure: {
           src: "/assets/screenshots-2026-11/dictivo-engine-local.webp",
