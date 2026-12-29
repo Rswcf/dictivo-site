@@ -11,9 +11,8 @@ import { onRequest } from "../../functions/_middleware.js";
 // /support/mac-app-store/ is the Support URL of the Mac App Store edition in App Store Connect.
 // App Review opens it, and Guideline 3.1.1(a) forbids links that lead to other ways to buy, so the
 // page is bare: no shared header, nav or footer, no script, and no link to another dictivo.app page
-// except the equally bare /privacy/mac-app-store/. Until the App Store edition ships it is also
-// hidden: noindex, outside the sitemap and llms.txt, and linked from no other page. These tests
-// read only dist/.
+// except the equally bare /privacy/mac-app-store/. Since the App Store release it is indexable and
+// in the sitemap; no other page links to it. These tests read only dist/.
 const root = new URL("../../", import.meta.url).pathname;
 const dist = join(root, "dist");
 const PATH = "/support/mac-app-store/";
@@ -56,7 +55,7 @@ test("the page has its own minimal head and none of the shared header, nav or fo
   }
   assert.match(head, /<meta charset="utf-8" \/>/);
   assert.match(head, /<meta name="viewport" content="width=device-width, initial-scale=1" \/>/);
-  assert.match(head, /<meta name="robots" content="noindex" \/>/);
+  assert.doesNotMatch(head, /name="robots"/, "the page is indexable");
   assert.equal(head.match(/<title>([^<]*)<\/title>/)?.[1], "Support for Dictivo from the Mac App Store");
   assert.ok(head.includes('<meta name="description" content="'), "meta description");
   assert.equal([...head.matchAll(/<link rel="canonical" href="([^"]*)"/g)].map((match) => match[1]).join(), URL_SELF);
@@ -87,7 +86,6 @@ test("the one internal link leads to a page that is just as bare", () => {
   for (const pattern of [/<script/i, /<header/i, /<nav/i, /<footer/i, /site\.js/, /hreflang/]) {
     assert.doesNotMatch(privacy, pattern, `${PRIVACY_PATH}: ${pattern}`);
   }
-  assert.match(privacy, /<meta name="robots" content="noindex" \/>/);
 });
 
 test("every support address sits inside email_off, so edge email obfuscation adds no script", () => {
@@ -104,10 +102,9 @@ test("the Last updated stamp reads MAS_SUPPORT_LASTMOD in the legal pages' forma
   assert.ok(body.includes(`<p class="doc-meta">Last updated <time datetime="${MAS_SUPPORT_LASTMOD}">${shown}</time></p>`), shown);
 });
 
-test("the page is hidden: not in the sitemap or any llms.txt, and no other file links to it", () => {
+test("the page is in the sitemap with its own date, and no other file names it", () => {
   const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
-  assert.ok(!sitemap.includes("mac-app-store"), "sitemap.xml names the page");
-  assert.ok(!sitemap.includes("/support/"), "sitemap.xml names a /support/ page");
+  assert.ok(sitemap.includes(`<loc>${URL_SELF}</loc>\n    <lastmod>${MAS_SUPPORT_LASTMOD}</lastmod>`), "sitemap.xml entry");
   const llms = files(dist).filter((file) => file.endsWith("llms.txt"));
   assert.ok(llms.length >= 11, `${llms.length} llms.txt files`);
   for (const file of llms) assert.ok(!readFileSync(file, "utf8").includes("mac-app-store"), relative(dist, file));
@@ -118,7 +115,7 @@ test("the page is hidden: not in the sitemap or any llms.txt, and no other file 
     assert.ok(text.includes(join(dist, name)), `${name} is not searched`);
   }
   const naming = text.filter((file) => readFileSync(file, "utf8").includes("/support/mac-app-store"));
-  assert.deepEqual(naming.map((file) => relative(dist, file)), []);
+  assert.deepEqual(naming.map((file) => relative(dist, file)), ["sitemap.xml"]);
 });
 
 // /support/ is a top-level section with no translated page, so _routes.json does not send it to the

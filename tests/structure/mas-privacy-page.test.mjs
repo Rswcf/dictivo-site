@@ -10,10 +10,10 @@ import { onRequest } from "../../functions/_middleware.js";
 
 // /privacy/mac-app-store/ is the privacy policy that the Mac App Store edition links to. App Review
 // opens it, and Guideline 3.1.1(a) forbids links that lead to other ways to buy, so the page is
-// bare: no shared header, nav or footer, no script, and no link to another dictivo.app page. Until
-// the App Store edition ships it is also hidden: noindex, outside the sitemap and llms.txt, and
-// linked only from /support/mac-app-store/, a page as bare and as hidden as this one
-// (mas-support-page.test.mjs). These tests read only dist/.
+// bare: no shared header, nav or footer, no script, and no link to another dictivo.app page. Since
+// the App Store release it is indexable, in the sitemap, and linked from /privacy/ and from
+// /support/mac-app-store/, a page as bare as this one (mas-support-page.test.mjs). These tests
+// read only dist/.
 const root = new URL("../../", import.meta.url).pathname;
 const dist = join(root, "dist");
 const PATH = "/privacy/mac-app-store/";
@@ -55,7 +55,7 @@ test("the page has its own minimal head and none of the shared header, nav or fo
   }
   assert.match(head, /<meta charset="utf-8" \/>/);
   assert.match(head, /<meta name="viewport" content="width=device-width, initial-scale=1" \/>/);
-  assert.match(head, /<meta name="robots" content="noindex" \/>/);
+  assert.doesNotMatch(head, /name="robots"/, "the page is indexable");
   assert.equal(head.match(/<title>([^<]*)<\/title>/)?.[1], "Privacy Policy for Dictivo from the Mac App Store");
   assert.ok(head.includes('<meta name="description" content="'), "meta description");
   assert.equal([...head.matchAll(/<link rel="canonical" href="([^"]*)"/g)].map((match) => match[1]).join(), URL_SELF);
@@ -96,9 +96,9 @@ test("the Last updated stamp reads MAS_PRIVACY_LASTMOD in the legal pages' forma
   assert.ok(body.includes(`<p class="doc-meta">Last updated <time datetime="${MAS_PRIVACY_LASTMOD}">${shown}</time></p>`), shown);
 });
 
-test("the page is hidden: not in the sitemap or any llms.txt, and only the App Store support page links to it", () => {
+test("the page is in the sitemap with its own date, and only /privacy/ and the App Store support page link to it", () => {
   const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
-  assert.ok(!sitemap.includes("mac-app-store"), "sitemap.xml names the page");
+  assert.ok(sitemap.includes(`<loc>${URL_SELF}</loc>\n    <lastmod>${MAS_PRIVACY_LASTMOD}</lastmod>`), "sitemap.xml entry");
   const llms = files(dist).filter((file) => file.endsWith("llms.txt"));
   assert.ok(llms.length >= 11, `${llms.length} llms.txt files`);
   for (const file of llms) assert.ok(!readFileSync(file, "utf8").includes("mac-app-store"), relative(dist, file));
@@ -109,7 +109,7 @@ test("the page is hidden: not in the sitemap or any llms.txt, and only the App S
     assert.ok(text.includes(join(dist, name)), `${name} is not searched`);
   }
   const naming = text.filter((file) => readFileSync(file, "utf8").includes("/privacy/mac-app-store"));
-  assert.deepEqual(naming.map((file) => relative(dist, file)), ["support/mac-app-store/index.html"]);
+  assert.deepEqual(naming.map((file) => relative(dist, file)).sort(), ["privacy/index.html", "sitemap.xml", "support/mac-app-store/index.html"]);
 });
 
 // The Function (functions/_middleware.js) takes every /privacy/* request, because the two /privacy/

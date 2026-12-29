@@ -362,8 +362,7 @@ function sendPageView() {
 
 sendPageView();
 
-function downloadEventPayload(link) {
-  const href = new URL(link.href, window.location.href);
+function downloadEventPayload(link, href = new URL(link.href, window.location.href)) {
   const platform = normalizeDownloadPlatform(link.dataset.platform || href.pathname);
   const artifact = link.dataset.artifact || href.searchParams.get("artifact") || (platform === "macos" ? "dmg" : "nsis");
 
@@ -398,7 +397,11 @@ function sendDownloadClick(link) {
     return;
   }
 
-  if (!href.pathname.includes("/download/")) return;
+  // The Mac App Store link leaves for Apple. Count the click like a Mac download,
+  // with this page's channel, but never decorate Apple's address.
+  const appStore = link.dataset.artifact === "app_store";
+  if (appStore) href = new URL("https://api.dictivo.app/download/mac");
+  else if (!href.pathname.includes("/download/")) return;
 
   // Release version and CTA position already have their own fields. Attribute
   // the click and redirect to the same channel as this page, not "site".
@@ -411,10 +414,10 @@ function sendDownloadClick(link) {
     href.searchParams.set("visitId", analyticsVisitId);
   }
   href.searchParams.set("instrumentationVersion", analyticsInstrumentationVersion);
-  link.href = href.toString();
+  if (!appStore) link.href = href.toString();
 
   const endpoint = new URL("/v1/analytics/download-events", href.origin).toString();
-  const body = JSON.stringify(downloadEventPayload(link));
+  const body = JSON.stringify(downloadEventPayload(link, href));
 
   try {
     if (navigator.sendBeacon?.(endpoint, body)) return;

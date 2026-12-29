@@ -97,6 +97,7 @@ import { CLAUDE_CODE_GUIDE_LASTMOD, CLAUDE_CODE_GUIDE_REFERENCES, claudeCodeGuid
 import { WINDOWS_VOICE_TYPING_LASTMOD, WINDOWS_VOICE_TYPING_REFERENCES, windowsVoiceTypingCopy } from "../data/windows-voice-typing-guide.mjs";
 import { WINDOWS_INSTALL_ENTRY_LASTMOD, WINDOWS_INSTALL_HELP_LASTMOD, WINDOWS_INSTALL_HELP_PATHS, WINDOWS_INSTALL_HELP_COPY, WINDOWS_INSTALL_HELP_REFERENCES, WINDOWS_INSTALL_ENTRY_COPY, windowsInstallHelpPath } from "../data/windows-installer-help.mjs";
 import { TRUST_PAGES } from "../data/trust-pages.mjs";
+import { MAC_APP_STORE_LABEL, MAC_APP_STORE_URL, hasMacAppStoreButton } from "../data/mac-app-store.mjs";
 import { MAS_PRIVACY_LASTMOD, MAS_PRIVACY_LINKS, MAS_PRIVACY_PAGE, MAS_PRIVACY_PATH } from "../data/mas-privacy-page.mjs";
 import { MAS_SUPPORT_LASTMOD, MAS_SUPPORT_LINKS, MAS_SUPPORT_PAGE, MAS_SUPPORT_PATH } from "../data/mas-support-page.mjs";
 import { IMPRESSUM_READY, IMPRESSUM_LABEL } from "../data/impressum.mjs";
@@ -5088,7 +5089,10 @@ function renderHome(currentCode) {
               <div class="card-topline"><span>${html(t.downloads.macTop[0])}</span><span class="recommendation" data-recommendation="macos">${html(t.downloads.macTop[1])}</span></div>
               <h3>${html(t.downloads.macTitle)}</h3>
               <p>${html(t.downloads.macBody)}</p>
-              <a class="button button-dark download-link" href="${attr(downloadUrl("macos", "downloads_mac_card"))}"${downloadData("macos", "downloads_mac_card")}>${html(t.downloads.macButton)}</a>
+              <div class="download-actions">
+                <a class="button button-dark download-link" href="${attr(downloadUrl("macos", "downloads_mac_card"))}"${downloadData("macos", "downloads_mac_card")}>${html(t.downloads.macButton)}</a>${hasMacAppStoreButton(currentCode) ? `
+                <a class="button button-secondary download-link" href="${attr(MAC_APP_STORE_URL)}" target="_blank" rel="noopener" data-platform="macos" data-artifact="app_store" data-download-content="downloads_mac_app_store">${html(MAC_APP_STORE_LABEL)}</a>` : ""}
+              </div>
               <p class="download-note">${html(t.downloads.versionNote(release.version))}</p>
             </article>
 
@@ -5749,6 +5753,7 @@ function renderLlmsEnglishFacts() {
     `Free: the Tiny local model is free forever, and new installs include a ${LOCAL_OFFER.trialDays}-day full Local trial with every local model, without a card or Dictivo account.`,
     "Purchases have a 14-day no-questions refund.",
     `Cloud Fast is a separate, optional add-on at ${price("cloudFast")} a month.`,
+    `Dictivo for Mac is also on the Mac App Store: ${MAC_APP_STORE_URL}. Purchases in that edition go through Apple; a license key bought on dictivo.app does not unlock it.`,
   ];
   const modes = [
     "Local: after a local model is installed, dictation audio is transcribed on the device, and Dictivo does not send Local dictation audio to a transcription server.",
@@ -6074,8 +6079,7 @@ function barePageInline(text, { path, links }) {
 
 // page: { title, metaDescription, intro, sections: [{ title, blocks }] }. A block is { p }, { ul }
 // (a list of sentences) or { qa } (a list of { q, a }: the question in <strong>, then the answer).
-// noindex stays true until the App Store edition is released (docs/site-history.md, 2026-11-22).
-function renderBarePage({ page, path, lastmod, links, idPrefix, noindex }) {
+function renderBarePage({ page, path, lastmod, links, idPrefix }) {
   const inline = (text) => barePageInline(text, { path, links });
   const renderBlock = (block) => {
     if (block.ul) {
@@ -6106,7 +6110,7 @@ function renderBarePage({ page, path, lastmod, links, idPrefix, noindex }) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-${noindex ? `    <meta name="robots" content="noindex" />\n` : ""}    <title>${html(page.title)}</title>
+    <title>${html(page.title)}</title>
     <meta name="description" content="${attr(page.metaDescription)}" />
     <link rel="canonical" href="${attr(`${BASE_URL}${path}`)}" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
@@ -6126,11 +6130,11 @@ ${noindex ? `    <meta name="robots" content="noindex" />\n` : ""}    <title>${h
 }
 
 function renderMasPrivacyPage() {
-  return renderBarePage({ page: MAS_PRIVACY_PAGE, path: MAS_PRIVACY_PATH, lastmod: MAS_PRIVACY_LASTMOD, links: MAS_PRIVACY_LINKS, idPrefix: "mas-privacy", noindex: true });
+  return renderBarePage({ page: MAS_PRIVACY_PAGE, path: MAS_PRIVACY_PATH, lastmod: MAS_PRIVACY_LASTMOD, links: MAS_PRIVACY_LINKS, idPrefix: "mas-privacy" });
 }
 
 function renderMasSupportPage() {
-  return renderBarePage({ page: MAS_SUPPORT_PAGE, path: MAS_SUPPORT_PATH, lastmod: MAS_SUPPORT_LASTMOD, links: MAS_SUPPORT_LINKS, idPrefix: "mas-support", noindex: true });
+  return renderBarePage({ page: MAS_SUPPORT_PAGE, path: MAS_SUPPORT_PATH, lastmod: MAS_SUPPORT_LASTMOD, links: MAS_SUPPORT_LINKS, idPrefix: "mas-support" });
 }
 
 function privacyProofCopy(currentCode = "en") {
@@ -6540,6 +6544,16 @@ ${Object.keys(FIRST_DICTATION_COPY).map(alt => `    <xhtml:link rel="alternate" 
   </url>`).join("\n")}
 ${compareEntries}
 ${trustEntries}
+  <url>
+    <loc>${BASE_URL}${MAS_PRIVACY_PATH}</loc>
+    <lastmod>${MAS_PRIVACY_LASTMOD}</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>${BASE_URL}${MAS_SUPPORT_PATH}</loc>
+    <lastmod>${MAS_SUPPORT_LASTMOD}</lastmod>
+    <priority>0.4</priority>
+  </url>
   <url>
     <loc>${BASE_URL}/changelog/</loc>
     <lastmod>${release.updatedAt}</lastmod>
@@ -6966,8 +6980,7 @@ for (const page of TRUST_PAGES) {
     }
   }
 }
-// English only, noindex, and in no sitemap, llms.txt or link until the App Store edition ships.
-// The support page links to the privacy page; nothing else links to either.
+// English only, and in no llms.txt. /privacy/ and the support page link to the privacy page.
 write(`${MAS_PRIVACY_PATH.slice(1)}index.html`, renderMasPrivacyPage());
 write(`${MAS_SUPPORT_PATH.slice(1)}index.html`, renderMasSupportPage());
 write("404.html", renderNotFound());
