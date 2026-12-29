@@ -28,9 +28,14 @@ import { docsCheckedLabel } from "./docs-shared.mjs";
 // deepviewsdev/dictivo-releases. Its daily Action copies each installer from downloads.dictivo.app,
 // checks the SHA-256 against downloads.json and attaches SHA256SUMS; it holds no source code.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const DOCS_INSTALL_LASTMOD = "2026-12-18";
+// 2026-12-29: winget. The package Dictivo.Dictivo is in the public winget index (microsoft/winget-pkgs
+// PR 477567, merged 2026-12-29). Its manifest names the EXE in deepviewsdev/dictivo-releases with its
+// SHA-256, Scope user. A new version needs a new manifest, so winget can lag behind dictivo.app.
+export const DOCS_INSTALL_LASTMOD = "2026-12-29";
 
 const RELEASES_REPO = "https://github.com/deepviewsdev/dictivo-releases";
+
+const WINGET_MANIFESTS = "https://github.com/microsoft/winget-pkgs/tree/master/manifests/d/Dictivo/Dictivo";
 
 const ZAP_FOLDERS = [
   "~/Library/Application Support/com.dictivo.desktop",
@@ -44,7 +49,7 @@ export function docsInstallCopy({ windows }) {
   const devices = LOCAL_OFFER.personalDevices;
   const trialDays = LOCAL_OFFER.trialDays;
   const windowsAnswer = windows
-    ? "On Windows x64, run the EXE or the MSI; the installer is not Authenticode-signed."
+    ? "On Windows x64, run the EXE or the MSI, or use winget install --id Dictivo.Dictivo -e; the installer is not Authenticode-signed."
     : "Windows downloads are temporarily unavailable.";
   const windowsIntro = windows
     ? "The Windows download is an x64 installer, as an EXE or an MSI. There is no ARM build."
@@ -57,9 +62,9 @@ export function docsInstallCopy({ windows }) {
     mainId: "docs-install",
     navLabel: "Install and uninstall",
     metaTitle: "Install and Uninstall Dictivo: DMG, Homebrew, EXE and MSI",
-    metaDescription: "Install Dictivo on a Mac from the DMG or with Homebrew (brew install --cask deepviewsdev/tap/dictivo), on Windows x64 from the EXE or MSI, and remove it again.",
-    llmsQuestion: "How do I install or uninstall Dictivo, including with Homebrew?",
-    summary: "How to install Dictivo from the disk image, with Homebrew, or from the Windows EXE or MSI, and how to remove it.",
+    metaDescription: "Install Dictivo on a Mac from the DMG or with Homebrew (brew install --cask deepviewsdev/tap/dictivo), on Windows x64 with winget, EXE or MSI. How to remove it.",
+    llmsQuestion: "How do I install or uninstall Dictivo, including with Homebrew or winget?",
+    summary: "How to install Dictivo from the disk image, with Homebrew or winget, or from the Windows EXE or MSI, and how to remove it.",
     lastmod: DOCS_INSTALL_LASTMOD,
     title: "Install and uninstall Dictivo on Mac and Windows",
     lede: "Reference facts about the ways to install the Dictivo desktop app, how each one gets updates, and how to remove the app and the data it leaves behind.",
@@ -68,16 +73,17 @@ export function docsInstallCopy({ windows }) {
       ["Windows installer warnings", "/guides/windows-installer-blocked/"],
       ["Set up your first local dictation", "/guides/first-local-dictation/"],
     ],
-    about: ["install Dictivo", "Dictivo Homebrew cask", "uninstall Dictivo", "Dictivo Windows installer"],
+    about: ["install Dictivo", "Dictivo Homebrew cask", "Dictivo winget package", "uninstall Dictivo", "Dictivo Windows installer"],
     quickReference: {
       title: "Install paths at a glance",
-      caption: "The four ways to install Dictivo and how each one gets updates",
+      caption: `The ${windows ? "five" : "four"} ways to install Dictivo and how each one gets updates`,
       headers: ["Path", "Command or file", "Updates"],
       rows: [
         ["Mac disk image", { html: "<code>Dictivo_&lt;version&gt;_universal.dmg</code> from dictivo.app" }, "The app updates itself."],
         ["Homebrew cask", { html: "The cask <code>deepviewsdev/tap/dictivo</code>" }, "The app updates itself. A Homebrew upgrade also works."],
         ["Windows EXE (per-user)", { html: "The <code>.exe</code> installer from dictivo.app" }, "The app updates itself with the EXE installer."],
         ["Windows MSI", { html: "The <code>.msi</code> installer from dictivo.app" }, "In-app updates use the EXE installer."],
+        ...(windows ? [["winget", { html: "The package <code>Dictivo.Dictivo</code>" }, "The app updates itself. winget may list an older version than dictivo.app."]] : []),
       ],
     },
     wide: false,
@@ -139,6 +145,23 @@ export function docsInstallCopy({ windows }) {
         ],
         links: [["Windows installer warnings and blocks", "/guides/windows-installer-blocked/"]],
       },
+      ...(windows ? [{
+        title: "Windows: winget",
+        paragraphs: [
+          "Dictivo is in the public winget package index of Microsoft's Windows Package Manager. The package installs the Dictivo EXE for your user account. winget downloads the EXE from Dictivo's releases repository on GitHub and checks its SHA-256 checksum.",
+          "To install it:",
+        ],
+        steps: [
+          "Open Terminal or PowerShell.",
+          { html: "Run <code>winget install --id Dictivo.Dictivo -e</code>." },
+          "Open Dictivo from the Start menu.",
+        ],
+        notes: [
+          "Each new version is submitted to winget separately and reviewed there, so winget may list an older version than dictivo.app. The installed app updates itself.",
+          "The EXE is not Authenticode-signed, also when winget installs it.",
+        ],
+        links: [["The Dictivo package in winget-pkgs", WINGET_MANIFESTS]],
+      }] : []),
       {
         title: "After installing",
         paragraphs: [
@@ -243,6 +266,7 @@ export function docsInstallCopy({ windows }) {
     references: [
       [docsCheckedLabel("Dictivo Homebrew tap"), "https://github.com/deepviewsdev/homebrew-tap"],
       ["Dictivo releases on GitHub (checked 2026-11-11)", RELEASES_REPO],
+      ...(windows ? [["Dictivo package manifests in microsoft/winget-pkgs (checked 2026-12-29)", WINGET_MANIFESTS]] : []),
       [docsCheckedLabel("Homebrew Cask Cookbook: the zap stanza"), "https://docs.brew.sh/Cask-Cookbook#stanza-zap"],
       [docsCheckedLabel("Homebrew: Tap Trust"), "https://docs.brew.sh/Tap-Trust"],
       [docsCheckedLabel("Microsoft: Uninstall or remove apps and programs in Windows"), "https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-4b55f974-2cc6-2d2b-d092-5905080eaf98"],
