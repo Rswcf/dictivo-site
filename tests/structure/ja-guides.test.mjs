@@ -77,6 +77,8 @@ const PAIRS = [
     enNavLabel: noSubscriptionGuideCopy({ windows }).navLabel,
     enLastmod: NO_SUBSCRIPTION_GUIDE_LASTMOD,
     jaLlmsEnglishLine: false,
+    // This route also has a German page (tests/wording/de-no-subscription.test.mjs).
+    dePath: "/de/guides/mac-dictation-app-no-subscription/",
   },
 ];
 
@@ -97,7 +99,7 @@ test("both Batch B3 Japanese answer guides are released", () => {
 });
 
 for (const pair of PAIRS) {
-  const { route, enPath, jaPath, ready, lastmod, checked, copy, idPrefix, introSource, trialSource, enNavLabel, enLastmod, jaLlmsEnglishLine } = pair;
+  const { route, enPath, jaPath, ready, lastmod, checked, copy, idPrefix, introSource, trialSource, enNavLabel, enLastmod, jaLlmsEnglishLine, dePath } = pair;
   const enUrl = `https://dictivo.app${enPath}`;
   const jaUrl = `https://dictivo.app${jaPath}`;
   const jaFile = `${jaPath.slice(1)}index.html`;
@@ -115,7 +117,7 @@ for (const pair of PAIRS) {
     assert.ok(Array.isArray(copy.about) && copy.about.length > 0, "about");
     assert.match(firstPublished(route, "ja"), /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(firstPublished(route, "en") <= firstPublished(route, "ja"), "English first");
-    assert.throws(() => firstPublished(route, "de"), new RegExp(`${escape(route)} \\(de\\)`));
+    assert.throws(() => firstPublished(route, "fr"), new RegExp(`${escape(route)} \\(fr\\)`));
   });
 
   test(`${jaPath}: not built while its data file is not ready`, { skip: ready }, () => {
@@ -144,13 +146,13 @@ for (const pair of PAIRS) {
   test(`${jaPath}: paired with ${enPath} by hreflang, language menu and locale routing`, { skip: !ready }, () => {
     const html = page();
     const en = read(enFile);
-    const pairAlternates = [["en", enUrl], ["ja", jaUrl], ["x-default", enUrl]];
+    const pairAlternates = [["en", enUrl], ...(dePath ? [["de", `https://dictivo.app${dePath}`]] : []), ["ja", jaUrl], ["x-default", enUrl]];
     assert.deepEqual(alternates(html), pairAlternates);
     assert.deepEqual(alternates(en), pairAlternates);
     assert.ok(en.includes(`<link rel="canonical" href="${enUrl}" />`), "the English page stays self-canonical");
     assert.ok(en.includes(`href="${jaPath}?lang=ja"`), "English menu offers the Japanese page");
     assert.ok(html.includes(`href="${enPath}?lang=en"`), "Japanese menu offers the English page");
-    assert.ok(html.includes('href="/de/?lang=de"'), "other languages go to their homepage");
+    assert.ok(html.includes('href="/fr/?lang=fr"'), "other languages go to their homepage");
     const routes = buildLocaleRoutes({ distDir: dist, locales: LOCALES });
     assert.equal(routes.pages[enPath]?.alternates?.ja, jaPath);
   });

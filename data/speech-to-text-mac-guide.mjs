@@ -11,8 +11,11 @@ import { OFFLINE_GUIDE_PRICES_CHECKED } from "./offline-dictation-guide.mjs";
 // 2026-11-11: the VoiceInk row (shared with the comparison page) no longer calls its prices a
 // "current offer"; the vendor page shows no sale wording. Prices unchanged.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD = "2026-12-18";
+export const SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD = "2026-12-29";
 export const SPEECH_TO_TEXT_MAC_GUIDE_CHECKED = "2026-11-10";
+// 2026-12-29: only the Spokenly price was re-read (Local+ is $39, was $29); its row and pricing
+// reference carry this date.
+export const SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED = "2026-12-29";
 
 export const SPEECH_TO_TEXT_MAC_GUIDE_REFERENCES = [
   ["Dictivo offline dictation guide", "https://dictivo.app/guides/offline-dictation-on-mac/"],
@@ -37,7 +40,7 @@ export const SPEECH_TO_TEXT_MAC_GUIDE_REFERENCES = [
   [`Wispr Flow: What is Flow (checked ${SPEECH_TO_TEXT_MAC_GUIDE_CHECKED})`, "https://docs.wisprflow.ai/articles/2772472373-what-is-flow"],
   [`Handy on GitHub: README and license (checked ${SPEECH_TO_TEXT_MAC_GUIDE_CHECKED})`, "https://github.com/cjpais/Handy"],
   [`Handy downloads (checked ${SPEECH_TO_TEXT_MAC_GUIDE_CHECKED})`, "https://handy.computer/download"],
-  [`Spokenly pricing (checked ${SPEECH_TO_TEXT_MAC_GUIDE_CHECKED})`, "https://spokenly.app/pricing"],
+  [`Spokenly pricing (checked ${SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED})`, "https://spokenly.app/pricing"],
   [`Spokenly platforms and account (checked ${SPEECH_TO_TEXT_MAC_GUIDE_CHECKED})`, "https://spokenly.app/"],
 ];
 
@@ -74,7 +77,7 @@ const APP_ROWS = [
   [
     "Spokenly",
     "Dictation on macOS, Windows, Linux and iPhone.",
-    "The free plan uses on-device models and works offline. Your own API keys or the Pro plan send audio to a cloud provider. Local+ on several devices needs a Spokenly account.",
+    "The free plan uses on-device models and works offline. Your own API keys or the Pro plan send audio to a cloud provider.",
     "Choose it when you want one dictation app on several platforms, with a free local plan.",
   ],
   [
@@ -116,7 +119,7 @@ const SITE_CHECKED_ROWS = ["Voice Type"];
 // shows them on SPEECH_TO_TEXT_MAC_GUIDE_CHECKED.
 const HAND_PRICES = {
   Handy: "Free and open source (MIT license)",
-  Spokenly: "Free; Local+ $29 once; Pro $15 a month, or $144 a year ($12 a month billed yearly)",
+  Spokenly: "Free; Local+ $39 once; Pro $15 a month, or $144 a year ($12 a month billed yearly)",
 };
 
 export function speechToTextMacGuideCopy({ windows, checked = SPEECH_TO_TEXT_MAC_GUIDE_CHECKED } = {}) {
@@ -173,7 +176,7 @@ export function speechToTextMacGuideCopy({ windows, checked = SPEECH_TO_TEXT_MAC
     appHeaders: ["Option", "Best fit", "Privacy or platform caveat", "When to choose it", "Price / purchase model", "Checked on"],
     appRows: APP_ROWS,
     handPrices: HAND_PRICES,
-    rowChecked: Object.fromEntries(APP_ROWS.map(([name]) => [name, SITE_CHECKED_ROWS.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : checked])),
+    rowChecked: Object.fromEntries(APP_ROWS.map(([name]) => [name, name === "Spokenly" ? SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : SITE_CHECKED_ROWS.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : checked])),
     methodTitle: "How this page was checked",
     method: [
       "We read each vendor's own pages on the date in the Checked on column. The pages are listed under Evidence links. Prices are shown as each vendor shows them, in its own currency.",

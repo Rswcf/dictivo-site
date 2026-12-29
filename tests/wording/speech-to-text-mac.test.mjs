@@ -6,6 +6,7 @@ import { PRICING_LASTMOD, introOfferActive } from "../../data/local-offer.mjs";
 import { OFFLINE_GUIDE_PRICES_CHECKED } from "../../data/offline-dictation-guide.mjs";
 import {
   SPEECH_TO_TEXT_MAC_GUIDE_CHECKED,
+  SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED,
   SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD,
   speechToTextMacGuideCopy,
 } from "../../data/speech-to-text-mac-guide.mjs";
@@ -113,7 +114,7 @@ test("the fact table prices and dates every option and keeps Dictivo prices in p
   for (const row of body) {
     const name = text(row[0]).trim();
     assert.equal(row.length, HEADERS.length, name);
-    const date = SITE_CHECKED.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : SPEECH_TO_TEXT_MAC_GUIDE_CHECKED;
+    const date = name === "Spokenly" ? SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : SITE_CHECKED.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : SPEECH_TO_TEXT_MAC_GUIDE_CHECKED;
     assert.ok(row.at(-1).includes(`<time datetime="${date}">`), `${name}: checked ${date}`);
     for (const cell of row) assert.doesNotMatch(cell, /undefined|null|NaN|\{\{price\.|FILL_IN/, name);
     const spans = (row[4].match(/<span class="price">/g) || []).length;
@@ -127,7 +128,7 @@ test("the fact table prices and dates every option and keeps Dictivo prices in p
   const handy = body.find((row) => row[0] === "Handy");
   assert.equal(text(handy[4]).trim(), "Free and open source (MIT license)");
   const spokenly = body.find((row) => row[0] === "Spokenly");
-  assert.match(text(spokenly[4]), /\$29 once/);
+  assert.match(text(spokenly[4]), /\$39 once/);
   assert.match(text(spokenly[4]), /Pro \$15 a month, or \$144 a year \(\$12 a month billed yearly\)/);
   assert.match(text(body.find((row) => row[0] === "Voibe")[4]), /\$9\.90 a month, \$99 a year, or \$199 once/);
 });
@@ -215,9 +216,9 @@ test("related pages keep the pinned links and add the Windows guide and the new 
     assert.ok(related.includes(`<a href="${href}">`), href);
   }
   const references = between(page(), 'id="speech-to-text-mac-references"', "</section>");
-  for (const href of ["https://github.com/cjpais/Handy", "https://spokenly.app/pricing"]) {
+  for (const [href, date] of [["https://github.com/cjpais/Handy", SPEECH_TO_TEXT_MAC_GUIDE_CHECKED], ["https://spokenly.app/pricing", SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED]]) {
     const link = references.match(new RegExp(`<li><a href="${href.replace(/[.]/g, "\\.")}">([^<]+)</a></li>`));
     assert.ok(link, href);
-    assert.ok(link[1].includes(`(checked ${SPEECH_TO_TEXT_MAC_GUIDE_CHECKED})`), `${href} is not dated`);
+    assert.ok(link[1].includes(`(checked ${date})`), `${href} is not dated`);
   }
 });

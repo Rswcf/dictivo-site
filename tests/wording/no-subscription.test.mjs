@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { firstPublished } from "../../data/first-published.mjs";
 import { PRICING_LASTMOD, introOfferActive } from "../../data/local-offer.mjs";
-import { OFFLINE_GUIDE_PRICES_CHECKED } from "../../data/offline-dictation-guide.mjs";
 import {
   NO_SUBSCRIPTION_GUIDE_CHECKED,
   NO_SUBSCRIPTION_GUIDE_LASTMOD,
@@ -60,9 +59,6 @@ const HOW_YOU_PAY = [
   "Subscription only",
   "One-time (Dictivo Local)",
 ];
-// Voice Type keeps the site's own check; every other competitor row was re-read for this page
-// (Spokenly Pro and Voibe prices in a live spot-check the same day).
-const SITE_CHECKED = ["Voice Type"];
 const FAQS = [
   "Which Mac dictation apps have no subscription?",
   "Is Dictivo a subscription?",
@@ -85,8 +81,8 @@ test("the no-subscription guide is a self-canonical English page with the query 
   assert.ok(html.includes("<h1>Which Mac dictation apps have no subscription?</h1>"));
   assert.ok(html.includes("<title>Mac Dictation Apps With No Subscription: One-Time Options</title>"));
   assert.ok(html.includes(`<link rel="canonical" href="${url}" />`));
-  // The Japanese twin (Batch B3) joins the alternates once it is built.
-  assert.deepEqual(alternates(html), [["en", url], ...(JA_NO_SUBSCRIPTION_GUIDE_READY ? [["ja", `https://dictivo.app/ja${path}`]] : []), ["x-default", url]]);
+  // The German twin, and the Japanese one (Batch B3) once it is built.
+  assert.deepEqual(alternates(html), [["en", url], ["de", `https://dictivo.app/de${path}`], ...(JA_NO_SUBSCRIPTION_GUIDE_READY ? [["ja", `https://dictivo.app/ja${path}`]] : []), ["x-default", url]]);
   assert.equal(copy.navLabel, "Mac dictation, no subscription");
 });
 
@@ -167,7 +163,7 @@ test("the fact table lists twelve apps alphabetically with Dictivo last, dated p
   for (const row of body) {
     const name = text(row[0]).trim();
     assert.equal(row.length, HEADERS.length, name);
-    const date = SITE_CHECKED.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : NO_SUBSCRIPTION_GUIDE_CHECKED;
+    const date = NO_SUBSCRIPTION_GUIDE_CHECKED;
     assert.ok(row.at(-1).includes(`<time datetime="${date}">`), `${name}: checked ${date}`);
     for (const cell of row) assert.doesNotMatch(cell, /undefined|null|NaN|\{\{price\.|FILL_IN/, name);
     const spans = row.map((cell) => (cell.match(/<span class="price">/g) || []).length);
@@ -181,11 +177,11 @@ test("the fact table lists twelve apps alphabetically with Dictivo last, dated p
   }
   const cell = (name, index) => text(body.find((row) => text(row[0]).trim() === name)[index]).trim();
   assert.equal(cell("Wispr Flow", 2), "Subscription only");
-  assert.equal(cell("VoiceInk", 1), "Apple Silicon, macOS 14.4 or later (pricing page)");
+  assert.equal(cell("VoiceInk", 1), "macOS 15 or later. On Intel Macs the vendor recommends cloud transcription.");
   assert.equal(cell("Voibe", 5), "On-Device Mode only; Intel Macs use cloud transcription");
   assert.match(cell("JesType", 3), /€14\.95/);
   assert.match(cell("Voice Type", 3), /\$19\.99/);
-  assert.equal(cell("Spokenly", 3), "Local+ $29 once. Pro is $15 a month, or $144 a year ($12 a month billed yearly).");
+  assert.equal(cell("Spokenly", 3), "Local+ $39 once. Pro is $15 a month, or $144 a year ($12 a month billed yearly).");
   assert.equal(cell("Voibe", 3), "$199 per seat once for lifetime access. Also $9.90 a month or $99 a year.");
   assert.equal(cell("Voibe", 4), "Every future update of the lifetime plan included (vendor statement)");
   assert.match(cell(DICTIVO, 1), /Apple Silicon and Intel/);
@@ -293,6 +289,6 @@ test("related pages and references", () => {
   for (const host of ["apps.apple.com/us/app/voice-type"]) {
     const link = links.find(([href]) => href.includes(host));
     assert.ok(link, host);
-    assert.ok(link[1].includes(OFFLINE_GUIDE_PRICES_CHECKED), `${host} keeps the site's check date`);
+    assert.ok(link[1].includes(NO_SUBSCRIPTION_GUIDE_CHECKED), `${host} is dated`);
   }
 });

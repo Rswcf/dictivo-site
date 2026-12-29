@@ -255,6 +255,8 @@ test("readers reach the guide from the Mac list, both offline guides and the Eng
     assert.ok(!read(`${other}compare/index.html`).includes(path), `${other} comparison hub`);
     assert.ok(!read(`${other}guides/offline-dictation-on-mac/index.html`).includes(path), `${other} offline guide`);
   }
+  // The "buy once" section links the guide that lists the Mac and Windows licenses (2026-12-29).
+  assert.ok(section(page(), 6).includes('<a href="/guides/dictation-app-mac-windows-one-time-license/">Dictation apps with one license for both Mac and Windows</a>'));
   // The guide links back to the Mac list with a descriptive anchor, so the two split the work.
   assert.ok(section(page(), 4).includes('<a href="/guides/best-speech-to-text-apps-for-mac/">Best speech-to-text apps for Mac, compared by workflow</a>'));
   const sitemap = read("sitemap.xml");

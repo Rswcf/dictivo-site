@@ -131,6 +131,11 @@ The Windows guide keeps its own renderer, data file and date.
 translated offline guides keep their old shape: the renderer branches on a field that only the
 English object has.
 
+The no-subscription guide also has a German page, `/de/guides/mac-dictation-app-no-subscription/`
+(`data/de-no-subscription-guide.mjs`, 2026-12-29), always built. It is in the same `*_PATHS` map,
+hreflang set and sitemap group as the two pages below. The German footer, `/de/llms.txt` and the German
+offline guide link it. `tests/wording/de-no-subscription.test.mjs` pins it.
+
 Two English guides have a Japanese twin (Batch B3): `/ja/guides/best-speech-to-text-apps-for-mac/`
 (`data/ja-speech-to-text-mac-guide.mjs`) and `/ja/guides/mac-dictation-app-no-subscription/`
 (`data/ja-no-subscription-guide.mjs`). Both render through `renderAnswerGuidePage()` with code
@@ -147,13 +152,14 @@ three places link the Japanese pages: the Japanese footer, `/ja/llms.txt` and th
 guide (sections 2 and 3). In `/ja/llms.txt` the speech-to-text guide replaces the English line, and
 the no-subscription guide is a new line with no English counterpart; no other `llms.txt` names them. A Japanese copy object sets `relatedHeaders` for
 the related table (the renderer defaults to the English headers). Facts about other apps come from
-the competitor facts file of the page's `*_CHECKED` date; the Voice Type row keeps the Japanese
-offline guide's facts and `OFFLINE_GUIDE_PRICES_CHECKED` through `rowChecked`.
+the vendor pages read on the page's `*_CHECKED` date. On the two speech-to-text guides the Voice Type
+row keeps `OFFLINE_GUIDE_PRICES_CHECKED`, and the Spokenly price has its own `*_SPOKENLY_CHECKED` date.
 
 A translated offline guide table reads its "Checked on" date per row from `copy.rowChecked` and falls
-back to `OFFLINE_GUIDE_PRICES_CHECKED`. Today only `de`, `zh` and `ja` set it, for Voibe
-(`OFFLINE_GUIDE_VOIBE_CHECKED`, the 2026-11-10 price spot-check). `offlineDictationGuideReferences(code)`
-then dates the Voibe pricing reference the same way; the six languages without a price column
+back to `OFFLINE_GUIDE_PRICES_CHECKED`. `zh` and `ja` set it for Voibe
+(`OFFLINE_GUIDE_VOIBE_CHECKED`, the 2026-11-10 price spot-check); `de` sets it for every row
+(`OFFLINE_GUIDE_DE_CHECKED`). `offlineDictationGuideReferences(code)`
+then dates the pricing references the same way; the six languages without a price column
 (`fr es it nl pt ko`) keep the shared reference list. `offlineDictationGuideLastmod(code)` and
 `offlineDictationGuideReferences(code)` resolve `zh-hant` to `zh`: the build copies the `zh` object
 to `zh-hant`, but a test process imports the data file without that copy.
@@ -375,6 +381,7 @@ content it stamps actually changes — that is the only thing that moves a date.
 | `CLAUDE_CODE_GUIDE_LASTMOD` | `data/claude-code-guide.mjs` | the same for `/guides/dictate-into-claude-code-and-cursor-on-mac/`; `CLAUDE_CODE_GUIDE_CHECKED` dates the rows read from the Claude Code and Cursor documentation |
 | `JA_SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD` | `data/ja-speech-to-text-mac-guide.mjs` | visible stamp + sitemap + `dateModified` for `/ja/guides/best-speech-to-text-apps-for-mac/` while `JA_SPEECH_GUIDE_READY` is true, never older than `PRICING_LASTMOD`; `JA_SPEECH_TO_TEXT_MAC_GUIDE_CHECKED` dates the competitor rows, the answer and the method note |
 | `JA_NO_SUBSCRIPTION_GUIDE_LASTMOD` | `data/ja-no-subscription-guide.mjs` | the same for `/ja/guides/mac-dictation-app-no-subscription/` while `JA_NO_SUBSCRIPTION_GUIDE_READY` is true; `JA_NO_SUBSCRIPTION_GUIDE_CHECKED` dates the competitor rows, the answer and the method note |
+| `DE_NO_SUBSCRIPTION_GUIDE_LASTMOD` | `data/de-no-subscription-guide.mjs` | the same for `/de/guides/mac-dictation-app-no-subscription/`; `DE_NO_SUBSCRIPTION_GUIDE_CHECKED` dates the competitor rows, the answer and the method note |
 | `DOCS_INDEX_LASTMOD` | `data/docs-index.mjs` | visible stamp + sitemap + `dateModified` for `/docs/` |
 | `DOCS_SYSTEM_REQUIREMENTS_LASTMOD` | `data/docs-system-requirements.mjs` | visible stamp + sitemap + `dateModified` for `/docs/system-requirements/` |
 | `DOCS_INSTALL_LASTMOD` | `data/docs-install-and-uninstall.mjs` | the same for `/docs/install-and-uninstall/` |

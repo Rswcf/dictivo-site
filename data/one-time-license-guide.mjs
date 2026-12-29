@@ -9,8 +9,11 @@ import { guideLocalPrice } from "./local-offer-copy.mjs";
 // it. Rows are alphabetical; Dictivo is last and labelled. Dictivo's price comes from the Local
 // offer through price tokens. Mac-only apps belong on the no-subscription and offline Mac guides.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const ONE_TIME_LICENSE_GUIDE_LASTMOD = "2026-11-24";
-export const ONE_TIME_LICENSE_GUIDE_CHECKED = "2026-11-10";
+// 2026-12-29: every vendor page re-read. Spokenly Local+ is $39 (was $29); Voicetypr and Voxtira now
+// say that one license covers Mac and Windows. The short answer names each such license with its
+// price and device count, so its first sentence stands alone when an assistant quotes it.
+export const ONE_TIME_LICENSE_GUIDE_LASTMOD = "2026-12-29";
+export const ONE_TIME_LICENSE_GUIDE_CHECKED = "2026-12-29";
 
 const checked = `(checked ${ONE_TIME_LICENSE_GUIDE_CHECKED})`;
 
@@ -95,16 +98,16 @@ function factRows(windows) {
     ],
     [
       "Spokenly",
-      "macOS, Windows, Linux, iPhone",
-      "Yes. Local+ works on every supported device where you sign in with the same Spokenly account.",
-      "$29 once (Local+). Also a free plan, and Pro at $15 a month, or $144 a year ($12 a month billed yearly).",
-      "Every supported device signed in to one Spokenly account",
+      "macOS, Windows, Linux, iPhone, Android",
+      "Yes. Local+ works in the Mac app from spokenly.app and in the Windows, Linux and iPhone apps. The Mac App Store version does not have it yet.",
+      "$39 once (Local+). Also a free plan, and Pro at $15 a month, or $144 a year ($12 a month billed yearly).",
+      "Not stated. Local+ syncs settings across devices.",
       "Not stated",
       "Yes. The free plan uses on-device models and works offline. Your own API keys or Pro use cloud providers.",
     ],
     [
       "Superwhisper",
-      "Mac, Windows, iOS, Android",
+      "Mac, Windows, Linux, iOS, Android",
       "Yes. The paid license covers every platform the app supports.",
       "$249.99 (Lifetime plan). Also $8.49 a month or $84.99 a year.",
       "No device limit for Mac and Windows computers",
@@ -114,7 +117,7 @@ function factRows(windows) {
     [
       "Voicetypr",
       "macOS 14 or later (Apple Silicon recommended, Intel best-effort), Windows 10 or later",
-      "Not stated",
+      "Yes. The vendor says one license covers Mac and Windows.",
       "$39, $69, $99 or $199",
       "1, 2, 4 or 10, by price",
       'All updates included (vendor says "lifetime")',
@@ -122,11 +125,11 @@ function factRows(windows) {
     ],
     [
       "Voxtira",
-      "Mac (Apple Silicon and Intel), Windows",
-      "Not stated",
+      "Mac (Apple Silicon and Intel), Windows 10 and 11 (64-bit)",
+      "Yes. The vendor names a MacBook and a Windows PC for the 3-device license.",
       "$29 (1 device) or $39 (3 devices)",
       "1 or 3",
-      "12 months of free updates. After that: not stated.",
+      "12 months of free updates. After that, the version you have keeps working.",
       "Yes, after the first setup",
     ],
     [
@@ -146,9 +149,11 @@ export function oneTimeLicenseGuideCopy({ windows, checked = ONE_TIME_LICENSE_GU
   const rows = factRows(windows);
   const devices = LOCAL_OFFER.personalDevices;
   const months = LOCAL_OFFER.includedUpdateMonths;
+  const others = "JesType Pro (€34.95, 3 devices), Koegaki ($30, up to 10 computers), Spokenly Local+ ($39), Superwhisper Lifetime ($249.99), Voicetypr ($69, 2 devices)";
+  const rest = `Handy is free on both systems. Speakpad sells a separate license per platform, and Lazytype does not say.`;
   const answer = windows
-    ? `Five of the ten apps in the table sell one license that covers both Mac and Windows: JesType, Koegaki, Spokenly, Superwhisper and Dictivo. Speakpad sells a separate license per platform. Voicetypr, Voxtira and Lazytype do not say. Handy is free. The cheapest confirmed cross-platform license is JesType Personal at €14.95 for one device. We read the vendor pages on ${checkedOn}.`
-    : `Four of the ten apps in the table sell one license that covers both Mac and Windows: JesType, Koegaki, Spokenly and Superwhisper. Dictivo's Windows downloads are temporarily unavailable. Speakpad sells a separate license per platform. Voicetypr, Voxtira and Lazytype do not say. Handy is free. The cheapest confirmed cross-platform license is JesType Personal at €14.95. We read the vendor pages on ${checkedOn}.`;
+    ? `Seven of the ten dictation apps we compared sell a one-time license that covers both Mac and Windows: ${others}, Voxtira ($39, 3 devices) and Dictivo Local ({{price.local.inline}}, up to ${devices} devices). None of the seven needs a subscription. ${rest} Dictivo is this site's product. We read the vendor pages on ${checkedOn}.`
+    : `Six of the ten dictation apps we compared sell a one-time license that covers both Mac and Windows: ${others} and Voxtira ($39, 3 devices). None of the six needs a subscription. ${rest} Dictivo, this site's product, runs on Mac; its Windows downloads are temporarily unavailable. We read the vendor pages on ${checkedOn}.`;
   const dictivoPlatforms = windows
     ? `One Dictivo Local license covers both desktop platforms, macOS and Windows x64, at the same price, on up to ${devices} personal devices.`
     : `Dictivo Local covers up to ${devices} personal devices. macOS is available. Windows x64 downloads are temporarily unavailable.`;
@@ -207,17 +212,17 @@ export function oneTimeLicenseGuideCopy({ windows, checked = ONE_TIME_LICENSE_GU
       {
         title: "What 'one license for Mac and Windows' means",
         paragraphs: [
-          "Vendors count a license in one of three ways: per platform, per device or per account. The way they count decides whether one purchase covers a Mac and a Windows PC.",
+          "Vendors count a license in different ways: per platform, per device or with no device limit. The way they count decides whether one purchase covers a Mac and a Windows PC.",
         ],
         bullets: [
           "Per platform: a Speakpad license covers one system, on up to two computers of that type. A Mac and a Windows PC need two licenses.",
-          "Per device, on any supported system: Koegaki covers up to 10 of your own computers on Mac, Windows or Linux. JesType covers 1, 3 or 6 devices, by plan, and you can mix Mac and Windows.",
+          "Per device, on any supported system: Koegaki covers up to 10 of your own computers on Mac, Windows or Linux. JesType covers 1, 3 or 6 devices, by plan, and you can mix Mac and Windows. Voicetypr covers 1, 2, 4 or 10 devices, by price. Voxtira covers 1 or 3.",
           windows
             ? `Per device, Mac and Windows x64: one Dictivo Local license covers up to ${devices} personal devices on either system.`
             : `Per device: one Dictivo Local license covers up to ${devices} personal devices. Windows x64 downloads are temporarily unavailable.`,
-          "Per account: Spokenly Local+ works on every supported device where you sign in with the same Spokenly account.",
+          "No device number stated: Spokenly Local+ works in the Mac app from spokenly.app and in the Windows, Linux and iPhone apps, and it syncs settings across devices.",
           "No device limit: Superwhisper's paid license covers every platform the app supports, with no device limit for Mac and Windows computers.",
-          "Not stated: Voicetypr, Voxtira and Lazytype do not say whether one license covers both systems. Ask the vendor before you buy for two computers.",
+          "Not stated: Lazytype does not say whether one license covers both systems. Ask the vendor before you buy for two computers.",
         ],
       },
       {
@@ -227,7 +232,7 @@ export function oneTimeLicenseGuideCopy({ windows, checked = ONE_TIME_LICENSE_GU
         ],
         bullets: [
           `Dictivo Local: a one-time purchase that you keep forever. It includes ${months} months of updates. After that, renewal is optional at {{price.renewal.inline}} a year. Without renewal, the version you have keeps working.`,
-          "Voxtira: 12 months of free updates. The vendor does not say what happens after that.",
+          "Voxtira: 12 months of free updates. After that, the vendor says you can keep using the version you have.",
           "Speakpad: free updates for version 1.",
           "JesType, Koegaki and Voicetypr: the vendors say that all updates are included.",
           "Spokenly, Superwhisper and Lazytype: the pages we read state no update terms for the one-time plan.",
@@ -282,7 +287,7 @@ export function oneTimeLicenseGuideCopy({ windows, checked = ONE_TIME_LICENSE_GU
         paragraphs: [
           "A one-time license saves money when you would otherwise pay a subscription for several years. Compare the cost over the time you expect to use the app.",
           "Three years of Dictivo Local with updates cost {{price.threeYear.inline}} in total: the purchase and two optional renewals. Superwhisper's Lifetime plan is $249.99 once, and its yearly plan is $84.99 a year.",
-          "A cheaper license can still be the right choice. JesType Personal is €14.95 for one device, Speakpad is $19 for one platform, Spokenly Local+ is $29 once for every device on one account, and Handy is free. Compare the device count, the update terms and the default engine, not only the price.",
+          "A cheaper license can still be the right choice. JesType Personal is €14.95 for one device, Speakpad is $19 for one platform, Spokenly Local+ is $39 once, and Handy is free. Compare the device count, the update terms and the default engine, not only the price.",
         ],
         link: { href: "/pricing/", label: "Dictivo pricing and renewal terms" },
       },
@@ -292,8 +297,8 @@ export function oneTimeLicenseGuideCopy({ windows, checked = ONE_TIME_LICENSE_GU
       [
         "Is there a dictation app with one license for both Mac and Windows?",
         windows
-          ? "Yes. In this table, JesType, Koegaki, Spokenly, Superwhisper and Dictivo Local each sell one license that covers both systems. Speakpad sells one license per platform. Voicetypr, Voxtira and Lazytype do not say on the pages we read."
-          : "Yes. In this table, JesType, Koegaki, Spokenly and Superwhisper each sell one license that covers both systems. Dictivo's Windows downloads are temporarily unavailable. Speakpad sells one license per platform. Voicetypr, Voxtira and Lazytype do not say on the pages we read.",
+          ? "Yes. In this table, JesType, Koegaki, Spokenly, Superwhisper, Voicetypr, Voxtira and Dictivo Local each sell one license that covers both systems. Speakpad sells one license per platform. Lazytype does not say on the pages we read."
+          : "Yes. In this table, JesType, Koegaki, Spokenly, Superwhisper, Voicetypr and Voxtira each sell one license that covers both systems. Dictivo's Windows downloads are temporarily unavailable. Speakpad sells one license per platform. Lazytype does not say on the pages we read.",
       ],
       [
         "Which cross-platform dictation apps have no subscription?",

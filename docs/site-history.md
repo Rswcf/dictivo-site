@@ -5,6 +5,26 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## Answers that stand alone: one-time license, Japanese 買い切り, German "ohne Abo" — 2026-12-29
+
+A baseline of 2026-12-14 asked ChatGPT and Copilot nine prompts that do not name Dictivo. Each named
+Dictivo once, both times for "Mac and Windows, one-time license". So the pages for that question and
+its Japanese and German neighbours changed:
+
+- `/guides/dictation-app-mac-windows-one-time-license/`: the first sentence names every license that
+  covers both systems, with price and device count. The answer may now show Dictivo's price, from a
+  token. `/guides/best-dictation-software/` links the page from its "buy once" section.
+- `/ja/guides/mac-dictation-app-no-subscription/`: the answer leads with apps that are both 買い切り
+  and usable offline. The headings still target 買い切り only.
+- `/de/guides/mac-dictation-app-no-subscription/` is new. The German offline guide links it, has a
+  shorter answer and gains the "Was ist Dictivo?" block, because German intro copy now exists.
+- No title carries a year (founder decision).
+
+Vendor pages were re-read on 2026-12-29. Spokenly Local+ is $39 (was $29), corrected on every page that
+prints it. Voicetypr and Voxtira now say that one license covers Mac and Windows. VoiceInk needs
+macOS 15, and its optional cloud transcription sends audio; this is corrected on the no-subscription
+guides and the German offline guide only.
+
 ## Install docs name the winget package — 2026-12-29
 
 microsoft/winget-pkgs PR 477567 was merged and published on 2026-12-29, and `Dictivo.Dictivo` is in the
