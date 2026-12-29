@@ -25,6 +25,15 @@ prints it. Voicetypr and Voxtira now say that one license covers Mac and Windows
 macOS 15, and its optional cloud transcription sends audio; this is corrected on the no-subscription
 guides and the German offline guide only.
 
+## Install docs name the winget package — 2026-12-29
+
+microsoft/winget-pkgs PR 477567 was merged and published on 2026-12-29, and `Dictivo.Dictivo` is in the
+public winget index with version 0.3.57. `/docs/install-and-uninstall/` gains a "Windows: winget"
+section, a table row and a reference. The winget text disappears when Windows downloads
+are off. Every release needs its own winget manifest, so the page says that winget can list an older
+version. `winget install` has not been run on a Windows PC by us; Microsoft's pipeline validated the
+package.
+
 ## Mac App Store button, and the store pages leave hiding — 2026-12-29
 
 The Mac App Store edition is public (first release 2026-12-14, 0.3.62 with Cloud Fast approved on
