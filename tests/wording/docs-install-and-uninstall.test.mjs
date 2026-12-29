@@ -24,6 +24,7 @@ const SECTIONS = [
   "Mac: disk image",
   "Mac: Homebrew",
   "Windows: EXE or MSI",
+  "Windows: winget",
   "After installing",
   "Uninstall on a Mac",
   "Uninstall on Windows",
@@ -53,7 +54,7 @@ test("the install page is ready, dated by its constant, and keeps its section or
   );
 });
 
-test("the quick reference lists the four install paths in order", () => {
+test("the quick reference lists the five install paths in order", () => {
   const table = quickReference(main(page()));
   assert.deepEqual(
     [...table.matchAll(/<th scope="col">([^<]*)<\/th>/g)].map(([, header]) => header),
@@ -61,7 +62,7 @@ test("the quick reference lists the four install paths in order", () => {
   );
   assert.deepEqual(
     [...table.matchAll(/<th scope="row">([^<]*)<\/th>/g)].map(([, header]) => header),
-    ["Mac disk image", "Homebrew cask", "Windows EXE (per-user)", "Windows MSI"],
+    ["Mac disk image", "Homebrew cask", "Windows EXE (per-user)", "Windows MSI", "winget"],
   );
 });
 
@@ -72,14 +73,14 @@ test("each Homebrew command appears once, as the tap and the cask define it", ()
   for (const command of ["brew upgrade --cask dictivo", "brew uninstall --cask dictivo", "brew uninstall --zap --cask dictivo"]) {
     assert.equal(count(visible, command), 1, command);
   }
-  for (const folder of ZAP_FOLDERS) assert.equal(count(section(body, 5), `<code>${folder}</code>`), 1, folder);
+  for (const folder of ZAP_FOLDERS) assert.equal(count(section(body, 6), `<code>${folder}</code>`), 1, folder);
   assert.ok(copy.references.some(([, href]) => href === "https://github.com/deepviewsdev/homebrew-tap"));
 });
 
 test("the uninstall sections say what stays behind and how to remove it", () => {
   const body = main(page());
-  const mac = text(section(body, 5));
-  const win = text(section(body, 6));
+  const mac = text(section(body, 6));
+  const win = text(section(body, 7));
   assert.match(mac, /Keychain/);
   assert.match(mac, /com\.dictivo\.desktop/);
   assert.match(mac, /Remove license from this device/);
@@ -128,13 +129,25 @@ test("the install FAQ asks six questions in the planned order", () => {
 // Windows installer becomes signed.
 test("the install page names the releases repository and how to check a checksum", () => {
   const body = main(page());
-  const check = text(section(body, 7));
+  const check = text(section(body, 8));
   assert.ok(body.includes('<a href="https://github.com/deepviewsdev/dictivo-releases/releases">Dictivo releases on GitHub</a>'));
-  assert.ok(section(body, 7).includes('href="/security/#installer-integrity"'));
+  assert.ok(section(body, 8).includes('href="/security/#installer-integrity"'));
   assert.match(check, /source code is not public/);
   assert.match(check, /shasum -a 256/);
   assert.match(check, /Get-FileHash/);
   assert.match(check, /does not make the Windows installer signed/);
   assert.match(check, /SHA256SUMS file of the same version on GitHub/);
   assert.ok(copy.references.some(([, href]) => href === "https://github.com/deepviewsdev/dictivo-releases"));
+});
+
+// 2026-12-29: Dictivo.Dictivo is in the public winget index. Each version needs its own manifest, so
+// the page must say that winget can lag, and must not imply that winget makes the installer signed.
+test("the winget section names the exact package, the lag and the signing limit", () => {
+  const body = main(page());
+  const winget = section(body, 4);
+  assert.equal(count(body, "<code>winget install --id Dictivo.Dictivo -e</code>"), 1);
+  assert.match(text(winget), /may list an older version than dictivo\.app/);
+  assert.match(text(winget), /not Authenticode-signed/);
+  assert.ok(winget.includes('href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/d/Dictivo/Dictivo"'));
+  assert.doesNotMatch(JSON.stringify(docsInstallCopy({ windows: false })), /winget install/);
 });

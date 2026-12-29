@@ -5,6 +5,15 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## Install docs name the winget package — 2026-12-29
+
+microsoft/winget-pkgs PR 477567 was merged and published on 2026-12-29, and `Dictivo.Dictivo` is in the
+public winget index with version 0.3.57. `/docs/install-and-uninstall/` gains a "Windows: winget"
+section, a table row and a reference. The winget text disappears when Windows downloads
+are off. Every release needs its own winget manifest, so the page says that winget can list an older
+version. `winget install` has not been run on a Windows PC by us; Microsoft's pipeline validated the
+package.
+
 ## Store privacy and support pages describe Cloud Fast — 2026-12-18
 
 The Mac App Store edition 0.3.62 (store build 8) adds Cloud Fast, an optional monthly
