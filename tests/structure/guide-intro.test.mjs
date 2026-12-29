@@ -19,6 +19,8 @@ const PAGES = [
   ["/guides/best-dictation-software/", "en", "best-software", "best_software_intro"],
   ["/guides/best-speech-to-text-apps-for-mac/", "en", "speech-to-text-mac", "speech_guide_intro"],
   ["/guides/mac-dictation-app-no-subscription/", "en", "no-subscription", "no_subscription_guide_intro"],
+  ["/de/guides/offline-dictation-on-mac/", "de", "offline-guide", "offline_guide_intro"],
+  ["/de/guides/mac-dictation-app-no-subscription/", "de", "de-no-subscription", "de_no_subscription_guide_intro"],
   ["/ja/guides/mac-dictation-not-working/", "ja", "ja-troubleshooting", "ja_troubleshooting_intro"],
   ["/ja/guides/mac-dictation-shortcut/", "ja", "ja-shortcut", "ja_shortcut_intro"],
   ["/guides/dictate-into-claude-code-and-cursor-on-mac/", "en", "claude-code", "claude_code_guide_intro"],
@@ -30,13 +32,13 @@ const PAGES = [
   ["/guides/dictation-app-mac-windows-one-time-license/", "en", "one-time-license", "one_time_guide_intro"],
 ];
 const WITHOUT_BLOCK = [
-  ...["de", "fr", "es", "it", "nl", "pt", "zh", "zh-hant", "ko"].map((code) => `/${code}/guides/offline-dictation-on-mac/`),
+  ...["fr", "es", "it", "nl", "pt", "zh", "zh-hant", "ko"].map((code) => `/${code}/guides/offline-dictation-on-mac/`),
   "/guides/dragon-pricing/",
   "/guides/windows-voice-typing-not-working/",
   "/guides/offline-dictation-on-windows/",
 ];
-const DISCLOSURE = { en: /Dictivo is this site(&#39;|')s product/, ja: /当サイトの製品/ };
-const PRICING = { en: 'href="/pricing/"', ja: 'href="/ja/#pricing"' };
+const DISCLOSURE = { en: /Dictivo is this site(&#39;|')s product/, ja: /当サイトの製品/, de: /Produkt dieser Website/ };
+const PRICING = { en: 'href="/pricing/"', ja: 'href="/ja/#pricing"', de: 'href="/de/#pricing"' };
 const UNWANTED = /US\$|\$\d|Wispr|Superwhisper|MacWhisper|VoiceInk|Spokenly|Voibe|Dragon|Handy/;
 
 const main = (html) => html.slice(html.indexOf("<main"), html.indexOf("</main>") + "</main>".length);

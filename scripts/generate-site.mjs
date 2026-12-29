@@ -90,6 +90,11 @@ import {
   JA_NO_SUBSCRIPTION_GUIDE_REFERENCES,
   jaNoSubscriptionGuideCopy,
 } from "../data/ja-no-subscription-guide.mjs";
+import {
+  DE_NO_SUBSCRIPTION_GUIDE_LASTMOD,
+  DE_NO_SUBSCRIPTION_GUIDE_REFERENCES,
+  deNoSubscriptionGuideCopy,
+} from "../data/de-no-subscription-guide.mjs";
 import { DRAGON_PRICING_LASTMOD, DRAGON_PRICING_REFERENCES, dragonPricingCopy } from "../data/dragon-pricing-guide.mjs";
 import { WISPR_FLOW_PRICING_LASTMOD, WISPR_FLOW_PRICING_REFERENCES, wisprFlowPricingCopy } from "../data/wispr-flow-pricing-guide.mjs";
 import { BEST_DICTATION_SOFTWARE_HUB_LINK, BEST_DICTATION_SOFTWARE_LASTMOD, BEST_DICTATION_SOFTWARE_REFERENCES, bestDictationSoftwareCopy } from "../data/best-dictation-software-guide.mjs";
@@ -331,7 +336,8 @@ function benchmarkMethodGuideUrl() {
 }
 
 // The Mac speech-to-text and no-subscription guides exist in English; each gains its Japanese
-// twin (Batch B3) once that data file's *_READY flag is true. English is the x-default.
+// twin (Batch B3) once that data file's *_READY flag is true. The no-subscription guide also exists
+// in German. English is the x-default.
 const SPEECH_TO_TEXT_MAC_GUIDE_PATHS = Object.freeze({
   en: "/guides/best-speech-to-text-apps-for-mac/",
   ...(JA_SPEECH_GUIDE_READY ? { ja: "/ja/guides/best-speech-to-text-apps-for-mac/" } : {}),
@@ -339,6 +345,7 @@ const SPEECH_TO_TEXT_MAC_GUIDE_PATHS = Object.freeze({
 
 const NO_SUBSCRIPTION_GUIDE_PATHS = Object.freeze({
   en: "/guides/mac-dictation-app-no-subscription/",
+  de: "/de/guides/mac-dictation-app-no-subscription/",
   ...(JA_NO_SUBSCRIPTION_GUIDE_READY ? { ja: "/ja/guides/mac-dictation-app-no-subscription/" } : {}),
 });
 
@@ -376,6 +383,10 @@ function noSubscriptionGuideCopyForRender() {
 
 function jaNoSubscriptionGuideCopyForRender() {
   return jaNoSubscriptionGuideCopy({ windows: hasWindowsRelease });
+}
+
+function deNoSubscriptionGuideCopyForRender() {
+  return deNoSubscriptionGuideCopy({ windows: hasWindowsRelease });
 }
 
 function noSubscriptionHrefForLocale(item) {
@@ -3679,30 +3690,37 @@ function renderJaSpeechToTextMacGuidePage() {
 }
 
 function renderJaNoSubscriptionGuidePage() {
-  const copy = jaNoSubscriptionGuideCopyForRender();
+  return renderTranslatedNoSubscriptionGuidePage("ja", jaNoSubscriptionGuideCopyForRender(), JA_NO_SUBSCRIPTION_GUIDE_LASTMOD, JA_NO_SUBSCRIPTION_GUIDE_REFERENCES);
+}
+
+function renderDeNoSubscriptionGuidePage() {
+  return renderTranslatedNoSubscriptionGuidePage("de", deNoSubscriptionGuideCopyForRender(), DE_NO_SUBSCRIPTION_GUIDE_LASTMOD, DE_NO_SUBSCRIPTION_GUIDE_REFERENCES);
+}
+
+function renderTranslatedNoSubscriptionGuidePage(code, copy, lastmod, references) {
   const factTable = {
     title: copy.factTitle,
     caption: copy.factCaption,
     headers: copy.factHeaders,
-    rows: copy.factRows.map((row) => [...row, checkedCell(copy.rowChecked[row[0]], "ja")]),
+    rows: copy.factRows.map((row) => [...row, checkedCell(copy.rowChecked[row[0]], code)]),
   };
   return renderAnswerGuidePage({
-    code: "ja",
-    path: noSubscriptionGuidePath("ja"),
-    url: noSubscriptionGuideUrl("ja"),
+    code,
+    path: noSubscriptionGuidePath(code),
+    url: noSubscriptionGuideUrl(code),
     copy,
-    lastmod: JA_NO_SUBSCRIPTION_GUIDE_LASTMOD,
+    lastmod,
     route: "guides/mac-dictation-app-no-subscription",
-    idPrefix: "ja-no-subscription",
-    mainId: "ja-no-subscription-guide",
+    idPrefix: `${code}-no-subscription`,
+    mainId: `${code}-no-subscription-guide`,
     about: copy.about,
-    references: JA_NO_SUBSCRIPTION_GUIDE_REFERENCES,
-    introSource: "ja_no_subscription_guide_intro",
+    references,
+    introSource: `${code}_no_subscription_guide_intro`,
     trialPlatform: "macos",
-    trialSource: "ja_no_subscription_guide_mac",
+    trialSource: `${code}_no_subscription_guide_mac`,
     factTable,
     itemList: { name: copy.itemListName, rows: factTable.rows.map((row) => [row[0], row[2]]) },
-    headTags: translatedGuideHeadTags(NO_SUBSCRIPTION_GUIDE_PATHS, "ja"),
+    headTags: translatedGuideHeadTags(NO_SUBSCRIPTION_GUIDE_PATHS, code),
     hrefForLocale: noSubscriptionHrefForLocale,
   });
 }
@@ -4930,6 +4948,7 @@ function renderHomeFooterLinks(currentCode, t) {
       currentCode === "ja" ? `<a href="${attr(jaMacDictationShortcutPath())}">${html(jaMacDictationShortcutCopyForRender().navLabel)}</a>` : "",
       currentCode === "ja" && JA_SPEECH_GUIDE_READY ? `<a href="${attr(speechToTextMacGuidePath("ja"))}">${html(jaSpeechToTextMacGuideCopyForRender().navLabel)}</a>` : "",
       currentCode === "ja" && JA_NO_SUBSCRIPTION_GUIDE_READY ? `<a href="${attr(noSubscriptionGuidePath("ja"))}">${html(jaNoSubscriptionGuideCopyForRender().navLabel)}</a>` : "",
+      currentCode === "de" ? `<a href="${attr(noSubscriptionGuidePath("de"))}">${html(deNoSubscriptionGuideCopyForRender().navLabel)}</a>` : "",
       currentCode === "en" ? `<a href="${attr(macDictationNotWorkingPath())}">${html(macDictationNotWorkingCopyForRender().navLabel)}</a>` : "",
       currentCode === "en" ? `<a href="${attr(macDictationShortcutPath())}">${html(macDictationShortcutCopyForRender().navLabel)}</a>` : "",
       currentCode === "en" ? `<a href="${attr(windowsVoiceTypingPath())}">${html(windowsVoiceTypingCopyForRender().navLabel)}</a>` : "",
@@ -5836,6 +5855,7 @@ function renderLlmsTxt(currentCode = "en") {
     [MEDIA_KIT_COPY.navLabel, mediaKitUrl()],
     [copy.pageLabels.privacyProof, privacyProofUrl(currentCode)],
     [offlineDictationGuideCopy(currentCode).navLabel, offlineDictationGuideUrl(currentCode)],
+    ...(currentCode === "de" ? [[deNoSubscriptionGuideCopyForRender().navLabel, noSubscriptionGuideUrl("de")]] : []),
     ...(currentCode === "ja"
       ? [
           [JA_MAC_DICTATION_TROUBLESHOOTING_COPY.navLabel, jaMacDictationTroubleshootingUrl()],
@@ -6341,8 +6361,9 @@ ${speechToTextMacGuideAlternates}
 ${noSubscriptionGuideAlternates}
     <priority>0.85</priority>
   </url>`;
-  // The Japanese twins (Batch B3) follow the English entries once built.
-  const jaAnswerGuideEntries = [
+  // The Japanese twins (Batch B3, once built) and the German no-subscription guide follow the
+  // English entries.
+  const translatedAnswerGuideEntries = [
     JA_SPEECH_GUIDE_READY ? `  <url>
     <loc>${speechToTextMacGuideUrl("ja")}</loc>
     <lastmod>${latestDate(JA_SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD, PRICING_LASTMOD)}</lastmod>
@@ -6355,6 +6376,12 @@ ${speechToTextMacGuideAlternates}
 ${noSubscriptionGuideAlternates}
     <priority>0.8</priority>
   </url>` : "",
+    `  <url>
+    <loc>${noSubscriptionGuideUrl("de")}</loc>
+    <lastmod>${latestDate(DE_NO_SUBSCRIPTION_GUIDE_LASTMOD, PRICING_LASTMOD)}</lastmod>
+${noSubscriptionGuideAlternates}
+    <priority>0.8</priority>
+  </url>`,
   ].filter(Boolean).map((entry) => `\n${entry}`).join("");
   const offlineDictationWindowsGuideEntry = `  <url>
     <loc>${offlineDictationWindowsGuideUrl()}</loc>
@@ -6520,7 +6547,7 @@ ${privacyProofEntries}
 ${offlineGuideEntries}
 ${benchmarkMethodEntry}
 ${speechToTextMacGuideEntry}
-${noSubscriptionGuideEntry}${jaAnswerGuideEntries}
+${noSubscriptionGuideEntry}${translatedAnswerGuideEntries}
 ${offlineDictationWindowsGuideEntry}
 ${oneTimeLicenseGuideEntry}
 ${macDictationNotWorkingEntry}
@@ -6931,6 +6958,7 @@ write("guides/mac-dictation-benchmark-method/index.html", renderBenchmarkMethodG
 write("guides/best-speech-to-text-apps-for-mac/index.html", renderSpeechToTextMacGuidePage());
 write(`${noSubscriptionGuidePath().slice(1)}index.html`, renderNoSubscriptionGuidePage());
 if (JA_SPEECH_GUIDE_READY) write(`${speechToTextMacGuidePath("ja").slice(1)}index.html`, renderJaSpeechToTextMacGuidePage());
+write(`${noSubscriptionGuidePath("de").slice(1)}index.html`, renderDeNoSubscriptionGuidePage());
 if (JA_NO_SUBSCRIPTION_GUIDE_READY) write(`${noSubscriptionGuidePath("ja").slice(1)}index.html`, renderJaNoSubscriptionGuidePage());
 write("guides/offline-dictation-on-windows/index.html", renderOfflineDictationWindowsGuidePage());
 write("guides/dictation-app-mac-windows-one-time-license/index.html", renderOneTimeLicenseGuidePage());

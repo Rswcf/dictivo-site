@@ -24,6 +24,7 @@ const PAGES = [
   ["ja/guides/mac-dictation-shortcut/index.html", "https://dictivo.app/ja/guides/mac-dictation-shortcut/", "ja"],
   // The Japanese answer guides (Batch B3), once built.
   ...(JA_SPEECH_GUIDE_READY ? [["ja/guides/best-speech-to-text-apps-for-mac/index.html", "https://dictivo.app/ja/guides/best-speech-to-text-apps-for-mac/", "ja"]] : []),
+  ["de/guides/mac-dictation-app-no-subscription/index.html", "https://dictivo.app/de/guides/mac-dictation-app-no-subscription/", "de"],
   ...(JA_NO_SUBSCRIPTION_GUIDE_READY ? [["ja/guides/mac-dictation-app-no-subscription/index.html", "https://dictivo.app/ja/guides/mac-dictation-app-no-subscription/", "ja"]] : []),
   ["guides/dictate-into-claude-code-and-cursor-on-mac/index.html", "https://dictivo.app/guides/dictate-into-claude-code-and-cursor-on-mac/", "en"],
   ["docs/index.html", "https://dictivo.app/docs/", "en"],

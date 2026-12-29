@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { introOfferActive } from "../../data/local-offer.mjs";
-import { OFFLINE_GUIDE_PRICES_CHECKED } from "../../data/offline-dictation-guide.mjs";
 import {
   JA_NO_SUBSCRIPTION_GUIDE_CHECKED,
   JA_NO_SUBSCRIPTION_GUIDE_READY,
@@ -13,8 +12,10 @@ import {
 // guide. The shared contract (order, pairing, schema, sitemap, reach) is in
 // tests/structure/ja-guides.test.mjs; this file pins the page's own wording: the query as H1, the
 // six ways people ask, the twelve rows and their 支払い方法 cells, the vendor figures, the per-row
-// check dates, the sections, the FAQ and the links. It targets 買い切り only: オフライン belongs to
-// the Japanese offline guide and おすすめ to the Japanese ranking page.
+// check dates, the sections, the FAQ and the links. Its headings target 買い切り only: オフライン
+// belongs to the Japanese offline guide. Since 2026-12-29 the short answer leads with the apps that are
+// both, because people ask assistants for the two together. The headings leave おすすめ to the
+// Japanese ranking page.
 const read = (path) => readFileSync(new URL(`../../dist/${path}`, import.meta.url), "utf8");
 const path = "/ja/guides/mac-dictation-app-no-subscription/";
 const page = () => read(`${path.slice(1)}index.html`);
@@ -62,9 +63,6 @@ const HOW_YOU_PAY = [
   "サブスクのみ",
   "買い切り（Dictivo Local）",
 ];
-// Voice Type keeps the site's own check (the Japanese offline guide's facts); every other row was
-// read in the competitor facts file and the price spot-check of JA_NO_SUBSCRIPTION_GUIDE_CHECKED.
-const SITE_CHECKED = ["Voice Type"];
 const FAQS = [
   "買い切りで使えるMacの音声入力アプリは？",
   "Dictivoはサブスクですか？",
@@ -105,11 +103,12 @@ test("the lede discloses that Dictivo writes the page before it names another pr
   for (const column of ["支払い方法", "買い切り価格", "含まれるアップデート"]) assert.ok(lede.includes(column), column);
 });
 
-test("the short answer carries the count, the lowest one-time prices and both check dates", () => {
+test("the short answer leads with offline 買い切り apps and prices, then the count and the check date", () => {
   const answer = text(between(main(page()), 'id="ja-no-subscription-answer"', "</section>").match(/<p>([\s\S]*?)<\/p>/)[1]).trim();
-  for (const fact of [`${APPS.length}本`, `${APPS.length - 1}本`, "Wispr Flow", "JesType", "€14.95", "Voice Type", "$19.99", "Dictivo Local", "買い切り", "12か月", jaDate(JA_NO_SUBSCRIPTION_GUIDE_CHECKED), jaDate(OFFLINE_GUIDE_PRICES_CHECKED)]) {
+  for (const fact of [`${APPS.length}本`, `${APPS.length - 1}本`, "Wispr Flow", "JesType", "€14.95", "Voice Type", "$19.99", "Dictivo Local", "買い切り", "12か月", jaDate(JA_NO_SUBSCRIPTION_GUIDE_CHECKED), "VoiceInk", "$25", "Voicetypr", "$39", "MacWhisper", "€64"]) {
     assert.ok(answer.includes(fact), fact);
   }
+  assert.match(answer, /^オフラインで使える買い切りのMac音声入力アプリ/);
   assert.ok(!between(main(page()), 'id="ja-no-subscription-answer"', "</section>").includes('class="price"'), "no Dictivo price in the answer");
 });
 
@@ -129,7 +128,7 @@ test("the fact table lists twelve apps alphabetically with Dictivo last, dated p
   for (const row of body) {
     const name = text(row[0]).trim();
     assert.equal(row.length, HEADERS.length, name);
-    const date = SITE_CHECKED.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : JA_NO_SUBSCRIPTION_GUIDE_CHECKED;
+    const date = JA_NO_SUBSCRIPTION_GUIDE_CHECKED;
     assert.ok(row.at(-1).includes(`<time datetime="${date}">`), `${name}: checked ${date}`);
     const spans = row.map((cell) => (cell.match(/<span class="price">/g) || []).length);
     if (name === DICTIVO) {
@@ -147,14 +146,14 @@ test("the fact table lists twelve apps alphabetically with Dictivo last, dated p
   assert.match(cell("Wispr Flow", 3), /\$15.*\$12/);
   assert.match(cell("Voice Type", 3), /\$19\.99/);
   assert.match(cell("MacWhisper", 3), /€64/);
-  assert.match(cell("Spokenly", 3), /^Spokenly：.*\$29.*\$15.*\$144.*\$12/);
+  assert.match(cell("Spokenly", 3), /^Spokenly：.*\$39.*\$15.*\$144.*\$12/);
   assert.match(cell("VoiceInk", 3), /^VoiceInk：.*\$25.*\$39.*\$49/);
   assert.match(cell("Voicetypr", 3), /\$39.*\$69.*\$99.*\$199/);
-  assert.equal(cell("VoiceInk", 1), "Apple Silicon、macOS 14.4以降（料金ページ）");
+  assert.equal(cell("VoiceInk", 1), "macOS 15以降。Intel Macではクラウドでの文字起こしを推奨、とベンダーは説明しています。");
   assert.equal(cell("JesType", 1), "Apple Siliconのみ、macOS 13.4以降");
   assert.match(cell("Voicetypr", 1), /macOS 14以降.*Apple Silicon推奨/);
   assert.match(cell("Apple Dictation", 1), /Apple Silicon.*対応言語/);
-  for (const name of ["MacWhisper", "Spokenly", "Voibe", "Voice Type", "Wispr Flow"]) assert.equal(cell(name, 1), "記載なし", name);
+  for (const name of ["MacWhisper", "Spokenly", "Voibe", "Wispr Flow"]) assert.equal(cell(name, 1), "記載なし", name);
   for (const name of ["JesType", "MacWhisper", "VoiceInk", "Voicetypr"]) assert.equal(cell(name, 4), "すべてのアップデート込み（ベンダー表記は「lifetime」）", name);
   for (const name of ["Spokenly", "Voice Type"]) assert.equal(cell(name, 4), "記載なし", name);
   assert.equal(
@@ -252,6 +251,6 @@ test("related pages and references", () => {
     for (const [, label] of found) assert.ok(label.endsWith(`（${JA_NO_SUBSCRIPTION_GUIDE_CHECKED}確認）`), `${host}: ${label}`);
   }
   const voiceType = links.find(([href]) => href.includes("apps.apple.com/us/app/voice-type"));
-  assert.ok(voiceType && voiceType[1].endsWith(`（${OFFLINE_GUIDE_PRICES_CHECKED}確認）`), "Voice Type keeps the site's check date");
+  assert.ok(voiceType && voiceType[1].endsWith(`（${JA_NO_SUBSCRIPTION_GUIDE_CHECKED}確認）`), "Voice Type is dated");
   assert.ok(!links.some(([href]) => href === "https://dictivo.app/pricing/"), "Japanese pricing only");
 });

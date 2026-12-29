@@ -1,5 +1,4 @@
 import { guideLocalPrice } from "./local-offer-copy.mjs";
-import { OFFLINE_GUIDE_PRICES_CHECKED } from "./offline-dictation-guide.mjs";
 
 // Batch B3: the Japanese 買い切り Mac dictation guide, /ja/guides/mac-dictation-app-no-subscription/,
 // paired by hreflang with the English no-subscription guide. The generator builds the page, its
@@ -7,18 +6,18 @@ import { OFFLINE_GUIDE_PRICES_CHECKED } from "./offline-dictation-guide.mjs";
 // JA_NO_SUBSCRIPTION_GUIDE_READY is true. Rendered by renderAnswerGuidePage() with code "ja"; the
 // fact table is factRows plus a check-date cell per row from rowChecked.
 //
-// Facts about other apps come only from the competitor facts file and the price spot-check of
-// JA_NO_SUBSCRIPTION_GUIDE_CHECKED (desktop repository, docs/research/2026-11-09-mac-seo-aeo/raw/).
-// Voice Type is not in that file: its row keeps the Japanese offline guide's facts and
-// OFFLINE_GUIDE_PRICES_CHECKED. Voibe's processing cell comes from the same Japanese offline guide
-// row; its price, update terms and platforms from the spot-check. No source covers other apps'
+// Facts about other apps were read on JA_NO_SUBSCRIPTION_GUIDE_CHECKED on the vendors' own pages,
+// listed in the references. No source covers other apps'
 // Japanese support, so the page states none. A gap in the sources reads 記載なし. Written in
 // Japanese for this page, not translated sentence by sentence from the English twin. The title, H1
-// and intent rows target 買い切り; オフライン appears once in the intent column as a qualifier.
+// and intent rows target 買い切り; オフライン appears once in the intent column as a qualifier. Since
+// 2026-12-29 the short answer leads with the apps that are both 買い切り and usable offline, because
+// people ask assistants for the two together.
 export const JA_NO_SUBSCRIPTION_GUIDE_READY = true;
 // 2026-11-21: Local needs macOS 13.3 from 0.3.58. 2026-11-24: the Local trial is 7 days instead of 14.
-export const JA_NO_SUBSCRIPTION_GUIDE_LASTMOD = "2026-11-24";
-export const JA_NO_SUBSCRIPTION_GUIDE_CHECKED = "2026-11-10"; // the competitor facts file and price spot-check date
+// 2026-12-29: every vendor page re-read (Spokenly Local+ $39, VoiceInk macOS 15 and Intel); new answer.
+export const JA_NO_SUBSCRIPTION_GUIDE_LASTMOD = "2026-12-29";
+export const JA_NO_SUBSCRIPTION_GUIDE_CHECKED = "2026-12-29";
 
 const checkedLabel = (iso) => `（${iso}確認）`;
 const read = checkedLabel(JA_NO_SUBSCRIPTION_GUIDE_CHECKED);
@@ -38,13 +37,14 @@ export const JA_NO_SUBSCRIPTION_GUIDE_REFERENCES = [
   [`Superwhisper のプラン${read}`, "https://superwhisper.com/docs/billing/plans"],
   [`Superwhisper：対応環境とローカルモデル${read}`, "https://superwhisper.com/"],
   [`VoiceInk：料金と動作環境${read}`, "https://tryvoiceink.com/pricing"],
+  [`VoiceInk：プライバシーポリシー（任意のクラウド機能）${read}`, "https://tryvoiceink.com/privacy"],
   [`Voicetypr：支払い${read}`, "https://voicetypr.com/help/billing"],
   [`Voicetypr：対応環境とローカル処理${read}`, "https://voicetypr.com/"],
   [`Wispr Flow の料金${read}`, "https://wisprflow.ai/pricing"],
   [`Wispr Flow：What is Flow${read}`, "https://docs.wisprflow.ai/articles/2772472373-what-is-flow"],
   [`Voibe：料金と対応環境${read}`, "https://www.getvoibe.com/pricing/"],
   ["Voibe：セキュリティ", "https://www.getvoibe.com/security/"],
-  [`Voice Type：App Store のページと価格${checkedLabel(OFFLINE_GUIDE_PRICES_CHECKED)}`, "https://apps.apple.com/us/app/voice-type-offline-dictation/id6736525125?mt=12"],
+  [`Voice Type：App Store のページと価格${read}`, "https://apps.apple.com/us/app/voice-type-offline-dictation/id6736525125?mt=12"],
   ["Dictivo の Homebrew tap", "https://github.com/deepviewsdev/homebrew-tap"],
 ];
 
@@ -55,12 +55,9 @@ const DICTIVO = "Dictivo（当サイトの製品）";
 const NOT_STATED = "記載なし";
 const ALL_UPDATES = "すべてのアップデート込み（ベンダー表記は「lifetime」）";
 
-// Rows that keep the site's own facts (the Japanese offline guide) instead of the 2026-11-10 read.
-const SITE_CHECKED_ROWS = ["Voice Type"];
-
 // [アプリ, 対応するMac, 支払い方法, 買い切り価格, 含まれるアップデート, Mac内で処理（オフライン可）？].
 // The generator adds the 確認日 cell. The ItemList description is 支払い方法 (index 2). The Spokenly
-// and VoiceInk price cells start with the vendor name: their $29 and $49 equal Dictivo figures, and
+// and VoiceInk price cells start with the vendor name: some of their prices equal Dictivo figures, and
 // the price-output test looks for the vendor name before them.
 function factRows(windows) {
   return [
@@ -100,7 +97,7 @@ function factRows(windows) {
       "Spokenly",
       NOT_STATED,
       "無料プラン＋買い切りのLocal+（Proはサブスク）",
-      "Spokenly：Local+は$29の買い切り。Proは月額$15、または年額$144（年払いで月額換算$12）。",
+      "Spokenly：Local+は$39の買い切り。Proは月額$15、または年額$144（年払いで月額換算$12）。",
       NOT_STATED,
       "無料プランでは、はい（端末上のモデルを使用）。自分のAPIキーやProでは、音声がクラウドのプロバイダーに送られます。",
     ],
@@ -122,7 +119,7 @@ function factRows(windows) {
     ],
     [
       "Voice Type",
-      NOT_STATED,
+      "macOS 13.4以降",
       "買い切り（App Storeのアプリ内課金）",
       "7日間無料のあと、$19.99の買い切り",
       NOT_STATED,
@@ -130,11 +127,11 @@ function factRows(windows) {
     ],
     [
       "VoiceInk",
-      "Apple Silicon、macOS 14.4以降（料金ページ）",
+      "macOS 15以降。Intel Macではクラウドでの文字起こしを推奨、とベンダーは説明しています。",
       "買い切り",
       "VoiceInk：Solo $25（Mac 1台）、Personal $39（2台）、Extended $49（3台）",
       ALL_UPDATES,
-      "はい。任意のCloud Enhancementは、音声ではなくテキストを送ります。",
+      "はい。任意のクラウド文字起こしは、選んだプロバイダーに音声を送ります。任意のAI補正が送るのはテキストです。",
     ],
     [
       "Voicetypr",
@@ -167,7 +164,6 @@ function factRows(windows) {
 
 export function jaNoSubscriptionGuideCopy({ windows, checked = JA_NO_SUBSCRIPTION_GUIDE_CHECKED, lastmod = JA_NO_SUBSCRIPTION_GUIDE_LASTMOD } = {}) {
   const checkedOn = formatDate(checked);
-  const siteCheckedOn = formatDate(OFFLINE_GUIDE_PRICES_CHECKED);
   const rows = factRows(windows);
   const free = rows.filter(([, , pay]) => pay !== "サブスクのみ").length;
   const dictivoPlatforms = windows
@@ -186,7 +182,7 @@ export function jaNoSubscriptionGuideCopy({ windows, checked = JA_NO_SUBSCRIPTIO
     lede: `このページはDictivoが書いています。Dictivoは当サイトの製品です。表では、Macで使える音声入力の選択肢${rows.length}本について、支払い方法、買い切り価格、含まれるアップデート、音声をMac内で処理できるかを並べています。`,
     lastUpdated: lastmod,
     answerTitle: "短い答え",
-    answer: `表の${rows.length}本のうち${free}本はサブスクなしで使えます。サブスク専用はWispr Flowだけです。買い切りの最安はJesType Personalの€14.95と、App StoreのVoice Typeの$19.99です。当サイトの製品Dictivo Localは買い切りで、12か月のアップデート込みです。確認日は${checkedOn}（Voice Typeは${siteCheckedOn}）。`,
+    answer: `オフラインで使える買い切りのMac音声入力アプリは、JesType（€14.95から）、Voice Type（$19.99）、VoiceInk（$25から）、Voicetypr（$39から）、MacWhisper Pro（€64）、当サイトの製品Dictivo Local（更新12か月込み）など。表の${rows.length}本のうち${free}本はサブスクなしで、例外はWispr Flowです（${checkedOn}確認）。`,
     intentTitle: "よくある検索と短い答え",
     intentCaption: "サブスクなしのMac音声入力アプリを探すときのよくある検索と、それぞれで確認すること",
     intentHeaders: ["よくある検索", "短い答え", "確認すること"],
@@ -226,7 +222,7 @@ export function jaNoSubscriptionGuideCopy({ windows, checked = JA_NO_SUBSCRIPTIO
     factCaption: "支払い方法、買い切り価格、含まれるアップデート、Mac内で処理できるかで比べたMacの音声入力アプリ（確認日つき）",
     factHeaders: ["アプリ", "対応するMac", "支払い方法", "買い切り価格", "含まれるアップデート", "Mac内で処理（オフライン可）？", "確認日"],
     factRows: rows,
-    rowChecked: Object.fromEntries(rows.map(([name]) => [name, SITE_CHECKED_ROWS.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : checked])),
+    rowChecked: Object.fromEntries(rows.map(([name]) => [name, checked])),
     itemListName: "買い切りで使えるMacの音声入力アプリ",
     methodTitle: "このページの確認方法",
     method: [
@@ -262,7 +258,8 @@ export function jaNoSubscriptionGuideCopy({ windows, checked = JA_NO_SUBSCRIPTIO
           "買う前に、Macのチップを確認しましょう。表のアプリには、Intel Macで動かないものや、Intel Macでは動き方が変わるものがあります。",
         ],
         bullets: [
-          "VoiceInk と JesType は Apple Silicon の Mac 専用です。",
+          "JesType は Apple Silicon の Mac 専用です。",
+          "VoiceInk は、Intel Mac ではクラウドでの文字起こしを勧めています。",
           "Voicetypr は Apple Silicon を推奨し、Intel Mac への対応は限定的です。",
           "Superwhisper は、ローカルモデルが快適に動くのは Apple Silicon だけだと説明しています。",
           "Voibe は、Intel Mac ではクラウドで文字起こしします。",

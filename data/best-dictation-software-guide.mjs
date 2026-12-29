@@ -12,7 +12,8 @@ import { DRAGON_PRICE_STATUS, DRAGON_PROFESSIONAL_PRICE_SENTENCE } from "./drago
 // is re-read (first re-check of 2027: 4 January).
 // Monthly re-check: docs/research/2026-10-08-ahrefs-audit/price-watch.md in the desktop repository.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const BEST_DICTATION_SOFTWARE_LASTMOD = "2026-11-24";
+// 2026-12-29: the "buy once" section links the Mac and Windows license guide; no fact was re-read.
+export const BEST_DICTATION_SOFTWARE_LASTMOD = "2026-12-29";
 export const BEST_DICTATION_SOFTWARE_CHECKED = "2026-10-10";
 // 2026-11-10: a live spot-check re-read the Spokenly Pro and Voibe prices only. Their price cells
 // and their pricing references carry this date; every other fact keeps BEST_DICTATION_SOFTWARE_CHECKED.
@@ -234,6 +235,7 @@ export function bestDictationSoftwareCopy({ windows, offer = LOCAL_OFFER }) {
           `Dictivo Local is ${dictivoPrice}`,
         ],
         notes: ["Wispr Flow and Spokenly Pro are monthly or annual subscriptions, and Dragon Professional has no public price."],
+        links: [["Dictation apps with one license for both Mac and Windows", "/guides/dictation-app-mac-windows-one-time-license/"]],
       },
       {
         title: "Which dictation apps work on a phone as well as a computer?",

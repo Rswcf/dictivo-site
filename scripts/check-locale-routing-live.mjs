@@ -79,6 +79,7 @@ if (override) {
     // The Japanese answer guides (Batch B3) are routed once they are built.
     ...(JA_SPEECH_GUIDE_READY ? [["JP", "", "", "/guides/best-speech-to-text-apps-for-mac/", "/ja/guides/best-speech-to-text-apps-for-mac/"]] : []),
     ...(JA_NO_SUBSCRIPTION_GUIDE_READY ? [["JP", "", "", "/guides/mac-dictation-app-no-subscription/", "/ja/guides/mac-dictation-app-no-subscription/"]] : []),
+    ["DE", "", "", "/guides/mac-dictation-app-no-subscription/", "/de/guides/mac-dictation-app-no-subscription/"],
     ["TW", "", "", "/privacy/where-dictation-audio-goes/", "/zh-hant/privacy/where-dictation-audio-goes/"],
   ];
   for (const [country, region, acceptLanguage, path, target] of redirects) {
@@ -86,7 +87,7 @@ if (override) {
     await expect(label, visit(path, { country, region, headers: acceptLanguage ? { "accept-language": acceptLanguage } : {} }), (r) => [status(r, 302), location(r, target)]);
   }
 
-  const stays = [["CA", "/"], ["SG", "/"], ["US", "/"], ["GB", "/"], ["IN", "/"], ["XX", "/"], ["FR", "/de/"], ["DE", "/about/"], ["DE", "/guides/first-local-dictation/"], ["DE", "/guides/mac-dictation-not-working/"], ["DE", "/guides/mac-dictation-shortcut/"], ["DE", "/guides/best-speech-to-text-apps-for-mac/"], ["DE", "/guides/mac-dictation-app-no-subscription/"]];
+  const stays = [["CA", "/"], ["SG", "/"], ["US", "/"], ["GB", "/"], ["IN", "/"], ["XX", "/"], ["FR", "/de/"], ["DE", "/about/"], ["DE", "/guides/first-local-dictation/"], ["DE", "/guides/mac-dictation-not-working/"], ["DE", "/guides/mac-dictation-shortcut/"], ["DE", "/guides/best-speech-to-text-apps-for-mac/"]];
   for (const [country, path] of stays) {
     await expect(`${country} ${path} stays`, visit(path, { country }), (r) => [status(r, 200), noPrompt(r)]);
   }

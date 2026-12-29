@@ -14,6 +14,10 @@ export const OFFLINE_GUIDE_PRICES_CHECKED = "2026-09-29";
 // plan; paid seats cover Mac & Windows. Every other translated row keeps OFFLINE_GUIDE_PRICES_CHECKED.
 export const OFFLINE_GUIDE_VOIBE_CHECKED = "2026-11-10";
 
+// The German guide's vendor pages, all re-read on this day (prices unchanged; VoiceInk can also send
+// audio to an optional cloud provider). Every German row and priced reference carries it.
+export const OFFLINE_GUIDE_DE_CHECKED = "2026-12-29";
+
 // zh-hant follows zh: the build copies the zh object to zh-hant (addHant), the test process does not.
 export function offlineDictationGuideLastmod(code) {
   const key = code === "zh-hant" ? "zh" : code;
@@ -44,6 +48,9 @@ export const OFFLINE_DICTATION_GUIDE_REFERENCES = [
 // every other language shares OFFLINE_DICTATION_GUIDE_REFERENCES unchanged.
 export function offlineDictationGuideReferences(code) {
   const key = code === "zh-hant" ? "zh" : code;
+  if (key === "de") {
+    return OFFLINE_DICTATION_GUIDE_REFERENCES.map(([label, url]) => [label.replace(OFFLINE_GUIDE_PRICES_CHECKED, OFFLINE_GUIDE_DE_CHECKED), url]);
+  }
   if (!OFFLINE_DICTATION_GUIDE_COPY[key]?.rowChecked?.Voibe) return OFFLINE_DICTATION_GUIDE_REFERENCES;
   return OFFLINE_DICTATION_GUIDE_REFERENCES.map(([label, url]) =>
     url === "https://www.getvoibe.com/pricing/" ? [`Voibe pricing, checked ${OFFLINE_GUIDE_VOIBE_CHECKED}`, url] : [label, url],
@@ -382,7 +389,7 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
       "Dieser Guide hilft, wenn der Verarbeitungsort des Diktat-Audios entscheidend ist. Er trennt lokales/offline Diktat von Cloud-Transkription mit Aufbewahrungskontrollen.",
     answerTitle: "Kurzantwort",
     answer:
-      "Für systemweites Mac-Diktat, bei dem das Audio auf dem Gerät bleibt, wählen Sie Dictivo Local für Hotkey-Diktat mit klarer Grenze zwischen Local und Cloud Fast, VoiceInk für Local-first-Diktat mit optionalen Erweiterungsmodi, Voice Type für einfaches Hold-to-talk-Diktat in jedem Textfeld oder Voibe im On-Device-Modus für einen einfachen, polierten Ablauf (Intel-Macs nutzen Cloud-Transkription). Superwhisper passt zu Power-Usern mit Modi und Automatisierung und hält Audio nur mit lokalen Sprachmodellen lokal. MacWhisper passt zu Live-Diktat plus Audio- und Videodateien; Aiko zur privaten Transkription von Aufnahmen. Apple Dictation ist die kostenlose eingebaute Basis; die Mac-Einstellungen zeigen, ob auf dem Gerät verarbeitet wird. Wispr Flow ist keine Offline-Wahl: Die öffentlichen Docs beschreiben Cloud-Transkription. Dictivo Local, VoiceInk, Voice Type, MacWhisper Pro und Aiko sind Einmalkäufe; Superwhisper und Voibe bieten Abos oder eine einmalige Lifetime-Lizenz; Wispr Flow Pro ist ein Abo.",
+      "Diese Mac-Diktat-Apps transkribieren standardmäßig auf dem Gerät: VoiceInk, Voice Type, MacWhisper, Aiko (für Aufnahmen) und Dictivo Local, das Produkt dieser Website. Superwhisper und Voibe halten Audio nur mit lokalen Modellen oder im On-Device-Modus lokal, und bei Apple Dictation hängt es von Mac und Sprache ab. Wispr Flow transkribiert immer in der Cloud.",
     tableCaption: "Mac-Diktat-Apps danach verglichen, ob Diktat-Audio lokal bleibt",
     headers: ["App", "Bleibt Diktat-Audio lokal?", "Cloud- oder Workflow-Einschränkung", "Beste Eignung"],
     priceHeaders: ["Preis / Kaufmodell", "Geprüft am"],
@@ -395,7 +402,7 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
     },
     rows: [
       ["Dictivo Local", "Ja im Local Mode. Audio wird auf dem Gerät verarbeitet und Local-Aufnahmen/Transkripte werden nicht hochgeladen.", "Optionales Cloud Fast lädt nur die ausgewählte Aufnahme für schnellere Remote-Transkription hoch.", "Local-first Hotkey-Diktat mit klarer Grenze zwischen Local und Cloud Fast."],
-      ["VoiceInk", "Ja standardmäßig für lokale Transkriptionsmodelle laut Datenschutzrichtlinie.", "Optionale Cloud-Nachbearbeitung kann Text an einen Dienst senden. Prüfen Sie die aktivierten Funktionen vor sensiblen Inhalten.", "Local-first Diktat mit optionalen Erweiterungsmodi."],
+      ["VoiceInk", "Ja standardmäßig für lokale Transkriptionsmodelle laut Datenschutzrichtlinie.", "Optionale Cloud-Transkription sendet Audio an den gewählten Anbieter, optionale KI-Nachbearbeitung sendet Text. Prüfen Sie die aktivierten Funktionen vor sensiblen Inhalten.", "Local-first Diktat mit optionalen Erweiterungsmodi."],
       ["Voice Type", "Ja. Der App-Store-Eintrag nennt kein erforderliches Internet, Audio auf dem Gerät und keine Cloud-Transkription oder Audio-Uploads.", "Kann Apple für Belegprüfung kontaktieren; optionale Rewrite-Funktionen separat prüfen.", "Einfaches Hold-to-talk-Diktat in jedem Textfeld."],
       ["Voibe", "Nur im On-Device-Modus. Intel-Macs nutzen Cloud-Transkription.", "Erfasst weiterhin Konto-IDs, Nutzungsanalytik und Crash-Berichte, aber laut Anbieter keine diktierten Inhalte.", "Poliertes Offline-Diktat für einfache Workflows."],
       ["Superwhisper", "Ja, wenn lokale Sprachmodelle konfiguriert sind.", "Cloud-Sprachmodelle und Sprachmodelle sind ebenfalls verfügbar; Sprachmodell und AI-Nachbearbeitung prüfen.", "Power-User mit Modi, lokaler/Cloud-Wahl und mehr Automatisierung."],
@@ -428,6 +435,7 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
           "Nutzen Sie Cloud Fast nur für ausgewählte wenig sensible Aufnahmen, wenn Geschwindigkeit zählt.",
           "Nutzen Sie Dictivo, wenn eine einmalige Local-Lizenz leichter zu begründen ist als wiederkehrendes Cloud-Diktat.",
         ],
+        link: { label: "Mac-Diktat-Apps ohne Abo vergleichen", href: "/de/guides/mac-dictation-app-no-subscription/" },
       },
     ],
     faqTitle: "Fragen zu Offline-Diktat",
@@ -438,10 +446,11 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
       ["Welche Apps verarbeiten aufgenommene Dateien?", "MacWhisper unterstützt Diktat und Dateien; Aiko transkribiert Aufnahmen."],
     ],
     referenceTitle: "Referenzen",
-    // Batch B3: the Voibe price was re-read on its own day.
-    rowChecked: { Voibe: OFFLINE_GUIDE_VOIBE_CHECKED },
-    // 2026-11-10 (Batch B3): new Voibe price, check date and reference label.
-    lastUpdated: "2026-11-24",
+    rowChecked: Object.fromEntries(
+      ["Dictivo Local", "VoiceInk", "Voice Type", "Voibe", "Superwhisper", "MacWhisper", "Aiko", "Apple Dictation", "Wispr Flow"].map((app) => [app, OFFLINE_GUIDE_DE_CHECKED]),
+    ),
+    // 2026-12-29: shorter answer, vendor pages re-read, link to the German no-subscription guide.
+    lastUpdated: "2026-12-29",
   },
   fr: {
     navLabel: "Dictée Mac hors ligne",

@@ -165,6 +165,7 @@ const requiredGeoFiles = [
   "ja/guides/mac-dictation-shortcut/index.html",
   // The Japanese answer guides (Batch B3), once their data files say ready.
   ...(JA_SPEECH_GUIDE_READY ? ["ja/guides/best-speech-to-text-apps-for-mac/index.html"] : []),
+  "de/guides/mac-dictation-app-no-subscription/index.html",
   ...(JA_NO_SUBSCRIPTION_GUIDE_READY ? ["ja/guides/mac-dictation-app-no-subscription/index.html"] : []),
   "guides/dictate-into-claude-code-and-cursor-on-mac/index.html",
   "guides/dragon-pricing/index.html",

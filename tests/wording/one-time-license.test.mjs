@@ -89,17 +89,23 @@ test("the guide keeps the answer-page order", () => {
   assert.ok(!body.includes(`id="one-time-license-section-${SECTIONS + 1}"`), "no extra section");
 });
 
-test("the short answer is 50 to 70 words, names Dictivo without a price and carries a number and the check date", () => {
+// 2026-12-29: the first sentence names every cross-platform license with its price and device count,
+// so it stands alone when an assistant quotes it. Dictivo is in that list, last, with its own price.
+test("the short answer is 70 to 100 words, prices every cross-platform license in its first sentence and carries a number and the check date", () => {
   const html = page();
   const answer = text(html.match(/id="one-time-license-answer">[\s\S]*?<p>([\s\S]*?)<\/p>/)[1]).trim();
-  assert.ok(words(answer) >= 50 && words(answer) <= 70, `${words(answer)} words: ${answer}`);
-  for (const name of ["Dictivo", "JesType", "Koegaki", "Spokenly", "Superwhisper", "Speakpad", "€14.95"]) assert.ok(answer.includes(name), name);
+  assert.ok(words(answer) >= 70 && words(answer) <= 100, `${words(answer)} words: ${answer}`);
+  const first = answer.split("). ")[0];
+  const priced = ["JesType Pro (€34.95, 3 devices)", "Koegaki ($30, up to 10 computers)", "Spokenly Local+ ($39)", "Superwhisper Lifetime ($249.99)", "Voicetypr ($69, 2 devices)", "Voxtira ($39, 3 devices)"];
+  for (const fact of ["both Mac and Windows", ...priced]) assert.ok(first.includes(fact), fact);
+  if (hasWindowsRelease) assert.ok(first.indexOf("Dictivo Local (") > first.indexOf("Voxtira"), "Dictivo is last in the list");
+  for (const name of ["Handy", "Speakpad", "Lazytype", "Dictivo is this site's product"]) assert.ok(answer.includes(name), name);
   assert.match(answer, /\d/);
   assert.ok(answer.includes(checkedOn), checkedOn);
-  assert.ok(!html.match(/id="one-time-license-answer">[\s\S]*?<\/section>/)[0].includes('<span class="price">'), "no Dictivo price in the answer");
+  assert.equal(html.match(/id="one-time-license-answer">[\s\S]*?<\/section>/)[0].split('<span class="price">').length - 1, hasWindowsRelease ? 1 : 0, "Dictivo's price comes from a token");
   // The other Windows state keeps the answer within the limits too.
   const other = oneTimeLicenseGuideCopy({ windows: !hasWindowsRelease }).answer;
-  assert.ok(words(other) >= 50 && words(other) <= 70, `${words(other)} words: ${other}`);
+  assert.ok(words(other) >= 70 && words(other) <= 100, `${words(other)} words: ${other}`);
 });
 
 test("the intent table lists the ways people ask, in order", () => {
@@ -132,12 +138,12 @@ test("the fact table lists every product in order, dates every row and keeps Dic
   if (hasWindowsRelease) assert.equal(cell(DICTIVO, covers), "Yes");
   else assert.match(cell(DICTIVO, covers), /temporarily unavailable/);
   assert.match(cell("Speakpad", covers), /^No\b/);
-  for (const product of ["JesType", "Koegaki", "Spokenly", "Superwhisper"]) assert.match(cell(product, covers), /^Yes\b/, product);
-  for (const product of ["Lazytype", "Voicetypr", "Voxtira"]) assert.match(cell(product, covers), /^Not stated\b/, product);
+  for (const product of ["JesType", "Koegaki", "Spokenly", "Superwhisper", "Voicetypr", "Voxtira"]) assert.match(cell(product, covers), /^Yes\b/, product);
+  for (const product of ["Lazytype"]) assert.match(cell(product, covers), /^Not stated\b/, product);
   assert.match(cell("Lazytype", "Transcribes on the device by default?"), /^No\b/);
   assert.match(cell("JesType", "One-time price"), /€14\.95/);
   assert.match(cell("Superwhisper", "One-time price"), /\$249\.99/);
-  assert.match(cell("Spokenly", "One-time price"), /\$29 once/);
+  assert.match(cell("Spokenly", "One-time price"), /\$39 once/);
   assert.equal(cell("Spokenly", "Updates included"), "Not stated");
   assert.match(cell(DICTIVO, "Updates included"), /12 months/);
   assert.doesNotMatch(cell(DICTIVO, "Updates included"), /lifetime|forever/i);

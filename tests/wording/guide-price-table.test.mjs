@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { LOCAL_OFFER, introOfferActive, offerDate } from "../../data/local-offer.mjs";
-import { OFFLINE_DICTATION_GUIDE_EN_CHECKED, OFFLINE_GUIDE_VOIBE_CHECKED } from "../../data/offline-dictation-guide.mjs";
-import { SPEECH_TO_TEXT_MAC_GUIDE_CHECKED } from "../../data/speech-to-text-mac-guide.mjs";
+import { OFFLINE_DICTATION_GUIDE_EN_CHECKED, OFFLINE_GUIDE_DE_CHECKED, OFFLINE_GUIDE_VOIBE_CHECKED } from "../../data/offline-dictation-guide.mjs";
+import { SPEECH_TO_TEXT_MAC_GUIDE_CHECKED, SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED } from "../../data/speech-to-text-mac-guide.mjs";
 
 const dist = new URL("../../dist/", import.meta.url).pathname;
 const CHECKED = "2026-09-29";
@@ -63,6 +63,7 @@ test("offline guides with a price column show a price, a purchase model and a ch
       // Batch B3: the translated Voibe rows carry their own 2026-11-10 spot-check date.
       const checked = code === "en"
         ? (EN_SITE_CHECKED.includes(row[0]) ? CHECKED : OFFLINE_DICTATION_GUIDE_EN_CHECKED)
+        : code === "de" ? OFFLINE_GUIDE_DE_CHECKED // every German row re-read 2026-12-29
         : (row[0] === "Voibe" ? OFFLINE_GUIDE_VOIBE_CHECKED : CHECKED);
       assert.ok(row[5].includes(`<time datetime="${checked}">`), `${code}: ${row[0]} has no check date`);
     }
@@ -113,10 +114,10 @@ test("languages without a price column keep the four-column table", () => {
 test("references list each vendor price page with the date it was read", () => {
   // The English pages re-read Voibe's pricing in Batch B1, the priced translations in Batch B3; an
   // unpriced translation (fr) keeps the shared list and CHECKED.
-  for (const [html, voibeChecked] of [
+  for (const [html, voibeChecked, otherChecked = CHECKED] of [
     [guide(""), OFFLINE_DICTATION_GUIDE_EN_CHECKED],
     [bestSpeech(), SPEECH_TO_TEXT_MAC_GUIDE_CHECKED],
-    [guide("de/"), OFFLINE_GUIDE_VOIBE_CHECKED],
+    [guide("de/"), OFFLINE_GUIDE_DE_CHECKED, OFFLINE_GUIDE_DE_CHECKED],
     [guide("fr/"), CHECKED],
   ]) {
     for (const url of [
@@ -127,7 +128,7 @@ test("references list each vendor price page with the date it was read", () => {
     ]) {
       const link = html.match(new RegExp(`<li><a href="${url.replace(/[?.]/g, "\\$&")}">([^<]+)</a></li>`));
       assert.ok(link, `missing reference ${url}`);
-      assert.ok(link[1].includes(url.includes("getvoibe") ? voibeChecked : CHECKED), `${url}: reference is not dated`);
+      assert.ok(link[1].includes(url.includes("getvoibe") ? voibeChecked : otherChecked), `${url}: reference is not dated`);
     }
     assert.doesNotMatch(html, /apps\.apple\.com\/ga\//, "Irish App Store link left in place");
   }
@@ -141,7 +142,7 @@ test("the Mac speech-to-text guide prices and dates every option", () => {
   for (const row of body) {
     assert.equal(row.length, 6, row[0]);
     // Voice Type keeps the offline guide's 2026-09-29 price; the other rows were re-read for this page.
-    const date = row[0] === "Voice Type" ? CHECKED : SPEECH_TO_TEXT_MAC_GUIDE_CHECKED;
+    const date = row[0] === "Voice Type" ? CHECKED : row[0] === "Spokenly" ? SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : SPEECH_TO_TEXT_MAC_GUIDE_CHECKED;
     assert.ok(row[5].includes(`<time datetime="${date}">`), row[0]);
   }
   const price = (app) => text(body.find((row) => row[0] === app)[4]);
@@ -151,7 +152,7 @@ test("the Mac speech-to-text guide prices and dates every option", () => {
   assert.match(price("MacWhisper"), /€64/);
   assert.match(price("Superwhisper"), /\$249\.99/);
   assert.equal(price("Handy"), "Free and open source (MIT license)");
-  assert.match(price("Spokenly"), /\$29 once/);
+  assert.match(price("Spokenly"), /\$39 once/);
   assert.match(price("Spokenly"), /Pro \$15 a month, or \$144 a year \(\$12 a month billed yearly\)/);
   for (const row of body.slice(1)) assert.doesNotMatch(row[4], /US\$|<span class="price">/, row[0]);
   assert.equal((body[0][4].match(/<span class="price">/g) || []).length, DICTIVO_PRICES, "Dictivo prices must come from price placeholders");

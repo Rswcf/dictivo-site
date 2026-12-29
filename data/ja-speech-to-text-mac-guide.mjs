@@ -15,8 +15,11 @@ import { JA_APPLE_DICTATION_HELP, JA_MAC_DICTATION_SHORTCUT_CHECKED } from "./ja
 // Japanese, not translated sentence by sentence from the English guide.
 export const JA_SPEECH_GUIDE_READY = true;
 // 2026-11-11: the release day. 2026-11-24: the Local trial is 7 days instead of 14.
-export const JA_SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD = "2026-11-24";
+export const JA_SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD = "2026-12-29";
 export const JA_SPEECH_TO_TEXT_MAC_GUIDE_CHECKED = "2026-11-10"; // the competitor facts file and price spot-check date
+// 2026-12-29: only the Spokenly price was re-read (Local+ is $39, was $29); its row and pricing
+// reference carry this date.
+export const JA_SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED = "2026-12-29";
 
 const checkedLabel = (iso) => `（${iso}確認）`;
 const read = checkedLabel(JA_SPEECH_TO_TEXT_MAC_GUIDE_CHECKED);
@@ -45,7 +48,7 @@ export const JA_SPEECH_TO_TEXT_MAC_GUIDE_REFERENCES = [
   [`Aiko：米国App Storeの掲載情報と価格${read}`, "https://apps.apple.com/us/app/aiko/id1672085276?platform=mac"],
   [`Handy：GitHubのREADMEとライセンス${read}`, "https://github.com/cjpais/Handy"],
   [`Handy：ダウンロード${read}`, "https://handy.computer/download"],
-  [`Spokenly：料金${read}`, "https://spokenly.app/pricing"],
+  [`Spokenly：料金（${JA_SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED}確認）`, "https://spokenly.app/pricing"],
   [`Spokenly：対応環境とアカウント${read}`, "https://spokenly.app/"],
   ["Apple サポート：Use Dictation on Mac（英語）", "https://support.apple.com/guide/mac-help/use-dictation-mh40584/mac"],
   [`Apple サポート：Use Dictation on Mac、macOS 14のガイド（英語）${read}`, "https://support.apple.com/en-us/guide/mac-help/mh40584/14.0/mac/14.0"],
@@ -127,7 +130,7 @@ const SITE_CHECKED_ROWS = ["Voice Type"];
 // starts with the vendor name, so the name sits right before its $29.
 const HAND_PRICES = {
   Handy: "無料・オープンソース（MITライセンス）",
-  Spokenly: "Spokenly：無料プランあり。Local+は$29の買い切り。Proは月額$15、または年額$144（年払いで月額換算$12）。",
+  Spokenly: "Spokenly：無料プランあり。Local+は$39の買い切り。Proは月額$15、または年額$144（年払いで月額換算$12）。",
 };
 
 export function jaSpeechToTextMacGuideCopy({ windows, checked = JA_SPEECH_TO_TEXT_MAC_GUIDE_CHECKED, lastmod = JA_SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD } = {}) {
@@ -189,7 +192,7 @@ export function jaSpeechToTextMacGuideCopy({ windows, checked = JA_SPEECH_TO_TEX
     appHeaders: ["アプリ", "向いている用途", "プライバシー・対応環境の注意点", "選ぶ場面", "価格（買い切り／サブスク）", "確認日"],
     appRows,
     handPrices: HAND_PRICES,
-    rowChecked: Object.fromEntries(appRows.map(([name]) => [name, SITE_CHECKED_ROWS.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : checked])),
+    rowChecked: Object.fromEntries(appRows.map(([name]) => [name, name === "Spokenly" ? JA_SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : SITE_CHECKED_ROWS.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : checked])),
     itemListName: "用途別のMac音声入力アプリ",
     methodTitle: "このページの確認方法",
     method: [

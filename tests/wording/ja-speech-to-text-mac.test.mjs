@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { OFFLINE_GUIDE_PRICES_CHECKED } from "../../data/offline-dictation-guide.mjs";
 import {
   JA_SPEECH_TO_TEXT_MAC_GUIDE_CHECKED,
+  JA_SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED,
   jaSpeechToTextMacGuideCopy,
 } from "../../data/ja-speech-to-text-mac-guide.mjs";
 
@@ -85,12 +86,12 @@ test("J1: the fact table has the ten rows in order, with sourced prices and per-
   assert.deepEqual(body.map((row) => text(row[0]).trim()), OPTIONS);
   for (const row of body) {
     const name = text(row[0]).trim();
-    const date = SITE_CHECKED.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : JA_SPEECH_TO_TEXT_MAC_GUIDE_CHECKED;
+    const date = name === "Spokenly" ? JA_SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : SITE_CHECKED.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : JA_SPEECH_TO_TEXT_MAC_GUIDE_CHECKED;
     assert.ok(row.at(-1).includes(`<time datetime="${date}">`), `${name}: checked ${date}`);
   }
   assert.equal(text(priceCell("Handy")).trim(), "無料・オープンソース（MITライセンス）");
   const spokenly = text(priceCell("Spokenly"));
-  assert.match(spokenly, /Spokenly.*\$29/);
+  assert.match(spokenly, /Spokenly.*\$39/);
   assert.match(spokenly, /\$15.*\$144.*\$12/);
   assert.match(text(priceCell("VoiceInk")), /\$25.*\$39.*\$49/);
   assert.match(text(priceCell("Voibe")), /\$9\.90.*\$99.*\$199/);

@@ -1,17 +1,16 @@
 import { guideLocalPrice } from "./local-offer-copy.mjs";
-import { OFFLINE_GUIDE_PRICES_CHECKED } from "./offline-dictation-guide.mjs";
 
 // 2026-11-10 (Batch B1): new answer page for "dictation app mac no subscription". Twelve rows,
-// alphabetical with Dictivo last. Every competitor row except Voice Type was read on
-// NO_SUBSCRIPTION_GUIDE_CHECKED (competitor facts file of that date in the desktop repository, and
-// a live price spot-check the same day for Spokenly Pro and Voibe); Voice Type keeps the site's
-// OFFLINE_GUIDE_PRICES_CHECKED facts. No app was tested by
+// alphabetical with Dictivo last. Every competitor row was read on
+// NO_SUBSCRIPTION_GUIDE_CHECKED on the vendor's own pages. No app was tested by
 // hand: the facts come from vendor pages and documentation. The Mac and Windows license question
 // belongs to /guides/dictation-app-mac-windows-one-time-license/, so the H1, title, description,
 // intent rows and headings avoid "Windows", "cross-platform" and "offline".
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const NO_SUBSCRIPTION_GUIDE_LASTMOD = "2026-11-24";
-export const NO_SUBSCRIPTION_GUIDE_CHECKED = "2026-11-10";
+// 2026-12-29: every vendor page re-read. Spokenly Local+ is $39 (was $29); VoiceInk needs macOS 15,
+// runs on Intel with cloud transcription recommended, and can send audio to an optional cloud provider.
+export const NO_SUBSCRIPTION_GUIDE_LASTMOD = "2026-12-29";
+export const NO_SUBSCRIPTION_GUIDE_CHECKED = "2026-12-29";
 
 const checkedLabel = `(checked ${NO_SUBSCRIPTION_GUIDE_CHECKED})`;
 
@@ -36,7 +35,8 @@ export const NO_SUBSCRIPTION_GUIDE_REFERENCES = [
   [`Wispr Flow: What is Flow ${checkedLabel}`, "https://docs.wisprflow.ai/articles/2772472373-what-is-flow"],
   [`Voibe pricing and platforms ${checkedLabel}`, "https://www.getvoibe.com/pricing/"],
   ["Voibe security", "https://www.getvoibe.com/security/"],
-  ["Voice Type App Store listing and price, checked 2026-09-29", "https://apps.apple.com/us/app/voice-type-offline-dictation/id6736525125?mt=12"],
+  [`VoiceInk privacy policy: optional cloud services ${checkedLabel}`, "https://tryvoiceink.com/privacy"],
+  [`Voice Type App Store listing and price ${checkedLabel}`, "https://apps.apple.com/us/app/voice-type-offline-dictation/id6736525125?mt=12"],
   ["Dictivo Homebrew tap", "https://github.com/deepviewsdev/homebrew-tap"],
 ];
 
@@ -44,9 +44,6 @@ const formatDate = (isoDate) =>
   new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${isoDate}T00:00:00Z`));
 
 const DICTIVO = "Dictivo (this site's product)";
-
-// Rows that keep the site's 2026-09-29 facts (OFFLINE_DICTATION_GUIDE_COPY.en) instead of a re-read.
-const SITE_CHECKED_ROWS = ["Voice Type"];
 
 // [App, Mac requirement, How you pay, One-time price, Updates included, Transcribes on the Mac by
 // default?]. The generator adds the "Checked" cell. The ItemList description is "How you pay".
@@ -88,7 +85,7 @@ function factRows(windows) {
       "Spokenly",
       "Not stated",
       "Free tier + one-time Local+ (Pro is a subscription)",
-      "Local+ $29 once. Pro is $15 a month, or $144 a year ($12 a month billed yearly).",
+      "Local+ $39 once. Pro is $15 a month, or $144 a year ($12 a month billed yearly).",
       "Not stated",
       "Yes on the free plan, which uses on-device models. Your own API keys or Pro send audio to a cloud provider.",
     ],
@@ -110,7 +107,7 @@ function factRows(windows) {
     ],
     [
       "Voice Type",
-      "Not stated",
+      "macOS 13.4 or later",
       "One-time (App Store in-app purchase)",
       "$19.99 once, after 7 days free",
       "Not stated",
@@ -118,11 +115,11 @@ function factRows(windows) {
     ],
     [
       "VoiceInk",
-      "Apple Silicon, macOS 14.4 or later (pricing page)",
+      "macOS 15 or later. On Intel Macs the vendor recommends cloud transcription.",
       "One-time",
       "Solo $25 (1 Mac), Personal $39 (2 Macs), Extended $49 (3 Macs)",
       'All updates included (vendor says "lifetime")',
-      "Yes. Optional Cloud Enhancement sends text, not audio.",
+      "Yes. Optional cloud transcription sends audio to the provider you choose; optional AI enhancement sends text.",
     ],
     [
       "Voicetypr",
@@ -155,7 +152,6 @@ function factRows(windows) {
 
 export function noSubscriptionGuideCopy({ windows, checked = NO_SUBSCRIPTION_GUIDE_CHECKED, lastmod = NO_SUBSCRIPTION_GUIDE_LASTMOD } = {}) {
   const checkedOn = formatDate(checked);
-  const siteCheckedOn = formatDate(OFFLINE_GUIDE_PRICES_CHECKED);
   const rows = factRows(windows);
   const free = rows.filter(([, , pay]) => pay !== "Subscription only").length;
   const dictivoPlatforms = windows
@@ -172,7 +168,7 @@ export function noSubscriptionGuideCopy({ windows, checked = NO_SUBSCRIPTION_GUI
     lede: `Dictivo writes this page, and Dictivo is this site's product. The table shows ${rows.length} Mac dictation options: how you pay, what a one-time price costs, which updates it includes and where speech is turned into text.`,
     lastUpdated: lastmod,
     answerTitle: "Short answer",
-    answer: `Of the ${rows.length} Mac dictation options in the table, ${free} need no subscription; only Wispr Flow is subscription-only. The lowest one-time prices are JesType Personal at €14.95 and Voice Type at $19.99 on the App Store. Dictivo Local, this site's product, is a one-time purchase that includes 12 months of updates. Most rows were checked on ${checkedOn}; Voice Type on ${siteCheckedOn}.`,
+    answer: `Of the ${rows.length} Mac dictation options in the table, ${free} need no subscription; only Wispr Flow is subscription-only. The lowest one-time prices are JesType Personal at €14.95 and Voice Type at $19.99 on the App Store. Dictivo Local, this site's product, is a one-time purchase that includes 12 months of updates. We read the vendor pages on ${checkedOn}.`,
     intentTitle: "Which no-subscription question are you asking?",
     intentCaption: "Common ways people search for a Mac dictation app without a subscription, and what to check for each",
     intentHeaders: ["How people ask", "Short answer", "What to check"],
@@ -212,7 +208,7 @@ export function noSubscriptionGuideCopy({ windows, checked = NO_SUBSCRIPTION_GUI
     factCaption: "Mac dictation apps by how you pay, one-time price, included updates and where speech is processed, with check dates",
     factHeaders: ["App", "Mac requirement", "How you pay", "One-time price", "Updates included", "Transcribes on the Mac by default?", "Checked"],
     factRows: rows,
-    rowChecked: Object.fromEntries(rows.map(([name]) => [name, SITE_CHECKED_ROWS.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : checked])),
+    rowChecked: Object.fromEntries(rows.map(([name]) => [name, checked])),
     methodTitle: "How this page was checked",
     method: [
       "The facts about other apps come from each vendor's own pages and documentation, read on the date in the Checked column. The pages are listed under Evidence links. We did not install or use the apps for this page.",
@@ -247,7 +243,8 @@ export function noSubscriptionGuideCopy({ windows, checked = NO_SUBSCRIPTION_GUI
           "Check your Mac's chip before you buy. Some apps in the table do not run on Intel Macs, and some change how they work there.",
         ],
         bullets: [
-          "VoiceInk and JesType run only on Apple Silicon Macs.",
+          "JesType runs only on Apple Silicon Macs.",
+          "VoiceInk recommends cloud transcription on Intel Macs.",
           "Voicetypr recommends Apple Silicon and supports Intel Macs on a best-effort basis.",
           "Superwhisper says its local models run well only on Apple Silicon.",
           "Voibe uses cloud transcription on Intel Macs.",
