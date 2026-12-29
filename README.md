@@ -153,11 +153,12 @@ guide (sections 2 and 3). In `/ja/llms.txt` the speech-to-text guide replaces th
 the no-subscription guide is a new line with no English counterpart; no other `llms.txt` names them. A Japanese copy object sets `relatedHeaders` for
 the related table (the renderer defaults to the English headers). Facts about other apps come from
 the vendor pages read on the page's `*_CHECKED` date. On the two speech-to-text guides the Voice Type
-row keeps `OFFLINE_GUIDE_PRICES_CHECKED`, and the Spokenly price has its own `*_SPOKENLY_CHECKED` date.
+row keeps `OFFLINE_GUIDE_PRICES_CHECKED`, the Spokenly price has its own `*_SPOKENLY_CHECKED` date,
+and the VoiceInk row uses `VOICEINK_CHECKED` from `data/offline-dictation-guide.mjs`.
 
 A translated offline guide table reads its "Checked on" date per row from `copy.rowChecked` and falls
 back to `OFFLINE_GUIDE_PRICES_CHECKED`. `zh` and `ja` set it for Voibe
-(`OFFLINE_GUIDE_VOIBE_CHECKED`, the 2026-11-10 price spot-check); `de` sets it for every row
+(`OFFLINE_GUIDE_VOIBE_CHECKED`, the 2026-11-10 price spot-check) and VoiceInk (`VOICEINK_CHECKED`); `de` sets it for every row
 (`OFFLINE_GUIDE_DE_CHECKED`). `offlineDictationGuideReferences(code)`
 then dates the pricing references the same way; the six languages without a price column
 (`fr es it nl pt ko`) keep the shared reference list. `offlineDictationGuideLastmod(code)` and

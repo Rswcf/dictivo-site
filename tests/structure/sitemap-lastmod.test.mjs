@@ -47,10 +47,12 @@ test("every comparison page and hub reports the 2026-11-24 trial change", () => 
   // (the trial line under the downloads, the trial row and the hub guidance), so all share one date.
   // Earlier refreshes were scoped: 2026-11-11 (VoiceInk, every language; MacWhisper and the hub,
   // Japanese), 2026-11-10 (Japanese titles), 2026-10-09 (Dragon price check), 2026-10-04 (German).
+  // 2026-12-29, every language: the VoiceInk page (corrected requirements and cloud facts). The
+  // Japanese hub follows it, because it embeds that page's own Japanese title and description.
   for (const locale of locales) {
-    assert.equal(dates.get(`/${locale}compare/`), atLeastPricing("2026-11-24"), `/${locale}compare/`);
+    assert.equal(dates.get(`/${locale}compare/`), atLeastPricing(locale === "ja/" ? "2026-12-29" : "2026-11-24"), `/${locale}compare/`);
     for (const slug of ["wispr-flow-alternative", "superwhisper-alternative", "macwhisper-alternative", "voiceink-alternative", "macos-dictation-alternative", "dragon-alternative"]) {
-      assert.equal(dates.get(`/${locale}compare/${slug}/`), atLeastPricing("2026-11-24"), `/${locale}compare/${slug}/`);
+      assert.equal(dates.get(`/${locale}compare/${slug}/`), atLeastPricing(slug === "voiceink-alternative" ? "2026-12-29" : "2026-11-24"), `/${locale}compare/${slug}/`);
     }
     const superPath = `/${locale}compare/superwhisper-alternative/`;
     const macPath = `/${locale}compare/macwhisper-alternative/`;

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { firstPublished } from "../../data/first-published.mjs";
 import { PRICING_LASTMOD, introOfferActive } from "../../data/local-offer.mjs";
-import { OFFLINE_GUIDE_PRICES_CHECKED } from "../../data/offline-dictation-guide.mjs";
+import { OFFLINE_GUIDE_PRICES_CHECKED, VOICEINK_CHECKED } from "../../data/offline-dictation-guide.mjs";
 import {
   SPEECH_TO_TEXT_MAC_GUIDE_CHECKED,
   SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED,
@@ -114,7 +114,7 @@ test("the fact table prices and dates every option and keeps Dictivo prices in p
   for (const row of body) {
     const name = text(row[0]).trim();
     assert.equal(row.length, HEADERS.length, name);
-    const date = name === "Spokenly" ? SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : SITE_CHECKED.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : SPEECH_TO_TEXT_MAC_GUIDE_CHECKED;
+    const date = name === "VoiceInk" ? VOICEINK_CHECKED : name === "Spokenly" ? SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : SITE_CHECKED.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : SPEECH_TO_TEXT_MAC_GUIDE_CHECKED;
     assert.ok(row.at(-1).includes(`<time datetime="${date}">`), `${name}: checked ${date}`);
     for (const cell of row) assert.doesNotMatch(cell, /undefined|null|NaN|\{\{price\.|FILL_IN/, name);
     const spans = (row[4].match(/<span class="price">/g) || []).length;

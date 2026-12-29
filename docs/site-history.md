@@ -5,6 +5,17 @@ A note records what changed on its date. README.md describes current behavior.
 
 
 
+## VoiceInk facts corrected — 2026-12-29
+
+VoiceInk's home, pricing and privacy pages were re-read. The site still said "Apple Silicon only, macOS
+14.4" and, in places, that its cloud option never sends audio. The vendor now states macOS 15 or later,
+recommends cloud transcription on Intel Macs, and says that optional cloud transcription sends audio to
+the chosen provider while optional AI enhancement sends text. Prices did not change.
+
+Corrected: `/compare/voiceink-alternative/` and the offline Mac guide in every language (German guide:
+already correct), both speech-to-text guides and `/guides/best-dictation-software/`. The rows carry
+`VOICEINK_CHECKED`. `tests/wording/voiceink-facts.test.mjs` keeps the old statements out.
+
 ## Answers that stand alone: one-time license, Japanese 買い切り, German "ohne Abo" — 2026-12-29
 
 A baseline of 2026-12-14 asked ChatGPT and Copilot nine prompts that do not name Dictivo. Each named

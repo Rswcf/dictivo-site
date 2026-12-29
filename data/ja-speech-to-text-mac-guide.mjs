@@ -1,4 +1,4 @@
-import { OFFLINE_GUIDE_PRICES_CHECKED } from "./offline-dictation-guide.mjs";
+import { OFFLINE_GUIDE_PRICES_CHECKED, VOICEINK_CHECKED } from "./offline-dictation-guide.mjs";
 import { JA_APPLE_DICTATION_HELP, JA_MAC_DICTATION_SHORTCUT_CHECKED } from "./ja-mac-dictation-shortcut-guide.mjs";
 
 // Batch B3: the Japanese Mac speech-to-text guide, /ja/guides/best-speech-to-text-apps-for-mac/,
@@ -17,8 +17,8 @@ export const JA_SPEECH_GUIDE_READY = true;
 // 2026-11-11: the release day. 2026-11-24: the Local trial is 7 days instead of 14.
 export const JA_SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD = "2026-12-29";
 export const JA_SPEECH_TO_TEXT_MAC_GUIDE_CHECKED = "2026-11-10"; // the competitor facts file and price spot-check date
-// 2026-12-29: only the Spokenly price was re-read (Local+ is $39, was $29); its row and pricing
-// reference carry this date.
+// 2026-12-29: only the Spokenly price (Local+ is $39, was $29) and the VoiceInk facts
+// (VOICEINK_CHECKED) were re-read; their rows and pricing references carry this date.
 export const JA_SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED = "2026-12-29";
 
 const checkedLabel = (iso) => `（${iso}確認）`;
@@ -41,7 +41,7 @@ export const JA_SPEECH_TO_TEXT_MAC_GUIDE_REFERENCES = [
   [`MacWhisper：音声入力、ファイルの文字起こし、料金${read}`, "https://www.macwhisper.com/"],
   ["MacWhisper：文字起こしを非公開に保つ方法と任意のクラウド機能", "https://docs.macwhisper.com/article/52-keeping-transcriptions-private"],
   ["VoiceInk：プライバシーと任意のクラウド機能", "https://tryvoiceink.com/privacy"],
-  [`VoiceInk：料金${read}`, "https://tryvoiceink.com/pricing"],
+  [`VoiceInk：料金${checkedLabel(VOICEINK_CHECKED)}`, "https://tryvoiceink.com/pricing"],
   [`Voice Type：App Storeの掲載情報と価格${checkedLabel(OFFLINE_GUIDE_PRICES_CHECKED)}`, "https://apps.apple.com/us/app/voice-type-offline-dictation/id6736525125?mt=12"],
   ["Voibe：端末上のモードとクラウドのモード", "https://www.getvoibe.com/security/"],
   [`Voibe：料金${read}`, "https://www.getvoibe.com/pricing/"],
@@ -99,7 +99,7 @@ const APP_ROWS = [
   [
     "VoiceInk",
     "Mac用のローカル音声入力アプリ。GPL-3.0のオープンソース。",
-    "文字起こしは端末上で行います。任意のCloud Enhancementが送るのはテキストで、音声は送りません。Apple Silicon搭載のMac専用です。",
+    "文字起こしは、標準では端末上で行います。任意のクラウド文字起こしでは音声を、任意のAI補正ではテキストを、選んだサービスに送ります。macOS 15以降が必要で、Intel Macではクラウドでの文字起こしをベンダーが推奨しています。",
     "Apple Silicon搭載のMacで、ライセンスを一度買って使うローカル音声入力がほしいとき。",
   ],
   [
@@ -192,7 +192,7 @@ export function jaSpeechToTextMacGuideCopy({ windows, checked = JA_SPEECH_TO_TEX
     appHeaders: ["アプリ", "向いている用途", "プライバシー・対応環境の注意点", "選ぶ場面", "価格（買い切り／サブスク）", "確認日"],
     appRows,
     handPrices: HAND_PRICES,
-    rowChecked: Object.fromEntries(appRows.map(([name]) => [name, name === "Spokenly" ? JA_SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : SITE_CHECKED_ROWS.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : checked])),
+    rowChecked: Object.fromEntries(appRows.map(([name]) => [name, name === "Spokenly" ? JA_SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : name === "VoiceInk" ? VOICEINK_CHECKED : SITE_CHECKED_ROWS.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : checked])),
     itemListName: "用途別のMac音声入力アプリ",
     methodTitle: "このページの確認方法",
     method: [

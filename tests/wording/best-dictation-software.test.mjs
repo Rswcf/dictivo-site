@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { firstPublished } from "../../data/first-published.mjs";
 import { LOCAL_OFFER, PRICING_LASTMOD, introOfferActive, offerDate } from "../../data/local-offer.mjs";
 import { COMPARE_PAGES } from "../../data/compare-pages.mjs";
-import { OFFLINE_DICTATION_GUIDE_COPY, offlineDictationGuideLastmod } from "../../data/offline-dictation-guide.mjs";
+import { OFFLINE_DICTATION_GUIDE_COPY, VOICEINK_CHECKED, offlineDictationGuideLastmod } from "../../data/offline-dictation-guide.mjs";
 import { SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD } from "../../data/speech-to-text-mac-guide.mjs";
 import { INTRO_OFFER, REGULAR_OFFER } from "../helpers/offer-states.mjs";
 import {
@@ -205,8 +205,9 @@ test("every reference is a vendor's own page with the check date", () => {
   ];
   for (const [, href, label] of references) {
     assert.ok(hosts.includes(new URL(href).hostname), href);
-    // The Spokenly and Voibe pricing pages were re-read on their own date; every other page keeps CHECKED.
-    const date = ["https://spokenly.app/pricing", "https://www.getvoibe.com/pricing/"].includes(href) ? BEST_DICTATION_SOFTWARE_PRICES_RECHECKED : BEST_DICTATION_SOFTWARE_CHECKED;
+    // The Spokenly and Voibe pricing pages were re-read on their own date, the VoiceInk pages on VOICEINK_CHECKED;
+    // every other page keeps CHECKED.
+    const date = new URL(href).hostname === "tryvoiceink.com" ? VOICEINK_CHECKED : ["https://spokenly.app/pricing", "https://www.getvoibe.com/pricing/"].includes(href) ? BEST_DICTATION_SOFTWARE_PRICES_RECHECKED : BEST_DICTATION_SOFTWARE_CHECKED;
     assert.ok(label.endsWith(`(checked ${date})`), label);
   }
 });

@@ -1,4 +1,4 @@
-import { OFFLINE_GUIDE_PRICES_CHECKED } from "./offline-dictation-guide.mjs";
+import { OFFLINE_GUIDE_PRICES_CHECKED, VOICEINK_CHECKED } from "./offline-dictation-guide.mjs";
 
 // 2026-10-09: Related pages gained the Mac dictation troubleshooting and shortcut guides.
 // 2026-10-10: Related pages gained the cross-platform dictation software guide.
@@ -13,8 +13,8 @@ import { OFFLINE_GUIDE_PRICES_CHECKED } from "./offline-dictation-guide.mjs";
 // 2026-11-24: the Local trial is 7 days instead of 14.
 export const SPEECH_TO_TEXT_MAC_GUIDE_LASTMOD = "2026-12-29";
 export const SPEECH_TO_TEXT_MAC_GUIDE_CHECKED = "2026-11-10";
-// 2026-12-29: only the Spokenly price was re-read (Local+ is $39, was $29); its row and pricing
-// reference carry this date.
+// 2026-12-29: only the Spokenly price (Local+ is $39, was $29) and the VoiceInk facts
+// (VOICEINK_CHECKED) were re-read; their rows and pricing references carry this date.
 export const SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED = "2026-12-29";
 
 export const SPEECH_TO_TEXT_MAC_GUIDE_REFERENCES = [
@@ -30,7 +30,7 @@ export const SPEECH_TO_TEXT_MAC_GUIDE_REFERENCES = [
   ["MacWhisper dictation, file transcription and pricing, checked 2026-09-29", "https://www.macwhisper.com/"],
   ["MacWhisper privacy and optional cloud features", "https://docs.macwhisper.com/article/52-keeping-transcriptions-private"],
   ["VoiceInk privacy and optional cloud services", "https://tryvoiceink.com/privacy"],
-  ["VoiceInk pricing, checked 2026-09-29", "https://tryvoiceink.com/pricing"],
+  [`VoiceInk pricing, checked ${VOICEINK_CHECKED}`, "https://tryvoiceink.com/pricing"],
   ["Voice Type App Store listing and price, checked 2026-09-29", "https://apps.apple.com/us/app/voice-type-offline-dictation/id6736525125?mt=12"],
   ["Voibe on-device and cloud modes", "https://www.getvoibe.com/security/"],
   [`Voibe pricing (checked ${SPEECH_TO_TEXT_MAC_GUIDE_CHECKED})`, "https://www.getvoibe.com/pricing/"],
@@ -89,7 +89,7 @@ const APP_ROWS = [
   [
     "VoiceInk",
     "Local Mac dictation app, open source under GPL-3.0.",
-    "Transcribes on the device. Optional Cloud Enhancement sends text, not audio. Runs only on Apple Silicon Macs.",
+    "Transcribes on the device by default. Optional cloud transcription sends audio to the provider you choose; optional AI enhancement sends text. Needs macOS 15 or later. On Intel Macs, the vendor recommends cloud transcription.",
     "Choose it for local dictation on an Apple Silicon Mac with a one-time license.",
   ],
   [
@@ -176,7 +176,7 @@ export function speechToTextMacGuideCopy({ windows, checked = SPEECH_TO_TEXT_MAC
     appHeaders: ["Option", "Best fit", "Privacy or platform caveat", "When to choose it", "Price / purchase model", "Checked on"],
     appRows: APP_ROWS,
     handPrices: HAND_PRICES,
-    rowChecked: Object.fromEntries(APP_ROWS.map(([name]) => [name, name === "Spokenly" ? SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : SITE_CHECKED_ROWS.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : checked])),
+    rowChecked: Object.fromEntries(APP_ROWS.map(([name]) => [name, name === "Spokenly" ? SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : name === "VoiceInk" ? VOICEINK_CHECKED : SITE_CHECKED_ROWS.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : checked])),
     methodTitle: "How this page was checked",
     method: [
       "We read each vendor's own pages on the date in the Checked on column. The pages are listed under Evidence links. Prices are shown as each vendor shows them, in its own currency.",

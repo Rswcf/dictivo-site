@@ -400,12 +400,14 @@ export const COMPARE_PAGES = [
   {
     slug: "voiceink-alternative",
     // 2026-11-24, every language: the Local trial is 7 days instead of 14.
-    lastUpdated: { all: "2026-11-24" },
+    // 2026-12-29, every language: VoiceInk's site, pricing and privacy pages re-read. It needs macOS 15,
+    // also runs on Intel Macs, and its optional cloud transcription sends audio.
+    lastUpdated: { all: "2026-12-29" },
     // 2026-11-10 (Japanese): own title and description instead of the shared template.
     localizedCopy: {
       ja: {
         title: "VoiceInkの代替：Dictivoと料金・対応OSを比較",
-        metaDescription: "VoiceInkはApple Silicon搭載Mac向けの買い切りアプリです。DictivoはMacとWindows x64に対応し、1つのライセンスで両方に使えます。料金、試用、対応環境の違いを比較します。",
+        metaDescription: "VoiceInkはmacOS 15以降のMac向け買い切りアプリです。DictivoはMacとWindows x64に対応し、1つのライセンスで両方に使えます。料金、試用、対応環境の違いを比較します。",
       },
     },
     competitor: "VoiceInk",
@@ -422,17 +424,17 @@ export const COMPARE_PAGES = [
     quickTake: [
       ["Best for", "Guided local model setup", "Mac dictation with lifetime updates"],
       [`3-year cost`, `{{price.local.inline}} to {{price.threeYear.inline}} depending on update renewals`, `$25, $39, or $49 current lifetime offers`],
-      ["Privacy model", "Local mode first", "Local processing with optional cloud enhancement"],
+      ["Privacy model", "Local mode first", "Local processing by default; optional cloud transcription and AI enhancement"],
     ],
     rows: [
-      { label: "Processing location", dictivo: dictivoRows.processing, competitor: "Local speech recognition; optional cloud enhancement can send text to a provider." },
-      { label: "Trains AI on your voice", dictivo: dictivoRows.trains, competitor: "No for local transcription. Optional cloud enhancement has separate provider boundaries." },
-      { label: "Works fully offline", dictivo: dictivoRows.offline, competitor: "Yes for local transcription." },
+      { label: "Processing location", dictivo: dictivoRows.processing, competitor: "Local speech recognition by default. Optional cloud transcription sends audio to the provider you choose; optional AI enhancement sends text." },
+      { label: "Trains AI on your voice", dictivo: dictivoRows.trains, competitor: "No for local transcription. Optional cloud services follow the chosen provider's own policy." },
+      { label: "Works fully offline", dictivo: dictivoRows.offline, competitor: "Yes, with a downloaded local model and AI enhancement off or local." },
       { label: "Account required", dictivo: dictivoRows.account, competitor: "Paid licenses are device-limited; local use is Mac app based." },
       { label: "Pricing model", dictivo: dictivoRows.pricing, competitor: "$25 once for Solo (1 Mac), $39 for Personal (2 Macs), or $49 for Extended (3 Macs), with lifetime updates." },
       { label: "Free tier / trial", dictivo: dictivoRows.trial, competitor: "Try Free button on the site plus a 14-day money-back guarantee on paid tiers." },
-      { label: "Platforms", dictivo: dictivoRows.platforms, competitor: "Apple Silicon Mac, macOS 14.4 or later." },
-      { label: "Privacy boundary", dictivo: dictivoRows.boundary, competitor: "Local processing with optional cloud enhancement." },
+      { label: "Platforms", dictivo: dictivoRows.platforms, competitor: "Mac with macOS 15 or later. On Intel Macs, VoiceInk recommends cloud transcription." },
+      { label: "Privacy boundary", dictivo: dictivoRows.boundary, competitor: "Local by default; cloud transcription (audio) and AI enhancement (text) are optional." },
     ],
     sections: [
       {
@@ -490,7 +492,7 @@ export const COMPARE_PAGES = [
             items: [
               "Its license tier fits the number of Macs you use.",
               "You prefer its purchase terms and included future updates.",
-              "You are comfortable with Apple Silicon and macOS 14.4 or later requirements.",
+              "Your Mac runs macOS 15 or later, ideally on Apple Silicon: VoiceInk recommends cloud transcription on Intel Macs.",
               "You want lifetime updates included in the purchase.",
             ],
           },
@@ -510,7 +512,7 @@ export const COMPARE_PAGES = [
       ["Is VoiceInk really free?", "VoiceInk's site has a Try Free path and paid lifetime tiers. The paid tiers are $25, $39, and $49 once, depending on device count."],
       ["VoiceInk vs Dictivo: which is more accurate?", "Both offer local speech models. Accuracy depends on the model, microphone, accent and language. We have not published a controlled head-to-head accuracy test; compare the same recording and count corrections."],
       ["How does Dictivo protect local work?", "Use Local mode for private dictation. Audio, transcripts, history, dictionary terms, snippets, and settings stay on the customer's device."],
-      ["Does VoiceInk run on Windows?", "VoiceInk's official site lists Apple Silicon Macs and macOS 14.4 or later. Dictivo is publicly available for both macOS and Windows x64."],
+      ["Does VoiceInk run on Windows?", "No Windows version is listed. VoiceInk's official site asks for macOS 15 or later and recommends cloud transcription on Intel Macs; its iPhone and iPad app is separate. Dictivo is publicly available for both macOS and Windows x64."],
       ["How should I compare the everyday workflow?", "Try setup, a short message, a longer paragraph and a correction in the app where you usually write. Compare hotkey reliability, insertion, model selection and recovery from errors. These tasks are more useful than a general claim about polish."],
     ],
     related: ["superwhisper-alternative", "macwhisper-alternative"],

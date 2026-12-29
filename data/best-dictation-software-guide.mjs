@@ -1,5 +1,6 @@
 import { LOCAL_OFFER } from "./local-offer.mjs";
 import { guideLocalPrice } from "./local-offer-copy.mjs";
+import { VOICEINK_CHECKED } from "./offline-dictation-guide.mjs";
 import { DRAGON_PRICE_STATUS, DRAGON_PROFESSIONAL_PRICE_SENTENCE } from "./dragon-price-status.mjs";
 
 // Dictation software for Mac and Windows, grouped by need. Every platform, processing and price
@@ -12,7 +13,8 @@ import { DRAGON_PRICE_STATUS, DRAGON_PROFESSIONAL_PRICE_SENTENCE } from "./drago
 // is re-read (first re-check of 2027: 4 January).
 // Monthly re-check: docs/research/2026-10-08-ahrefs-audit/price-watch.md in the desktop repository.
 // 2026-11-24: the Local trial is 7 days instead of 14.
-// 2026-12-29: the "buy once" section links the Mac and Windows license guide; no fact was re-read.
+// 2026-12-29: the "buy once" section links the Mac and Windows license guide; the VoiceInk
+// facts were re-read (VOICEINK_CHECKED) and corrected.
 export const BEST_DICTATION_SOFTWARE_LASTMOD = "2026-12-29";
 export const BEST_DICTATION_SOFTWARE_CHECKED = "2026-10-10";
 // 2026-11-10: a live spot-check re-read the Spokenly Pro and Voibe prices only. Their price cells
@@ -24,6 +26,8 @@ const checked = `(checked ${BEST_DICTATION_SOFTWARE_CHECKED})`;
 const formatDate = (isoDate) => new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${isoDate}T00:00:00Z`));
 const checkedOn = formatDate(BEST_DICTATION_SOFTWARE_CHECKED);
 const recheckedOn = formatDate(BEST_DICTATION_SOFTWARE_PRICES_RECHECKED);
+const voiceinkOn = formatDate(VOICEINK_CHECKED);
+const voiceinkChecked = `(checked ${VOICEINK_CHECKED})`;
 const rechecked = `(checked ${BEST_DICTATION_SOFTWARE_PRICES_RECHECKED})`;
 
 export const BEST_DICTATION_SOFTWARE_SOURCES = {
@@ -74,8 +78,8 @@ export const BEST_DICTATION_SOFTWARE_REFERENCES = [
   [`Superwhisper: speech recognition models ${checked}`, S.superwhisperModels],
   [`Superwhisper on Windows ${checked}`, S.superwhisperWindows],
   [`Superwhisper: languages ${checked}`, S.superwhisper],
-  [`VoiceInk: pricing ${checked}`, S.voiceinkPricing],
-  [`VoiceInk: privacy and open source ${checked}`, S.voiceink],
+  [`VoiceInk: pricing ${voiceinkChecked}`, S.voiceinkPricing],
+  [`VoiceInk: requirements, privacy and open source ${voiceinkChecked}`, S.voiceink],
   [`Voibe: pricing ${rechecked}`, S.voibePricing],
   [`Voibe: security, on-device and cloud modes ${checked}`, S.voibeSecurity],
   [`Wispr Flow: pricing ${checked}`, S.wisprPricing],
@@ -123,12 +127,12 @@ export function bestDictationSoftwareCopy({ windows, offer = LOCAL_OFFER }) {
     lede:
       "This guide is written by Dictivo, which makes one of the apps listed. It groups dictation software for Mac and Windows by what you need, with each product's platforms, where it turns speech into text and its price, as each vendor publishes them.",
     environmentLabel: "Checked",
-    environment: `each vendor's own product, pricing and help pages, read on ${checkedOn} (Spokenly and Voibe prices on ${recheckedOn}) and linked under References. No vendor paid to be listed. Nothing here is an accuracy or speed ranking: the apps were not tested against each other for this page.`,
+    environment: `each vendor's own product, pricing and help pages, read on ${checkedOn} (Spokenly and Voibe prices on ${recheckedOn}, VoiceInk on ${voiceinkOn}) and linked under References. No vendor paid to be listed. Nothing here is an accuracy or speed ranking: the apps were not tested against each other for this page.`,
     answerTitle: "Short answer",
     answer: `The right dictation software depends on your computer and on whether your voice may leave it. To pay nothing extra, start with what is built in: Dictation in macOS, voice typing (Windows key + H) or voice access in Windows 11, and voice typing in Google Docs. For free dictation that stays on your computer on Mac, Windows and Linux, Handy is free and open source, and Superwhisper and Spokenly have free local models. To buy once instead of subscribing, VoiceInk and MacWhisper (Mac) and Dictivo (${dictivoPlatforms}) sell one-time licenses, and Superwhisper and Voibe offer lifetime licenses beside their subscriptions. For dictation on a phone as well as a computer, Wispr Flow runs in the cloud on Mac, Windows, iPhone and Android. Dragon Professional is still sold for Windows, through Nuance's sales team.`,
     quickReference: {
       title: "Dictation software at a glance",
-      caption: `Built-in tools first, then apps in alphabetical order, with Dictivo (this site's product) last. Prices in each vendor's currency, as published on its own site, checked on ${checkedOn}; the Spokenly and Voibe prices on ${recheckedOn}.`,
+      caption: `Built-in tools first, then apps in alphabetical order, with Dictivo (this site's product) last. Prices in each vendor's currency, as published on its own site, checked on ${checkedOn}; the Spokenly and Voibe prices on ${recheckedOn}, and VoiceInk on ${voiceinkOn}.`,
       headers: ["Software", "Runs on", "Where speech becomes text", "Free option", "Paid price"],
       rows: [
         ["macOS Dictation", "Mac", "Keyboard settings show whether it is processed on your Mac", "Built into macOS", "No separate price"],
@@ -142,7 +146,7 @@ export function bestDictationSoftwareCopy({ windows, offer = LOCAL_OFFER }) {
         ["Spokenly", "Mac, Windows, Linux and iPhone", "Local models offline; Pro adds cloud models", "Local models, with no account", "Pro $15 a month, or $144 a year ($12 a month billed yearly)"],
         ["Superwhisper", "Mac, Windows, iPhone and Android", "Local models on the device; Pro adds cloud models", "Unlimited dictation with local Whisper models", "Pro $8.49 a month, $84.99 a year or $249.99 once"],
         ["Voibe", "Mac and Windows", "On the Mac in On-Device Mode; Windows and Intel Macs use a zero-retention cloud mode", "Voibe Free: limited words on one device", "Dictation $9.90 a month, $99 a year or $199 once, per seat"],
-        ["VoiceInk", "Mac with Apple silicon, macOS 14.4 or later", "On the Mac; optional Cloud Enhancement sends text, not audio", "Free trial", "$25 once for 1 Mac, $39 for 2, $49 for 3"],
+        ["VoiceInk", "Mac, macOS 15 or later", "On the Mac by default; optional cloud transcription sends audio, optional AI enhancement sends text", "Free trial", "$25 once for 1 Mac, $39 for 2, $49 for 3"],
         ["Wispr Flow", "Mac, Windows, iPhone and Android", "In the cloud", "2,000 words a week on desktop, 1,000 on mobile", "Pro $15 a month, or $12 a month billed annually, per user"],
         ["Dictivo (this site's product)", windows ? "Mac and Windows x64" : "Mac", "On the computer in Local mode; optional Cloud Fast uploads only the recordings you send", "Tiny model; 7-day full Local trial", dictivoPrice],
       ],
@@ -173,7 +177,7 @@ export function bestDictationSoftwareCopy({ windows, offer = LOCAL_OFFER }) {
           "Handy (Mac, Windows, Linux) transcribes on your computer and works completely offline.",
           "Windows voice access (Windows 11, version 22H2 and later) writes text without an internet connection, once it has downloaded its language files for on-device speech recognition.",
           "macOS Dictation: Keyboard settings show whether your dictation is processed on the Mac rather than sent to Apple.",
-          "VoiceInk processes voice transcription on the Mac. MacWhisper runs local models on the Mac and also offers remote ones.",
+          "VoiceInk transcribes on the Mac by default and offers optional cloud transcription, which it recommends on Intel Macs. MacWhisper runs local models on the Mac and also offers remote ones.",
           "Superwhisper and Spokenly run local models on the device on Mac and Windows; their cloud models are a separate choice.",
           "Voibe transcribes on the Mac in On-Device Mode; on Windows and Intel Macs it uses a zero-retention cloud mode instead.",
           `Dictivo (${dictivoPlatforms}) transcribes on the computer in Local mode, once a model is installed; its optional Cloud Fast uploads only the recordings you send through it.`,
@@ -208,7 +212,7 @@ export function bestDictationSoftwareCopy({ windows, offer = LOCAL_OFFER }) {
       {
         title: "What about dictation software for Mac?",
         paragraphs: [
-          "Besides macOS Dictation, these all run on a Mac: MacWhisper, VoiceInk, Superwhisper, Spokenly, Voibe, Wispr Flow, Handy and Dictivo. VoiceInk needs a Mac with Apple silicon and macOS 14.4 or later. For a Mac-only comparison by workflow, including apps for transcribing recordings, see the Mac guide.",
+          "Besides macOS Dictation, these all run on a Mac: MacWhisper, VoiceInk, Superwhisper, Spokenly, Voibe, Wispr Flow, Handy and Dictivo. VoiceInk needs macOS 15 or later and recommends cloud transcription on Intel Macs. For a Mac-only comparison by workflow, including apps for transcribing recordings, see the Mac guide.",
         ],
         links: [
           ["Best speech-to-text apps for Mac, compared by workflow", "/guides/best-speech-to-text-apps-for-mac/"],
@@ -320,7 +324,7 @@ export function bestDictationSoftwareCopy({ windows, offer = LOCAL_OFFER }) {
           {
             title: "VoiceInk",
             paragraphs: [
-              "A Mac dictation app for Apple silicon Macs running macOS 14.4 or later. It transcribes on the Mac; its optional Cloud Enhancement processes transcribed text, not your voice. It is currently listed at $25 once for one Mac, $39 for two or $49 for three, with lifetime updates and a 14-day money-back guarantee, and its source code is published on GitHub. It suits Mac users who want local dictation bought once.",
+              "A Mac dictation app for macOS 15 or later. It transcribes on the Mac by default. Optional cloud transcription sends audio to the provider you choose, and optional AI enhancement sends the transcribed text. On Intel Macs, VoiceInk recommends cloud transcription. It is currently listed at $25 once for one Mac, $39 for two or $49 for three, with lifetime updates and a 14-day money-back guarantee, and its source code is published on GitHub. It suits Mac users who want local dictation bought once.",
             ],
           },
           {
@@ -361,7 +365,7 @@ export function bestDictationSoftwareCopy({ windows, offer = LOCAL_OFFER }) {
       ],
       [
         "Is there dictation software that works offline?",
-        `Yes. Handy, VoiceInk, MacWhisper's local models, Superwhisper and Spokenly with local models, Voibe's On-Device Mode on the Mac, Windows voice access and Dictivo's Local mode transcribe on the computer. Windows voice typing (Win+H) needs an internet connection, and Wispr Flow transcribes in the cloud.`,
+        `Yes. Handy, VoiceInk's and MacWhisper's local models, Superwhisper and Spokenly with local models, Voibe's On-Device Mode on the Mac, Windows voice access and Dictivo's Local mode transcribe on the computer. Windows voice typing (Win+H) needs an internet connection, and Wispr Flow transcribes in the cloud.`,
       ],
       [
         "What dictation software works on Windows 11?",
