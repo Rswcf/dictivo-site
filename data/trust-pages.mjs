@@ -55,6 +55,7 @@ export const TRUST_PAGES = [
       { label: "Where dictation audio goes", href: "/privacy/where-dictation-audio-goes/" },
       { label: "Local mode network test", href: "/privacy/local-dictation-network-test/" },
       { label: "Privacy proof", href: "/privacy-proof/" },
+      { label: "Mac App Store edition", href: "/privacy/mac-app-store/" },
     ],
     sections: [
       {

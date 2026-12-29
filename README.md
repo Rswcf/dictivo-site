@@ -305,8 +305,8 @@ shared header or footer, no `site.js` and no JSON-LD. Each body links only to it
 and Apple's privacy policy. The support page links to the same address, `reportaproblem.apple.com`
 and the privacy page. The text is in `data/mas-privacy-page.mjs` and `data/mas-support-page.mjs`.
 Do not give them the shared layout or a script, because both say "This page runs no scripts".
-Until the App Store edition is released, both are also `noindex` and outside the sitemap and
-`llms.txt`. No page links to them, except the support page's link to the privacy page. The
+Since the App Store release both are indexable and in the sitemap, and stay out of `llms.txt`.
+Only `/privacy/` and the support page link to the privacy page; no page links to the support page. The
 `mas-privacy-page` and `mas-support-page` tests in `tests/structure/` and `tests/facts/` hold these
 rules.
 
@@ -388,8 +388,8 @@ content it stamps actually changes — that is the only thing that moves a date.
 | `JA_MAC_DICTATION_TROUBLESHOOTING_LASTMOD` | `data/ja-mac-dictation-troubleshooting.mjs` | visible stamp + sitemap + `dateModified` for `/ja/guides/mac-dictation-not-working/` |
 | `MEDIA_KIT_LASTMOD` | `data/media-kit.mjs` | sitemap + `dateModified` for `/media-kit/` |
 | `LEGAL_LASTMOD` | `data/trust-pages.mjs` | visible stamp + sitemap + `dateModified` for `/privacy/`, `/terms/`, `/refund/` |
-| `MAS_PRIVACY_LASTMOD` | `data/mas-privacy-page.mjs` | visible stamp for `/privacy/mac-app-store/` only: the page has no sitemap entry and no JSON-LD |
-| `MAS_SUPPORT_LASTMOD` | `data/mas-support-page.mjs` | visible stamp for `/support/mac-app-store/` only: the page has no sitemap entry and no JSON-LD |
+| `MAS_PRIVACY_LASTMOD` | `data/mas-privacy-page.mjs` | visible stamp + sitemap for `/privacy/mac-app-store/`; the page has no JSON-LD |
+| `MAS_SUPPORT_LASTMOD` | `data/mas-support-page.mjs` | visible stamp + sitemap for `/support/mac-app-store/`; the page has no JSON-LD |
 | `COMPARE_LAST_UPDATED` | `data/compare-pages.mjs` | visible stamp + sitemap for every `/compare/` page, and a build gate |
 
 Every page that shows a Dictivo price (homepages, `/pricing/`, comparison pages and hubs, the

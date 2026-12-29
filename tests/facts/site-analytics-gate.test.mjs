@@ -83,6 +83,23 @@ test("the public site sends a page view and, on click, decorates the download li
   assert.equal(page.fetched.length, 0);
 });
 
+test("a Mac App Store click is counted with the page's channel, and Apple's address is never changed", () => {
+  const store = "https://apps.apple.com/app/dictivo-offline-dictation/id6837973186?mt=12";
+  const page = loadPage("https://dictivo.app/?utm_source=newsletter&utm_medium=email");
+  const link = { ...downloadLink(store), dataset: { platform: "macos", artifact: "app_store", downloadContent: "downloads_mac_app_store" } };
+  page.context.sendDownloadClick(link);
+  assert.equal(link.href, store, "no visit id or campaign may reach Apple");
+  assert.equal(page.events.length, 2);
+  const event = page.events[1];
+  assert.equal(event.endpoint, "https://api.dictivo.app/v1/analytics/download-events");
+  assert.equal(event.event, "download_cta_clicked");
+  assert.equal(event.visitId, page.events[0].visitId);
+  assert.deepEqual(
+    [event.platform, event.artifact, event.content, event.source, event.medium],
+    ["macos", "app_store", "downloads_mac_app_store", "newsletter", "email"],
+  );
+});
+
 test("local and preview hosts leave download links untouched and send nothing", () => {
   for (const host of ["127.0.0.1:4173", "localhost:4173", "preview.dictivo-app.pages.dev", "dictivo-app.pages.dev"]) {
     const page = loadPage(`https://${host}/?utm_source=newsletter`);

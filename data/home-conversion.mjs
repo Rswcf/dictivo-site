@@ -2,7 +2,8 @@
 // 2026-11-24: the Local trial is 7 days instead of 14.
 export const HOME_CONVERSION_LASTMOD = "2026-11-24";
 export const HOME_CONVERSION_LOCALE_LASTMOD = { ja: "2026-11-10", zh: "2026-09-18", "zh-hant": "2026-09-18", ko: "2026-09-18", pt: "2026-09-18" };
-// The last body edit shared by every homepage: on 2026-11-24 the pricing body and the Local tier say
+// The last body edit shared by the homepages: on 2026-12-29 the Mac download card gained the Mac
+// App Store button (every language but zh). Before that, on 2026-11-24 the pricing body and the Local tier say
 // the trial is 7 days instead of 14. On 2026-11-12 the explanatory notes left (film
 // caption, first-sentence link, privacy and download introductions, column ledes, five bullets,
 // the availability footnote and download card text). Before that, on 2026-11-10, the compare hub
@@ -10,7 +11,7 @@ export const HOME_CONVERSION_LOCALE_LASTMOD = { ja: "2026-11-10", zh: "2026-09-1
 // eleven languages (2026-10-09: purchase wording, subscription price comparison, license key,
 // refund) and the contextual offline-guide link (2026-09-29, d78a233).
 // Track shared body edits independently of the hero copy and desktop releases.
-export const HOME_SHARED_CONTENT_LASTMOD = "2026-11-24";
+export const HOME_SHARED_CONTENT_LASTMOD = "2026-12-29";
 export const HOME_CONVERSION_COPY = {
   en: {
     title: "Speak your next draft.", emphasis: "Keep your audio local.",

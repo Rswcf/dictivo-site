@@ -14,6 +14,25 @@ are off. Every release needs its own winget manifest, so the page says that wing
 version. `winget install` has not been run on a Windows PC by us; Microsoft's pipeline validated the
 package.
 
+## Mac App Store button, and the store pages leave hiding — 2026-12-29
+
+The Mac App Store edition is public (first release 2026-12-14, 0.3.62 with Cloud Fast approved on
+2026-12-29). The Mac card in the homepage's download section now has a second button, "Mac App
+Store". The label is the store's own name in every language, so no copy was translated. The
+Simplified Chinese homepage has no button: the app is not sold in mainland China
+(`data/mac-app-store.mjs`). The direct download stays first, because it pastes into the active app
+and its license works on Windows too.
+
+A click sends the existing `download_cta_clicked` event with platform `macos`, artifact `app_store`
+and content `downloads_mac_app_store`. `assets/site.js` never changes Apple's address, so no visit
+id reaches Apple. There is no `download_started` row for this button. The numbers of real store
+downloads exist only in App Store Connect.
+
+The "At release" steps of 2026-11-22 are done: `/privacy/mac-app-store/` and
+`/support/mac-app-store/` lost `noindex` and joined the sitemap, and `/privacy/` links to the store
+edition's policy. `/llms.txt` (English) names the store address and says that a license key from
+dictivo.app does not unlock that edition.
+
 ## Store privacy and support pages describe Cloud Fast — 2026-12-18
 
 The Mac App Store edition 0.3.62 (store build 8) adds Cloud Fast, an optional monthly
