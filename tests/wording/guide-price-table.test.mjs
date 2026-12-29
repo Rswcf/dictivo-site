@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { LOCAL_OFFER, introOfferActive, offerDate } from "../../data/local-offer.mjs";
-import { OFFLINE_DICTATION_GUIDE_EN_CHECKED, OFFLINE_GUIDE_DE_CHECKED, OFFLINE_GUIDE_VOIBE_CHECKED } from "../../data/offline-dictation-guide.mjs";
+import { OFFLINE_DICTATION_GUIDE_EN_CHECKED, OFFLINE_GUIDE_DE_CHECKED, OFFLINE_GUIDE_VOIBE_CHECKED, VOICEINK_CHECKED } from "../../data/offline-dictation-guide.mjs";
 import { SPEECH_TO_TEXT_MAC_GUIDE_CHECKED, SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED } from "../../data/speech-to-text-mac-guide.mjs";
 
 const dist = new URL("../../dist/", import.meta.url).pathname;
@@ -61,7 +61,8 @@ test("offline guides with a price column show a price, a purchase model and a ch
       assert.equal(row.length, 6, `${code}: ${row[0]}`);
       assert.ok(text(row[4]).length > 6, `${code}: ${row[0]} has no price`);
       // Batch B3: the translated Voibe rows carry their own 2026-11-10 spot-check date.
-      const checked = code === "en"
+      // 2026-12-29: the VoiceInk row was re-read in every language.
+      const checked = row[0] === "VoiceInk" ? VOICEINK_CHECKED : code === "en"
         ? (EN_SITE_CHECKED.includes(row[0]) ? CHECKED : OFFLINE_DICTATION_GUIDE_EN_CHECKED)
         : code === "de" ? OFFLINE_GUIDE_DE_CHECKED // every German row re-read 2026-12-29
         : (row[0] === "Voibe" ? OFFLINE_GUIDE_VOIBE_CHECKED : CHECKED);
@@ -128,7 +129,7 @@ test("references list each vendor price page with the date it was read", () => {
     ]) {
       const link = html.match(new RegExp(`<li><a href="${url.replace(/[?.]/g, "\\$&")}">([^<]+)</a></li>`));
       assert.ok(link, `missing reference ${url}`);
-      assert.ok(link[1].includes(url.includes("getvoibe") ? voibeChecked : otherChecked), `${url}: reference is not dated`);
+      assert.ok(link[1].includes(url.includes("tryvoiceink") ? VOICEINK_CHECKED : url.includes("getvoibe") ? voibeChecked : otherChecked), `${url}: reference is not dated`);
     }
     assert.doesNotMatch(html, /apps\.apple\.com\/ga\//, "Irish App Store link left in place");
   }
@@ -142,7 +143,7 @@ test("the Mac speech-to-text guide prices and dates every option", () => {
   for (const row of body) {
     assert.equal(row.length, 6, row[0]);
     // Voice Type keeps the offline guide's 2026-09-29 price; the other rows were re-read for this page.
-    const date = row[0] === "Voice Type" ? CHECKED : row[0] === "Spokenly" ? SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : SPEECH_TO_TEXT_MAC_GUIDE_CHECKED;
+    const date = row[0] === "Voice Type" ? CHECKED : row[0] === "VoiceInk" ? VOICEINK_CHECKED : row[0] === "Spokenly" ? SPEECH_TO_TEXT_MAC_GUIDE_SPOKENLY_CHECKED : SPEECH_TO_TEXT_MAC_GUIDE_CHECKED;
     assert.ok(row[5].includes(`<time datetime="${date}">`), row[0]);
   }
   const price = (app) => text(body.find((row) => row[0] === app)[4]);

@@ -1,7 +1,8 @@
 import { guideLocalPrice } from "./local-offer-copy.mjs";
 
 // 2026-11-24: the Local trial is 7 days instead of 14.
-export const OFFLINE_DICTATION_GUIDE_LASTMOD = "2026-11-24";
+// 2026-12-29: the VoiceInk row, every language (VOICEINK_CHECKED).
+export const OFFLINE_DICTATION_GUIDE_LASTMOD = "2026-12-29";
 
 // Every price in the comparison table was read on the vendor's own pricing page or App Store
 // listing on this date (Superwhisper, MacWhisper, Wispr Flow and VoiceInk figures come from the
@@ -13,6 +14,11 @@ export const OFFLINE_GUIDE_PRICES_CHECKED = "2026-09-29";
 // $199 per seat once for lifetime access"; the lifetime seat includes every future update of that
 // plan; paid seats cover Mac & Windows. Every other translated row keeps OFFLINE_GUIDE_PRICES_CHECKED.
 export const OFFLINE_GUIDE_VOIBE_CHECKED = "2026-11-10";
+
+// VoiceInk's site, pricing and privacy pages, re-read on this day (prices unchanged): it needs macOS 15,
+// runs on Intel Macs but recommends cloud transcription there, and its optional cloud transcription
+// sends audio. Its row carries this date here and in both speech-to-text guides.
+export const VOICEINK_CHECKED = "2026-12-29";
 
 // The German guide's vendor pages, all re-read on this day (prices unchanged; VoiceInk can also send
 // audio to an optional cloud provider). Every German row and priced reference carries it.
@@ -30,7 +36,7 @@ export const OFFLINE_DICTATION_GUIDE_REFERENCES = [
   ["Dictivo privacy proof", "https://dictivo.app/privacy-proof/"],
   ["VoiceInk privacy policy", "https://tryvoiceink.com/privacy"],
   ["Voice Type App Store listing and price, checked 2026-09-29", "https://apps.apple.com/us/app/voice-type-offline-dictation/id6736525125?mt=12"],
-  ["VoiceInk pricing, checked 2026-09-29", "https://tryvoiceink.com/pricing"],
+  [`VoiceInk pricing, checked ${VOICEINK_CHECKED}`, "https://tryvoiceink.com/pricing"],
   ["Voibe security", "https://www.getvoibe.com/security/"],
   ["Voibe pricing, checked 2026-09-29", "https://www.getvoibe.com/pricing/"],
   ["Superwhisper models", "https://superwhisper.com/models"],
@@ -104,8 +110,8 @@ const EN_ROWS = [
   ],
   [
     "VoiceInk",
-    "Yes. Its site says all transcription runs on the device.",
-    "Optional Cloud Enhancement sends text, not audio. Runs only on Apple Silicon Macs.",
+    "Yes with local models, the default.",
+    "Optional cloud transcription sends audio to the provider you choose; optional AI enhancement sends text. Needs macOS 15 or later. On Intel Macs, the vendor recommends cloud transcription.",
     "Local dictation on an Apple Silicon Mac, from an app that is open source under GPL-3.0.",
   ],
   [
@@ -218,7 +224,7 @@ export function offlineDictationGuideEnCopy({ windows = true, checked = OFFLINE_
     },
     rows: EN_ROWS,
     handPrices: EN_HAND_PRICES,
-    rowChecked: Object.fromEntries(EN_ROWS.map(([name]) => [name, EN_SITE_CHECKED_ROWS.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : checked])),
+    rowChecked: Object.fromEntries(EN_ROWS.map(([name]) => [name, name === "VoiceInk" ? VOICEINK_CHECKED : EN_SITE_CHECKED_ROWS.includes(name) ? OFFLINE_GUIDE_PRICES_CHECKED : checked])),
     methodTitle: "How this page was checked",
     method: [
       "We read each vendor's own pages on the date in the Checked on column. The pages are listed under References. Prices are shown as each vendor shows them, in its own currency.",
@@ -346,7 +352,7 @@ export function offlineDictationGuideEnCopy({ windows = true, checked = OFFLINE_
       ],
       [
         "Do I need an Apple Silicon Mac for offline dictation?",
-        "Not for every app. Dictivo and Handy run on Apple Silicon and Intel Macs. VoiceInk runs only on Apple Silicon, Voibe uses cloud transcription on Intel Macs, and Superwhisper says its offline models run best on Apple Silicon. Apple Dictation sends speech to Apple on an Intel Mac.",
+        "Not for every app. Dictivo and Handy run on Apple Silicon and Intel Macs. VoiceInk recommends cloud transcription on Intel Macs, Voibe uses it there, and Superwhisper says its offline models run best on Apple Silicon. Apple Dictation sends speech to Apple on an Intel Mac.",
       ],
       [
         "Which apps handle recorded files?",
@@ -372,7 +378,7 @@ export function offlineDictationGuideEnCopy({ windows = true, checked = OFFLINE_
     // 2026-11-10: a "What is Dictivo?" block with downloads follows the answer.
     // 2026-11-10 (Batch B1): rebuilt in the answer-page shape.
     // 2026-11-11 (Batch B3): the Homebrew --zap FAQ says the Keychain items stay; install docs row.
-    lastUpdated: "2026-11-24",
+    lastUpdated: "2026-12-29",
   };
 }
 
@@ -468,7 +474,7 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
     headers: ["App", "L'audio dicté reste-t-il local ?", "Limite cloud ou workflow", "Meilleur usage"],
     rows: [
       ["Dictivo Local", "Oui en mode Local. L'audio est traité sur l'appareil et les enregistrements/transcriptions Local ne sont pas envoyés.", "Cloud Fast optionnel envoie uniquement l'enregistrement choisi pour une transcription distante plus rapide.", "Dictée au raccourci, local-first, avec frontière claire Local vs Cloud Fast."],
-      ["VoiceInk", "Oui par défaut pour les modèles de transcription locaux, selon sa politique de confidentialité.", "La correction cloud facultative peut envoyer du texte à un service. Vérifiez les fonctions activées avant tout contenu sensible.", "Dictée local-first avec modes d'amélioration optionnels."],
+      ["VoiceInk", "Oui par défaut pour les modèles de transcription locaux, selon sa politique de confidentialité.", "La transcription cloud facultative envoie l'audio au fournisseur choisi ; l'amélioration par IA facultative envoie du texte. Vérifiez les fonctions activées avant tout contenu sensible.", "Dictée local-first avec modes d'amélioration optionnels."],
       ["Voice Type", "Oui. La fiche App Store indique pas d'internet requis, audio sur l'appareil, pas de transcription cloud ni d'envoi audio.", "Peut contacter Apple pour validation de reçu; vérifier séparément les fonctions de réécriture optionnelles.", "Dictée simple hold-to-talk dans tout champ texte."],
       ["Voibe", "Uniquement en mode local. Les Mac Intel utilisent le cloud.", "Collecte encore des identifiants de compte, de l'analytique et des crash reports, sans contenu dicté selon le fournisseur.", "Dictée hors ligne polie pour workflow simple."],
       ["Superwhisper", "Oui si configuré avec des modèles vocaux locaux.", "Des modèles vocaux cloud et des modèles de langage existent aussi; vérifier les réglages voix et post-traitement IA.", "Power users qui veulent modes, choix local/cloud et automatisation."],
@@ -528,7 +534,7 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
     headers: ["App", "¿El audio dictado queda local?", "Límite cloud o de workflow", "Mejor caso"],
     rows: [
       ["Dictivo Local", "Sí en modo Local. El audio se procesa en el dispositivo y las grabaciones/transcripciones Local no se suben.", "Cloud Fast opcional sube solo la grabación elegida para transcripción remota más rápida.", "Dictado con hotkey local-first y frontera clara Local vs Cloud Fast."],
-      ["VoiceInk", "Sí por defecto para modelos locales de transcripción, según su política de privacidad.", "La mejora opcional en la nube puede enviar texto a un proveedor. Revisa las funciones activadas antes de usar información sensible.", "Dictado local-first con mejoras opcionales."],
+      ["VoiceInk", "Sí por defecto para modelos locales de transcripción, según su política de privacidad.", "La transcripción opcional en la nube envía el audio al proveedor elegido; la mejora opcional con IA envía texto. Revisa las funciones activadas antes de usar información sensible.", "Dictado local-first con mejoras opcionales."],
       ["Voice Type", "Sí. Su ficha App Store dice que no requiere internet, el audio queda en el dispositivo y no hay transcripción cloud ni subida de audio.", "Puede contactar a Apple para validar recibos; las funciones de reescritura opcionales se deben revisar aparte.", "Dictado hold-to-talk simple en cualquier campo de texto."],
       ["Voibe", "Solo en modo local. Los Mac Intel usan transcripción en la nube.", "Aún recoge identificadores de cuenta, analítica y fallos, pero dice que no incluyen contenido dictado.", "Dictado offline pulido para workflow simple."],
       ["Superwhisper", "Sí si se configura con modelos de voz locales.", "También hay modelos de voz cloud y modelos de lenguaje; revisa voz y postprocesamiento IA.", "Usuarios avanzados que quieren modos, elección local/cloud y más automatización."],
@@ -588,7 +594,7 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
     headers: ["App", "L'audio della dettatura resta locale?", "Limite cloud o workflow", "Migliore per"],
     rows: [
       ["Dictivo Local", "Sì in modalità Local. L'audio viene elaborato sul dispositivo e registrazioni/trascrizioni Local non vengono caricate.", "Cloud Fast opzionale carica solo la registrazione selezionata per una trascrizione remota più rapida.", "Dettatura con hotkey local-first e confine chiaro Local vs Cloud Fast."],
-      ["VoiceInk", "Sì per impostazione predefinita con modelli locali, secondo la privacy policy.", "Il miglioramento cloud facoltativo può inviare testo a un servizio. Controlla le funzioni attive prima di usare contenuti sensibili.", "Dettatura local-first con modalità avanzate opzionali."],
+      ["VoiceInk", "Sì per impostazione predefinita con modelli locali, secondo la privacy policy.", "La trascrizione cloud facoltativa invia l'audio al fornitore scelto; il miglioramento IA facoltativo invia testo. Controlla le funzioni attive prima di usare contenuti sensibili.", "Dettatura local-first con modalità avanzate opzionali."],
       ["Voice Type", "Sì. La scheda App Store dice che non serve internet, l'audio resta sul dispositivo e non ci sono trascrizione cloud o upload audio.", "Può contattare Apple per validazione ricevuta; controllare separatamente le funzioni di riscrittura.", "Dettatura hold-to-talk semplice in qualsiasi campo di testo."],
       ["Voibe", "Solo in modalità locale. I Mac Intel usano il cloud.", "Raccoglie ancora identificatori account, analytics e crash report, ma dice che non includono contenuto dettato.", "Dettatura offline rifinita per workflow semplice."],
       ["Superwhisper", "Sì se configurato con modelli vocali locali.", "Sono disponibili anche modelli vocali cloud e modelli linguistici; verificare voce e post-processing IA.", "Power user che vogliono modalità, scelta local/cloud e automazione."],
@@ -648,7 +654,7 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
     headers: ["App", "Blijft dicteeraudio lokaal?", "Cloud- of workflowkanttekening", "Best voor"],
     rows: [
       ["Dictivo Local", "Ja in Local mode. Audio wordt op het apparaat verwerkt en Local-opnames/transcripten worden niet geüpload.", "Optionele Cloud Fast uploadt alleen de gekozen opname voor snellere remote transcriptie.", "Local-first hotkeydictatie met duidelijke Local vs Cloud Fast-grens."],
-      ["VoiceInk", "Ja standaard voor lokale transcriptiemodellen, volgens het privacybeleid.", "Optionele cloudverbetering kan tekst naar een dienst sturen. Controleer ingeschakelde functies voor gevoelige inhoud.", "Local-first dictatie met optionele geavanceerde modi."],
+      ["VoiceInk", "Ja standaard voor lokale transcriptiemodellen, volgens het privacybeleid.", "Optionele cloudtranscriptie stuurt audio naar de gekozen aanbieder; optionele AI-verbetering stuurt tekst. Controleer ingeschakelde functies voor gevoelige inhoud.", "Local-first dictatie met optionele geavanceerde modi."],
       ["Voice Type", "Ja. De App Store-vermelding zegt geen internet nodig, audio op het apparaat en geen cloudtranscriptie of audio-upload.", "Kan Apple contacteren voor ontvangstvalidatie; controleer optionele herschrijffuncties apart.", "Eenvoudige hold-to-talk dictatie in elk tekstveld."],
       ["Voibe", "Alleen in de lokale modus. Intel-Macs gebruiken cloudtranscriptie.", "Verzamelt nog account-ID's, gebruiksanalytics en crashrapporten, maar zegt dat gedicteerde inhoud niet is inbegrepen.", "Gepolijste offline dictatie voor een eenvoudige workflow."],
       ["Superwhisper", "Ja als lokale spraakmodellen zijn ingesteld.", "Cloudspraakmodellen en taalmodellen zijn ook beschikbaar; controleer stem- en AI-nabewerking.", "Power users die modi, local/cloud-keuze en automatisering willen."],
@@ -708,7 +714,7 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
     headers: ["App", "O áudio do ditado fica local?", "Limite de nuvem ou workflow", "Melhor uso"],
     rows: [
       ["Dictivo Local", "Sim no modo Local. O áudio é processado no dispositivo e gravações/transcrições Local não são enviadas.", "Cloud Fast opcional envia apenas a gravação selecionada para transcrição remota mais rápida.", "Ditado por hotkey local-first com limite claro entre Local e Cloud Fast."],
-      ["VoiceInk", "Sim por padrão para modelos locais, segundo a política de privacidade.", "O aprimoramento opcional na nuvem pode enviar texto a um serviço. Confira as funções ativas antes de usar conteúdo sensível.", "Ditado local-first com modos avançados opcionais."],
+      ["VoiceInk", "Sim por padrão para modelos locais, segundo a política de privacidade.", "A transcrição opcional na nuvem envia o áudio ao provedor escolhido; o aprimoramento opcional com IA envia texto. Confira as funções ativas antes de usar conteúdo sensível.", "Ditado local-first com modos avançados opcionais."],
       ["Voice Type", "Sim. A página da App Store diz que não requer internet, o áudio fica no dispositivo e não há transcrição em nuvem nem upload de áudio.", "Pode contactar a Apple para validação de recibo; recursos opcionais de reescrita devem ser verificados separadamente.", "Ditado hold-to-talk simples em qualquer campo de texto."],
       ["Voibe", "Apenas no modo local. Os Macs Intel usam transcrição na nuvem.", "Ainda coleta identificadores de conta, analytics e crash reports, mas diz que não incluem conteúdo ditado.", "Ditado offline polido para workflow simples."],
       ["Superwhisper", "Sim se configurado com modelos de voz locais.", "Modelos de voz em nuvem e modelos de linguagem também existem; verifique voz e pós-processamento de IA.", "Power users que querem modos, escolha local/cloud e automação."],
@@ -776,7 +782,7 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
     },
     rows: [
       ["Dictivo Local", "Local 模式下是。音频在设备上处理，Local 录音和转写文本不会上传。", "可选 Cloud Fast 只会上传你选择的录音，用于更快的远程转写。", "本地优先的快捷键听写，并且 Local 与 Cloud Fast 边界清楚。"],
-      ["VoiceInk", "根据其隐私政策，本地转写模型默认在设备上处理。", "可选云端润色会向服务商发送文字，使用敏感内容前请检查已启用的功能。", "本地优先听写，并带可选高级增强模式。"],
+      ["VoiceInk", "根据其隐私政策，本地转写模型默认在设备上处理。", "可选的云端转写会把音频发送给所选服务商，可选的 AI 润色会发送文字。使用敏感内容前请检查已启用的功能。", "本地优先听写，并带可选高级增强模式。"],
       ["Voice Type", "是。App Store 页面写明无需网络、音频留在设备上、没有云端转写或音频上传。", "可能会联系 Apple 做收据验证；可选改写功能需要单独确认。", "简单的按住说话式听写，适合任何文本框。"],
       ["Voibe", "仅限本地模式；Intel Mac 使用云端转录。", "仍会收集账号标识、使用分析和崩溃报告，但称不包含听写内容。", "适合想要简单流程的精致离线听写。"],
       ["Superwhisper", "如果配置本地语音模型，则可以。", "也提供云端语音模型和语言模型，所以要同时检查语音模型和 AI 后处理设置。", "适合想要模式、local/cloud 选择和更多自动化的高级用户。"],
@@ -820,9 +826,9 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
     ],
     referenceTitle: "参考资料",
     // Batch B3: the Voibe price was re-read on its own day.
-    rowChecked: { Voibe: OFFLINE_GUIDE_VOIBE_CHECKED },
+    rowChecked: { Voibe: OFFLINE_GUIDE_VOIBE_CHECKED, VoiceInk: VOICEINK_CHECKED },
     // 2026-11-10 (Batch B3): new Voibe price, check date and reference label (zh-hant follows).
-    lastUpdated: "2026-11-24",
+    lastUpdated: "2026-12-29",
   },
   ja: {
     "navLabel": "Mac オフライン音声入力",
@@ -858,7 +864,7 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
       [
         "VoiceInk",
         "プライバシーポリシーによれば、ローカル文字起こしモデルではデフォルトでローカル処理です。",
-        "任意のクラウド補正ではテキストを外部サービスへ送る場合があります。機密情報を使う前に有効な機能を確認してください。",
+        "任意のクラウド文字起こしでは音声を、任意のAI補正ではテキストを、選んだ外部サービスへ送ります。機密情報を使う前に有効な機能を確認してください。",
         "任意の拡張モードを持つローカル優先音声入力。"
       ],
       [
@@ -995,11 +1001,11 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
     ],
     "referenceTitle": "参考資料",
     // Batch B3: the Voibe price was re-read on its own day.
-    "rowChecked": { "Voibe": OFFLINE_GUIDE_VOIBE_CHECKED },
+    "rowChecked": { "Voibe": OFFLINE_GUIDE_VOIBE_CHECKED, "VoiceInk": VOICEINK_CHECKED },
     // 2026-10-17: the trial steps link directly to the Japanese practice page.
     // 2026-11-10: a "What is Dictivo?" block with downloads follows the answer.
     // 2026-11-10 (Batch B3): new Voibe price and check date; links to the Japanese answer guides.
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-29"
   },
   ko: {
     navLabel: "Mac 오프라인 받아쓰기",
@@ -1017,7 +1023,7 @@ export const OFFLINE_DICTATION_GUIDE_COPY = {
     headers: ["앱", "받아쓰기 오디오가 로컬에 남나요?", "클라우드 또는 워크플로 제한", "가장 적합한 경우"],
     rows: [
       ["Dictivo Local", "Local 모드에서는 예. 오디오는 기기에서 처리되고 Local 녹음/전사 텍스트는 업로드되지 않습니다.", "선택형 Cloud Fast는 더 빠른 원격 전사를 위해 선택한 녹음만 업로드합니다.", "Local과 Cloud Fast 경계가 분명한 로컬 우선 핫키 받아쓰기."],
-      ["VoiceInk", "개인정보 처리방침에 따르면 로컬 전사 모델은 기본적으로 기기에서 처리됩니다.", "선택형 클라우드 보정은 텍스트를 외부 서비스로 보낼 수 있습니다. 민감한 내용을 쓰기 전에 활성화한 기능을 확인하세요.", "선택형 고급 향상 모드가 있는 로컬 우선 받아쓰기."],
+      ["VoiceInk", "개인정보 처리방침에 따르면 로컬 전사 모델은 기본적으로 기기에서 처리됩니다.", "선택형 클라우드 전사는 선택한 제공업체로 음성을 보내고, 선택형 AI 보정은 텍스트를 보냅니다. 민감한 내용을 쓰기 전에 활성화한 기능을 확인하세요.", "선택형 고급 향상 모드가 있는 로컬 우선 받아쓰기."],
       ["Voice Type", "예. App Store 설명은 인터넷 불필요, 오디오 온디바이스, 클라우드 전사/오디오 업로드 없음이라고 말합니다.", "Apple 영수증 검증을 위해 접속할 수 있습니다. 선택형 재작성 기능은 별도 확인이 필요합니다.", "모든 텍스트 필드에서 쓰는 단순 hold-to-talk 받아쓰기."],
       ["Voibe", "로컬 모드에서만 가능합니다. Intel Mac은 클라우드 전사를 사용합니다.", "계정 식별자, 사용 분석, 충돌 보고서는 수집하지만 받아쓴 내용은 포함하지 않는다고 합니다.", "단순한 워크플로를 원하는 사용자를 위한 다듬어진 오프라인 받아쓰기."],
       ["Superwhisper", "로컬 음성 모델로 설정하면 예.", "클라우드 음성 모델과 언어 모델도 있으므로 음성 모델과 AI 후처리 설정을 모두 확인해야 합니다.", "모드, local/cloud 선택, 더 많은 자동화를 원하는 파워 유저."],
