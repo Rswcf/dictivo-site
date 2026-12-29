@@ -77,7 +77,7 @@ const APP_ROWS = [
   [
     "Spokenly",
     "Dictation on macOS, Windows, Linux and iPhone.",
-    "The free plan uses on-device models and works offline. Your own API keys or the Pro plan send audio to a cloud provider. Local+ on several devices needs a Spokenly account.",
+    "The free plan uses on-device models and works offline. Your own API keys or the Pro plan send audio to a cloud provider.",
     "Choose it when you want one dictation app on several platforms, with a free local plan.",
   ],
   [

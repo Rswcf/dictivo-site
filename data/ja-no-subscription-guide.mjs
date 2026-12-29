@@ -182,7 +182,7 @@ export function jaNoSubscriptionGuideCopy({ windows, checked = JA_NO_SUBSCRIPTIO
     lede: `このページはDictivoが書いています。Dictivoは当サイトの製品です。表では、Macで使える音声入力の選択肢${rows.length}本について、支払い方法、買い切り価格、含まれるアップデート、音声をMac内で処理できるかを並べています。`,
     lastUpdated: lastmod,
     answerTitle: "短い答え",
-    answer: `オフラインで使える買い切りのMac音声入力アプリは、JesType（€14.95から）、Voice Type（$19.99）、VoiceInk（$25から）、Voicetypr（$39から）、MacWhisper Pro（€64）、当サイトの製品Dictivo Local（更新12か月込み）など。表の${rows.length}本のうち${free}本はサブスクなしで、例外はWispr Flowです（${checkedOn}確認）。`,
+    answer: `オフラインで使える買い切りのMac音声入力アプリはJesType（€14.95から）、Voice Type（$19.99）、VoiceInk（$25から）、Voicetypr（$39から）、MacWhisper Pro（€64）、当サイトの製品Dictivo Local（アップデート12か月込み）など。表の${rows.length}本中${free}本はサブスクなし、例外はWispr Flowです（${checkedOn}確認）。`,
     intentTitle: "よくある検索と短い答え",
     intentCaption: "サブスクなしのMac音声入力アプリを探すときのよくある検索と、それぞれで確認すること",
     intentHeaders: ["よくある検索", "短い答え", "確認すること"],
